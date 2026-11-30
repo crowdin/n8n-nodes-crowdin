@@ -29,6 +29,7 @@ import { teamsProperties } from './teams';
 import { vendorsProperties } from './vendors';
 import { clientsProperties } from './clients';
 import { organizationProperties } from './organization';
+import { billingProperties } from './billing';
 import { notificationsProperties } from './notifications';
 import { aiProperties } from './ai';
 import { languagesProperties } from './languages';
@@ -187,6 +188,11 @@ const resourceProperty: INodeProperties = {
 			description: 'Use API to get details about your organization and its authentication settings.'
 		},
 		{
+			name: 'Billing',
+			value: 'billing',
+			description: '\nBilling covers the subscription of your organization, its payments, and the spending of Crowdin Credits and Content Delivery.\n\nUse API to check the subscription, the plan quotas, and the Crowdin Credits balance, list payments, get the Crowdin Credits and Content Delivery usage, and manage the billing settings. Changing the plan, managing application subscriptions, and viewing the Content Delivery statistics of a single distribution are available only in the organization settings.\n\n__Note:__ Available for organization admins only.\n'
+		},
+		{
 			name: 'Notifications',
 			value: 'notifications',
 			description: 'Use API to send custom notifications to organization or project members.'
@@ -270,6 +276,7 @@ export const properties: INodeProperties[] = [
 	...vendorsProperties,
 	...clientsProperties,
 	...organizationProperties,
+	...billingProperties,
 	...notificationsProperties,
 	...aiProperties,
 	...languagesProperties,

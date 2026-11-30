@@ -22,6 +22,7 @@ import { labelsProperties } from './labels';
 import { dictionariesProperties } from './dictionaries';
 import { placeholdersProperties } from './placeholders';
 import { usersProperties } from './users';
+import { billingProperties } from './billing';
 import { notificationsProperties } from './notifications';
 import { aiProperties } from './ai';
 import { languagesProperties } from './languages';
@@ -145,6 +146,11 @@ const resourceProperty: INodeProperties = {
 			description: '\nUsers API gives you the possibility to get profile information about the currently authenticated user.\n\nUse API to manage the managers of your account: list them, add or invite new ones, change their access to your projects, TMs, glossaries, and style guides, or remove them.\n'
 		},
 		{
+			name: 'Billing',
+			value: 'billing',
+			description: '\nBilling covers the subscription of your account, its payments, and the spending of Crowdin Credits and Content Delivery.\n\nUse API to check the subscription, the plan quotas, and the Crowdin Credits balance, list payments, get the Crowdin Credits and Content Delivery usage, and manage the billing settings. Changing the plan, managing application subscriptions, and viewing the Content Delivery statistics of a single distribution are available only in the account settings.\n\n__Note:__ Available for the account owner only.\n'
+		},
+		{
 			name: 'Notifications',
 			value: 'notifications',
 			description: 'Use API to send custom notifications to the authenticated user or project members.'
@@ -221,6 +227,7 @@ export const properties: INodeProperties[] = [
 	...dictionariesProperties,
 	...placeholdersProperties,
 	...usersProperties,
+	...billingProperties,
 	...notificationsProperties,
 	...aiProperties,
 	...languagesProperties,

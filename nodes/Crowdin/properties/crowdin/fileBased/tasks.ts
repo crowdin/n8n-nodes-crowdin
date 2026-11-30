@@ -47,7 +47,7 @@ export const tasksProperties: INodeProperties[] = [
 				name: 'Export Project Task Strings',
 				value: 'api.projects.tasks.exports.post',
 				action: 'Export Project Task Strings',
-				description: '**Required scopes:** `project.task` (Read only).',
+				description: '**Required scopes:** `project.task` (Read only).\n\nBuilds a Crowdin XLIFF file with the task strings for offline translation and returns a link to download it. Project managers get the strings of every assignee, other members only the strings assigned to them.',
 				routing: {
 					request: {
 						method: 'POST',
@@ -1094,6 +1094,53 @@ export const tasksProperties: INodeProperties[] = [
 			loadOptionsDependsOn: [
 				'projectId'
 			]
+		}
+	},
+	{
+		displayName: 'Xliff Version',
+		name: 'xliffVersion',
+		type: 'options',
+		default: '',
+		description: 'XLIFF version of the exported file. One of: `1.2`, `2.0`, `2.1`, `2.2`. Default is `1.2`',
+		options: [
+			{
+				name: '-',
+				value: ''
+			},
+			{
+				name: '1.2',
+				value: '1.2'
+			},
+			{
+				name: '2.0',
+				value: '2.0'
+			},
+			{
+				name: '2.1',
+				value: '2.1'
+			},
+			{
+				name: '2.2',
+				value: '2.2'
+			}
+		],
+		routing: {
+			send: {
+				property: 'xliffVersion',
+				propertyInDotNotation: false,
+				type: 'body',
+				value: '={{ $value || undefined }}'
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'tasks'
+				],
+				operation: [
+					'api.projects.tasks.exports.post'
+				]
+			}
 		}
 	},
 	{
