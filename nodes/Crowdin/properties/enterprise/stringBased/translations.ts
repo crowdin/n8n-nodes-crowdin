@@ -2977,6 +2977,53 @@ export const translationsProperties: INodeProperties[] = [
 		placeholder: 'xliff'
 	},
 	{
+		displayName: 'Xliff Version',
+		name: 'xliffVersion',
+		type: 'options',
+		default: '',
+		description: 'XLIFF version of the exported file. One of: `1.2`, `2.0`, `2.1`, `2.2`. Default is `1.2`\n\n__Note:__ Can be used only when `format` is `xliff`',
+		options: [
+			{
+				name: '-',
+				value: ''
+			},
+			{
+				name: '1.2',
+				value: '1.2'
+			},
+			{
+				name: '2.0',
+				value: '2.0'
+			},
+			{
+				name: '2.1',
+				value: '2.1'
+			},
+			{
+				name: '2.2',
+				value: '2.2'
+			}
+		],
+		routing: {
+			send: {
+				property: 'xliffVersion',
+				propertyInDotNotation: false,
+				type: 'body',
+				value: '={{ $value || undefined }}'
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'translations'
+				],
+				operation: [
+					'api.projects.translations.exports.post'
+				]
+			}
+		}
+	},
+	{
 		displayName: 'Label Ids',
 		name: 'labelIds',
 		type: 'multiOptions',
