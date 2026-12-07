@@ -2304,6 +2304,10 @@ export const aiProperties: INodeProperties[] = [
 			{
 				name: 'qa_check',
 				value: 'qa_check'
+			},
+			{
+				name: 'source_qa_check',
+				value: 'source_qa_check'
 			}
 		],
 		routing: {
@@ -2406,6 +2410,10 @@ export const aiProperties: INodeProperties[] = [
 			{
 				name: 'advisor_context_review',
 				value: 'advisor_context_review'
+			},
+			{
+				name: 'source_qa_check',
+				value: 'source_qa_check'
 			}
 		],
 		routing: {
@@ -4396,7 +4404,7 @@ export const aiProperties: INodeProperties[] = [
 	{
 		displayName: 'Source Action',
 		name: 'sourceAction',
-		description: 'Filter by the feature or channel that produced the request. One of:\n\n * `ai_gateway` - AI Gateway API\n * `ai_proxy` - AI Proxy API\n * `ai_translate_strings` - AI Translate Strings API\n * `ai_file_translate` - AI File Translations API\n * `ai_prompt_completion` - AI Prompt Completion API\n * `pre_translate:manual` - Auto-Translation (manual)\n * `pre_translate:workflow` - Auto-Translation (workflow)\n * `ai_alignment` - Glossary Alignment (Enterprise only)\n * `qa_check` - QA Check\n * `ai_suggestion` - AI suggestion\n * `advisor` - Context Advisor',
+		description: 'Filter by the feature or channel that produced the request. One of:\n\n * `ai_gateway` - AI Gateway API\n * `ai_proxy` - AI Proxy API\n * `ai_translate_strings` - AI Translate Strings API\n * `ai_file_translate` - AI File Translations API\n * `ai_prompt_completion` - AI Prompt Completion API\n * `pre_translate:manual` - Auto-Translation (manual)\n * `pre_translate:workflow` - Auto-Translation (workflow)\n * `ai_alignment` - Glossary Alignment (Enterprise only)\n * `qa_check` - QA checks of translations\n * `ai_suggestion` - AI suggestion\n * `advisor` - Context Advisor\n * `source_qa_check` - QA checks of source strings',
 		default: '',
 		type: 'options',
 		options: [
@@ -4447,6 +4455,10 @@ export const aiProperties: INodeProperties[] = [
 			{
 				name: 'advisor',
 				value: 'advisor'
+			},
+			{
+				name: 'source_qa_check',
+				value: 'source_qa_check'
 			}
 		],
 		routing: {
@@ -4471,7 +4483,7 @@ export const aiProperties: INodeProperties[] = [
 	{
 		displayName: 'Prompt Action',
 		name: 'promptAction',
-		description: 'Filter by prompt action, e.g. `pre_translate`, `alignment`, `qa_check`, `advisor_context_review`, or a `custom:`-prefixed value',
+		description: 'Filter by prompt action, e.g. `pre_translate`, `alignment`, `qa_check`, `source_qa_check`, `advisor_context_review`, or a `custom:`-prefixed value',
 		default: '',
 		type: 'string',
 		routing: {
@@ -4847,7 +4859,7 @@ export const aiProperties: INodeProperties[] = [
 		name: 'sourceAction',
 		type: 'options',
 		default: '',
-		description: 'Filter results to requests produced by this feature or channel',
+		description: 'The feature or channel that produced an AI request',
 		options: [
 			{
 				name: '-',
@@ -4896,6 +4908,10 @@ export const aiProperties: INodeProperties[] = [
 			{
 				name: 'advisor',
 				value: 'advisor'
+			},
+			{
+				name: 'source_qa_check',
+				value: 'source_qa_check'
 			}
 		],
 		routing: {
@@ -4922,7 +4938,7 @@ export const aiProperties: INodeProperties[] = [
 		name: 'promptAction',
 		type: 'string',
 		default: '',
-		description: 'Filter results to requests made for this prompt action, e.g. `pre_translate`, `qa_check`, `advisor_context_review`, or a `custom:`-prefixed value',
+		description: 'Filter results to requests made for this prompt action, e.g. `pre_translate`, `qa_check`, `source_qa_check` (Crowdin Enterprise only), `advisor_context_review`, or a `custom:`-prefixed value',
 		routing: {
 			send: {
 				property: 'promptAction',
@@ -5688,7 +5704,7 @@ export const aiProperties: INodeProperties[] = [
 				name: 'action',
 				type: 'string',
 				default: '',
-				description: 'AI prompt action, a built-in one or a custom one'
+				description: 'AI prompt action, a built-in one or a custom one. `qa_check` is the AI-powered QA check of translations and `source_qa_check` the one of source strings. The `config` of `source_qa_check` follows `ai.prompt.config.basic_mode.enterprise.source_qa_check` or `ai.prompt.config.enterprise_advanced_mode.source_qa_check`; in External mode the app must list `source_qa_check` in the `actions` of its ai-prompt-provider module.'
 			},
 			{
 				displayName: 'Ai Provider Id',

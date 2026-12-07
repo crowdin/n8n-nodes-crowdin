@@ -300,6 +300,32 @@ export const applicationsProperties: INodeProperties[] = [
 				}
 			},
 			{
+				name: 'List Project Application Modules',
+				value: 'api.projects.applications.modules.getMany',
+				action: 'List Project Application Modules',
+				description: '**Required scopes:** `project.settings` (Read only).\n\nReturns a list of file processor modules of installed applications that are available in the project, together with their order in the project. Modules are listed in installation order; sort them by `order` to get the sequence in which they process files.\n\n__Note:__ Requires permission to manage file format settings in the project',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/projects/{{$parameter["projectId"]}}/applications/modules'
+					},
+					send: {
+						paginate: '={{$parameter["returnAll"]}}'
+					},
+					output: {
+						postReceive: [
+							{
+								type: 'rootProperty',
+								enabled: '={{!$parameter["returnAll"]}}',
+								properties: {
+									property: 'data'
+								}
+							}
+						]
+					}
+				}
+			},
+			{
 				name: 'Get Application Credit Settings',
 				value: 'api.applications.credits.settings.get',
 				action: 'Get Application Credit Settings',
@@ -762,6 +788,25 @@ export const applicationsProperties: INodeProperties[] = [
 		}
 	},
 	{
+		displayName: 'GET /projects/{projectId}/applications/modules',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'applications'
+				],
+				operation: [
+					'api.projects.applications.modules.getMany'
+				]
+			}
+		}
+	},
+	{
 		displayName: 'GET /applications/credits/settings',
 		name: 'operation',
 		type: 'notice',
@@ -1116,7 +1161,7 @@ export const applicationsProperties: INodeProperties[] = [
 		name: 'scopes',
 		type: 'fixedCollection',
 		default: {},
-		description: 'Scopes the decision was made for - a snapshot of the application scopes at decision time.<br><br>Available scopes: `*`, `language`, `user`, `team`, `notification`, `custom_language`, `group`, `tm`, `glossary`, `style-guide`, `mt`, `ai`, `ai.provider`, `ai.prompt`, `ai.proxy`, `ai.translate`, `automation`, `automation.rule`, `automation.rule.execution`, `webhook`, `project`, `project.settings`, `project.member`, `project.status`, `project.status.issue`, `project.status.progress`, `project.status.qa-check`, `project.source`, `project.source.file`, `project.source.string`, `project.translation`, `project.screenshot`, `project.webhook`, `project.task`, `project.dictionary`, `project.report`, `project.advisor`, `client`, `vendor`, `field`, `security-log`, `application`, `application.installation`, `application.proxy`, `application.consent`, `application.storage`, `organization`, `custom-spellchecker`, `external-qa-check`.<br><br>Each scope supports `:read` and `:write` modifiers (e.g. `project:read`, `project:write`); without a modifier the scope grants both',
+		description: 'Scopes the decision was made for - a snapshot of the application scopes at decision time.\n\nAvailable scopes: `*`, `language`, `user`, `team`, `notification`, `custom_language`, `group`, `tm`, `glossary`, `style-guide`, `mt`, `ai`, `ai.provider`, `ai.prompt`, `ai.proxy`, `ai.translate`, `automation`, `automation.rule`, `automation.rule.execution`, `webhook`, `project`, `project.settings`, `project.member`, `project.status`, `project.status.issue`, `project.status.progress`, `project.status.qa-check`, `project.source`, `project.source.file`, `project.source.string`, `project.translation`, `project.screenshot`, `project.webhook`, `project.task`, `project.dictionary`, `project.report`, `project.advisor`, `client`, `vendor`, `field`, `security-log`, `application`, `application.installation`, `application.proxy`, `application.consent`, `application.storage`, `organization`, `custom-spellchecker`, `external-qa-check`.\n\nAdd `:read` to a scope to grant read access only, e.g. `project:read`. A scope without a modifier or with `:write` grants read and write.',
 		routing: {
 			send: {
 				property: 'scopes',
@@ -1652,7 +1697,7 @@ export const applicationsProperties: INodeProperties[] = [
 											multipleValues: true
 										},
 										default: {},
-										description: 'OAuth scopes granted to the app for host-proxied Crowdin API calls.<br><br>Available scopes: `*`, `language`, `user`, `team`, `notification`, `custom_language`, `group`, `tm`, `glossary`, `style-guide`, `mt`, `ai`, `ai.provider`, `ai.prompt`, `ai.proxy`, `ai.translate`, `automation`, `automation.rule`, `automation.rule.execution`, `webhook`, `project`, `project.settings`, `project.member`, `project.status`, `project.status.issue`, `project.status.progress`, `project.status.qa-check`, `project.source`, `project.source.file`, `project.source.string`, `project.translation`, `project.screenshot`, `project.webhook`, `project.task`, `project.dictionary`, `project.report`, `project.advisor`, `client`, `vendor`, `field`, `security-log`, `application`, `application.installation`, `application.proxy`, `application.consent`, `application.storage`, `organization`, `custom-spellchecker`, `external-qa-check`.<br><br>Each scope supports `:read` and `:write` modifiers (e.g. `project:read`, `project:write`); without a modifier the scope grants both.',
+										description: 'OAuth scopes granted to the app for host-proxied Crowdin API calls.\n\nAvailable scopes: `*`, `language`, `user`, `team`, `notification`, `custom_language`, `group`, `tm`, `glossary`, `style-guide`, `mt`, `ai`, `ai.provider`, `ai.prompt`, `ai.proxy`, `ai.translate`, `automation`, `automation.rule`, `automation.rule.execution`, `webhook`, `project`, `project.settings`, `project.member`, `project.status`, `project.status.issue`, `project.status.progress`, `project.status.qa-check`, `project.source`, `project.source.file`, `project.source.string`, `project.translation`, `project.screenshot`, `project.webhook`, `project.task`, `project.dictionary`, `project.report`, `project.advisor`, `client`, `vendor`, `field`, `security-log`, `application`, `application.installation`, `application.proxy`, `application.consent`, `application.storage`, `organization`, `custom-spellchecker`, `external-qa-check`.\n\nAdd `:read` to a scope to grant read access only, e.g. `project:read`. A scope without a modifier or with `:write` grants read and write.',
 										placeholder: 'Add Item',
 										options: [
 											{
@@ -2875,6 +2920,83 @@ export const applicationsProperties: INodeProperties[] = [
 		}
 	},
 	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'applications'
+				],
+				operation: [
+					'api.projects.applications.modules.getMany'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'Type',
+		name: 'type',
+		description: 'Filter results to file processor modules of the given type. It can be one type or a list of comma-separated type values. Default is all file processor types',
+		default: 'file-pre-export,file-post-export',
+		type: 'json',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'type',
+				value: '={{ $value }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'applications'
+				],
+				operation: [
+					'api.projects.applications.modules.getMany'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		description: 'Max number of results to return',
+		default: 50,
+		type: 'number',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'limit',
+				value: '={{ typeof $value === \'number\' ? $value : undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'applications'
+				],
+				operation: [
+					'api.projects.applications.modules.getMany'
+				],
+				returnAll: [
+					false
+				]
+			}
+		},
+		typeOptions: {
+			minValue: 1
+		}
+	},
+	{
 		displayName: 'Application Identifier',
 		name: 'applicationIdentifier',
 		description: 'Only transactions of this application. Required with an access token of an installed application, where it must name the calling application',
@@ -3451,7 +3573,7 @@ export const applicationsProperties: INodeProperties[] = [
 				name: 'scopes',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Scopes the decision was made for - a snapshot of the application scopes at decision time.<br><br>Available scopes: `*`, `language`, `user`, `team`, `notification`, `custom_language`, `group`, `tm`, `glossary`, `style-guide`, `mt`, `ai`, `ai.provider`, `ai.prompt`, `ai.proxy`, `ai.translate`, `automation`, `automation.rule`, `automation.rule.execution`, `webhook`, `project`, `project.settings`, `project.member`, `project.status`, `project.status.issue`, `project.status.progress`, `project.status.qa-check`, `project.source`, `project.source.file`, `project.source.string`, `project.translation`, `project.screenshot`, `project.webhook`, `project.task`, `project.dictionary`, `project.report`, `project.advisor`, `client`, `vendor`, `field`, `security-log`, `application`, `application.installation`, `application.proxy`, `application.consent`, `application.storage`, `organization`, `custom-spellchecker`, `external-qa-check`.<br><br>Each scope supports `:read` and `:write` modifiers (e.g. `project:read`, `project:write`); without a modifier the scope grants both',
+				description: 'Scopes the decision was made for - a snapshot of the application scopes at decision time.\n\nAvailable scopes: `*`, `language`, `user`, `team`, `notification`, `custom_language`, `group`, `tm`, `glossary`, `style-guide`, `mt`, `ai`, `ai.provider`, `ai.prompt`, `ai.proxy`, `ai.translate`, `automation`, `automation.rule`, `automation.rule.execution`, `webhook`, `project`, `project.settings`, `project.member`, `project.status`, `project.status.issue`, `project.status.progress`, `project.status.qa-check`, `project.source`, `project.source.file`, `project.source.string`, `project.translation`, `project.screenshot`, `project.webhook`, `project.task`, `project.dictionary`, `project.report`, `project.advisor`, `client`, `vendor`, `field`, `security-log`, `application`, `application.installation`, `application.proxy`, `application.consent`, `application.storage`, `organization`, `custom-spellchecker`, `external-qa-check`.\n\nAdd `:read` to a scope to grant read access only, e.g. `project:read`. A scope without a modifier or with `:write` grants read and write.',
 				typeOptions: {
 					multipleValues: true
 				},
@@ -3563,6 +3685,23 @@ export const applicationsProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.applications.installations.getMany'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: true,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: {
+			show: {
+				resource: [
+					'applications'
+				],
+				operation: [
+					'api.projects.applications.modules.getMany'
 				]
 			}
 		}
