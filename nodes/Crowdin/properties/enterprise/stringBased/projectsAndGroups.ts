@@ -3113,7 +3113,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'customQaCheckIds',
 		type: 'multiOptions',
 		default: [],
-		description: undefined,
+		description: 'Custom QA checks of translations that run in the project. A check with `target` `sources` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings',
 		routing: {
 			send: {
 				property: 'customQaCheckIds',
@@ -3141,7 +3141,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'externalQaCheckIds',
 		type: 'multiOptions',
 		default: [],
-		description: undefined,
+		description: 'App QA checks of translations that run in the project. A check whose app lists only `sources` in `targets` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings',
 		routing: {
 			send: {
 				property: 'externalQaCheckIds',
@@ -3495,7 +3495,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'qaCheckActionAiPromptId',
 		type: 'options',
 		default: '',
-		description: 'AI Prompt ID to be used as prompt for QA check action',
+		description: 'AI Prompt ID to be used as prompt for the AI-powered QA check of translations (action `qa_check`)',
 		routing: {
 			send: {
 				property: 'qaCheckActionAiPromptId',
@@ -4969,7 +4969,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'externalQaCheckIds',
 				type: 'multiOptions',
 				default: [],
-				description: 'Value for /externalQaCheckIds',
+				description: 'App QA checks of translations that run in the project. A check whose app lists only `sources` in `targets` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings',
 				typeOptions: {
 					loadOptionsMethod: 'getExternalQaChecksMulti'
 				}
@@ -5506,7 +5506,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'qaCheckActionAiPromptId',
 				type: 'options',
 				default: '',
-				description: 'AI Prompt ID to be used as prompt for QA check action',
+				description: 'AI Prompt ID to be used as prompt for the AI-powered QA check of translations (action `qa_check`)',
 				typeOptions: {
 					loadOptionsMethod: 'getAiPrompts'
 				}

@@ -107,6 +107,44 @@ export const usersProperties: INodeProperties[] = [
 				}
 			},
 			{
+				name: 'List Project Join Requests',
+				value: 'api.projects.join-requests.getMany',
+				action: 'List Project Join Requests',
+				description: '**Required scopes:** `project.member` (Read only).\n\nReturns requests from users who asked to join the project as translators. By default, only `pending` requests are returned, sorted by ID.\n\n__Note:__ A language coordinator sees only requests for the languages they coordinate',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/projects/{{$parameter["projectId"]}}/join-requests'
+					},
+					send: {
+						paginate: '={{$parameter["returnAll"]}}'
+					},
+					output: {
+						postReceive: [
+							{
+								type: 'rootProperty',
+								enabled: '={{!$parameter["returnAll"]}}',
+								properties: {
+									property: 'data'
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				name: 'Get Project Join Request',
+				value: 'api.projects.join-requests.get',
+				action: 'Get Project Join Request',
+				description: '**Required scopes:** `project.member` (Read only).\n\nReturns a single request from a user who asked to join the project as a translator.',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/projects/{{$parameter["projectId"]}}/join-requests/{{$parameter["joinRequestId"]}}'
+					}
+				}
+			},
+			{
 				name: 'Get Authenticated User',
 				value: 'api.user.get',
 				action: 'Get Authenticated User',
@@ -121,7 +159,7 @@ export const usersProperties: INodeProperties[] = [
 				name: 'List Project Members',
 				value: 'api.projects.members.getMany',
 				action: 'List Project Members',
-				description: '**Required scopes:** `project.member` (Read only).',
+				description: '**Required scopes:** `project.member` (Read only).\n\nReturns a list of project members with their roles and permissions.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -283,6 +321,44 @@ export const usersProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.managers.patch'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'GET /projects/{projectId}/join-requests',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'GET /projects/{projectId}/join-requests/{joinRequestId}',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.get'
 				]
 			}
 		}
@@ -805,6 +881,206 @@ export const usersProperties: INodeProperties[] = [
 					'users'
 				],
 				operation: [
+					'api.projects.join-requests.getMany'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'Status',
+		name: 'status',
+		description: 'Filter results to join requests with the given statuses: `pending`, `accepted`, `rejected`. It can be one status or a list of comma-separated ones. Default is `pending`',
+		default: '',
+		type: 'string',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'status',
+				value: '={{ $value || undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
+				]
+			}
+		},
+		placeholder: 'pending,accepted'
+	},
+	{
+		displayName: 'Language Ids',
+		name: 'languageIds',
+		description: 'Filter results to join requests for the given target languages. Get via [Project Target Languages](#operation/api.projects.get). It can be one language ID or a list of comma-separated ones',
+		default: [],
+		type: 'multiOptions',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'languageIds',
+				value: '={{ $value.length ? $value.join(\',\') : undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getLanguagesMulti'
+		}
+	},
+	{
+		displayName: 'User Ids',
+		name: 'userIds',
+		description: 'Filter results to join requests sent by the given users. It can be one user ID or a list of comma-separated ones',
+		default: [],
+		type: 'multiOptions',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'userIds',
+				value: '={{ $value.length ? $value.join(\',\') : undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getUsersMulti'
+		}
+	},
+	{
+		displayName: 'Order By',
+		name: 'orderBy',
+		description: 'Sort results by `id` or `createdAt`. Read more about [sorting rules](#section/Introduction/Sorting)',
+		default: '',
+		type: 'string',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'orderBy',
+				value: '={{ $value || undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
+				]
+			}
+		},
+		placeholder: 'createdAt desc'
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		description: 'Max number of results to return',
+		default: 50,
+		type: 'number',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'limit',
+				value: '={{ typeof $value === \'number\' ? $value : undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
+				],
+				returnAll: [
+					false
+				]
+			}
+		},
+		typeOptions: {
+			minValue: 1
+		}
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.get'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'Join Request Id',
+		name: 'joinRequestId',
+		required: true,
+		description: 'ID of the join request. Get via [List Project Join Requests](#operation/api.projects.join-requests.getMany)',
+		default: undefined,
+		type: 'number',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.get'
+				]
+			}
+		},
+		placeholder: '12'
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
 					'api.projects.members.getMany'
 				]
 			}
@@ -867,7 +1143,7 @@ export const usersProperties: INodeProperties[] = [
 	{
 		displayName: 'Role',
 		name: 'role',
-		description: 'Defines role type',
+		description: 'Filter results to members with this role. `pending` also returns users who asked to join the project. Get their requests via [List Project Join Requests](#operation/api.projects.join-requests.getMany). Developers can\'t filter by `pending`, and a language coordinator gets pending users only for the languages they coordinate',
 		default: '',
 		type: 'options',
 		options: [
@@ -930,7 +1206,7 @@ export const usersProperties: INodeProperties[] = [
 	{
 		displayName: 'Language Id',
 		name: 'languageId',
-		description: 'Language Identifier. Get via [Project Target Languages](#operation/api.projects.get)',
+		description: 'Filter results to members with access to this target language. Get via [Project Target Languages](#operation/api.projects.get)',
 		default: '',
 		type: 'options',
 		routing: {
@@ -1385,6 +1661,23 @@ export const usersProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.managers.getMany'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: true,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.projects.join-requests.getMany'
 				]
 			}
 		}

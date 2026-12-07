@@ -5390,7 +5390,7 @@ export const aiProperties: INodeProperties[] = [
 		name: 'sourceAction',
 		type: 'options',
 		default: '',
-		description: 'Filter results to requests produced by this feature or channel',
+		description: 'The feature or channel that produced an AI request',
 		options: [
 			{
 				name: '-',
@@ -5465,7 +5465,7 @@ export const aiProperties: INodeProperties[] = [
 		name: 'promptAction',
 		type: 'string',
 		default: '',
-		description: 'Filter results to requests made for this prompt action, e.g. `pre_translate`, `qa_check`, `advisor_context_review`, or a `custom:`-prefixed value',
+		description: 'Filter results to requests made for this prompt action, e.g. `pre_translate`, `qa_check`, `source_qa_check` (Crowdin Enterprise only), `advisor_context_review`, or a `custom:`-prefixed value',
 		routing: {
 			send: {
 				property: 'promptAction',

@@ -150,7 +150,7 @@ export const translationStatusProperties: INodeProperties[] = [
 				name: 'Revalidate QA Checks',
 				value: 'api.projects.qa-checks.revalidate.post',
 				action: 'Revalidate QA Checks',
-				description: '**Required scopes:** `project.status.qa-check` (Read and Write).\n\nTriggers revalidation of all QA checks for the project',
+				description: '**Required scopes:** `project.status.qa-check` (Read and Write).\n\nStarts a background job that rechecks translations with the QA checks that support revalidation: AI QA checks. Approved translations are skipped. Poll the job via [QA Checks Revalidation Status](#operation/api.projects.qa-checks.revalidate.get), see [asynchronous operation](#section/Introduction/Asynchronous-Operations).\n\n__Note:__ `terms` in `qaCheckCategories` is deprecated: it is accepted but skipped, as Terms QA checks rerun on their own when a glossary changes',
 				routing: {
 					request: {
 						method: 'POST',
@@ -892,7 +892,7 @@ export const translationStatusProperties: INodeProperties[] = [
 		name: 'qaCheckCategories',
 		type: 'multiOptions',
 		default: [],
-		description: 'QA check categories to revalidate. If not specified, all active categories will be checked. You can get the list of available QA check categories via [Get Project](#operation/api.projects.get)',
+		description: 'QA check categories to revalidate. If not specified, all active categories that support revalidation will be checked. `terms` is deprecated. You can get the list of available QA check categories via [Get Project](#operation/api.projects.get)',
 		routing: {
 			send: {
 				property: 'qaCheckCategories',
@@ -913,12 +913,12 @@ export const translationStatusProperties: INodeProperties[] = [
 		},
 		options: [
 			{
-				name: 'terms',
-				value: 'terms'
-			},
-			{
 				name: 'ai',
 				value: 'ai'
+			},
+			{
+				name: 'terms',
+				value: 'terms'
 			}
 		]
 	},

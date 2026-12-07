@@ -228,6 +228,18 @@ export const usersProperties: INodeProperties[] = [
 				}
 			},
 			{
+				name: 'Resend User Invitation',
+				value: 'api.users.invitations.post',
+				action: 'Resend User Invitation',
+				description: '**Required scopes:** `user` (Read and Write).\n\nSends the organization invitation email again to a user who has not accepted it yet and returns the user. The request has no body.\n\nTo find invitations that are still pending, use [List Users](#operation/api.users.getMany) with `status=pending` and `orderBy=createdAt`. For a pending user, `createdAt` is the date of the invitation.\n\n__Note:__ An invitation can be resent up to 5 times per day for each user',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '=/users/{{$parameter["userId"]}}/invitations'
+					}
+				}
+			},
+			{
 				name: 'List User Projects Permissions',
 				value: 'api.users.projects.permissions.getMany',
 				action: 'List User Projects Permissions',
@@ -506,6 +518,25 @@ export const usersProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.user.get'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'POST /users/{userId}/invitations',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.users.invitations.post'
 				]
 			}
 		}
@@ -1505,7 +1536,7 @@ export const usersProperties: INodeProperties[] = [
 	{
 		displayName: 'Last Seen From',
 		name: 'lastSeenFrom',
-		description: 'Date in UTC, ISO 8601.\n\n__NOTE:__ Must be used together with `lastSeenTo`',
+		description: 'Filter results to users last seen after this date, in UTC ISO 8601 format\n\n__Note:__ Must be used together with `lastSeenTo`',
 		default: '',
 		type: 'string',
 		routing: {
@@ -1531,7 +1562,7 @@ export const usersProperties: INodeProperties[] = [
 	{
 		displayName: 'Last Seen To',
 		name: 'lastSeenTo',
-		description: 'Date in UTC, ISO 8601.\n\n__NOTE:__ Must be used together with `lastSeenFrom`',
+		description: 'Filter results to users last seen before this date, in UTC ISO 8601 format\n\n__Note:__ Must be used together with `lastSeenFrom`',
 		default: '',
 		type: 'string',
 		routing: {
@@ -1771,6 +1802,27 @@ export const usersProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.users.patch'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getUsers'
+		}
+	},
+	{
+		displayName: 'User Id',
+		name: 'userId',
+		required: true,
+		description: 'User Identifier. Get via [List Users](#operation/api.users.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'users'
+				],
+				operation: [
+					'api.users.invitations.post'
 				]
 			}
 		},

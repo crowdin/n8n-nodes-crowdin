@@ -3240,7 +3240,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 						name: 'firstLineContainsHeader',
 						type: 'boolean',
 						default: false,
-						description: 'If `true`, the first row of the file is treated as a header and is not imported',
+						description: 'If `true`, the first row of the file is treated as a header and is not imported.\n\n__Note:__ For XLSX files with `parserVersion` 9 or later, the header is the first non-empty row of each sheet',
 						placeholder: 'false'
 					},
 					{
@@ -5185,7 +5185,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 										name: 'firstLineContainsHeader',
 										type: 'boolean',
 										default: false,
-										description: 'If `true`, the first row of the file is treated as a header and is not imported',
+										description: 'If `true`, the first row of the file is treated as a header and is not imported.\n\n__Note:__ For XLSX files with `parserVersion` 9 or later, the header is the first non-empty row of each sheet',
 										placeholder: 'false'
 									},
 									{
