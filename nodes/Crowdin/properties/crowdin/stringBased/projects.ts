@@ -1594,7 +1594,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'qaCheckCategories',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'Defines which QA check categories are enabled in the project',
 		routing: {
 			send: {
 				property: 'qaCheckCategories',
@@ -1624,7 +1624,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'empty',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Empty translation',
 						placeholder: 'true'
 					},
 					{
@@ -1632,7 +1632,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'size',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Length issues',
 						placeholder: 'true'
 					},
 					{
@@ -1640,7 +1640,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'tags',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Tags mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1648,7 +1648,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'spaces',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spaces mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1656,7 +1656,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'variables',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Placeholders mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1664,7 +1664,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'punctuation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Punctuation mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1672,7 +1672,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'symbolRegister',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Character case mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1680,7 +1680,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'specialSymbols',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Special characters mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1688,7 +1688,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'wrongTranslation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Incorrect translation',
 						placeholder: 'true'
 					},
 					{
@@ -1696,7 +1696,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'spellcheck',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spelling mistakes',
 						placeholder: 'true'
 					},
 					{
@@ -1704,7 +1704,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'icu',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'ICU syntax',
 						placeholder: 'true'
 					},
 					{
@@ -1712,7 +1712,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'terms',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Consistent terminology',
 						placeholder: 'true'
 					},
 					{
@@ -1720,7 +1720,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'duplicate',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Duplicate translation',
 						placeholder: 'true'
 					},
 					{
@@ -1728,7 +1728,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'ftl',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'FTL syntax',
 						placeholder: 'true'
 					},
 					{
@@ -1736,7 +1736,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'android',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Android syntax',
 						placeholder: 'true'
 					},
 					{
@@ -1744,7 +1744,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'numbers',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Numbers mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1752,7 +1752,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'ai',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'AI-powered check',
 						placeholder: 'true'
 					},
 					{
@@ -1760,7 +1760,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'outdated',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Outdated translation',
 						placeholder: 'true'
 					},
 					{
@@ -1768,7 +1768,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'mdx',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'MDX syntax',
 						placeholder: 'true'
 					},
 					{
@@ -1776,7 +1776,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'unifiedPlaceholders',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Unified placeholder mismatch',
 						placeholder: 'true'
 					}
 				]
@@ -1788,7 +1788,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'qaChecksIgnorableCategories',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'Defines whether a translation with a QA issue of the category can be saved. `false` doesn\'t allow saving translations with a QA issue of the category',
 		routing: {
 			send: {
 				property: 'qaChecksIgnorableCategories',
@@ -1818,7 +1818,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'empty',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Empty translation',
 						placeholder: 'false'
 					},
 					{
@@ -1826,7 +1826,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'size',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Length issues',
 						placeholder: 'true'
 					},
 					{
@@ -1834,7 +1834,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'tags',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Tags mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1842,7 +1842,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'spaces',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spaces mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1850,7 +1850,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'variables',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Placeholders mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1858,7 +1858,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'punctuation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Punctuation mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1866,7 +1866,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'symbolRegister',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Character case mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1874,7 +1874,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'specialSymbols',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Special characters mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1882,7 +1882,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'wrongTranslation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Incorrect translation',
 						placeholder: 'true'
 					},
 					{
@@ -1890,7 +1890,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'spellcheck',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spelling mistakes',
 						placeholder: 'true'
 					},
 					{
@@ -1898,7 +1898,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'icu',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'ICU syntax',
 						placeholder: 'false'
 					},
 					{
@@ -1906,7 +1906,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'terms',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Consistent terminology',
 						placeholder: 'true'
 					},
 					{
@@ -1914,7 +1914,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'duplicate',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Duplicate translation',
 						placeholder: 'false'
 					},
 					{
@@ -1922,7 +1922,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'ftl',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'FTL syntax',
 						placeholder: 'false'
 					},
 					{
@@ -1930,7 +1930,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'android',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Android syntax',
 						placeholder: 'true'
 					},
 					{
@@ -1938,7 +1938,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'numbers',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Numbers mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -1946,7 +1946,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'ai',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'AI-powered check',
 						placeholder: 'true'
 					},
 					{
@@ -1954,7 +1954,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'outdated',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Outdated translation',
 						placeholder: 'true'
 					},
 					{
@@ -1962,7 +1962,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'mdx',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'MDX syntax',
 						placeholder: 'false'
 					},
 					{
@@ -1970,7 +1970,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'unifiedPlaceholders',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Unified placeholder mismatch',
 						placeholder: 'false'
 					}
 				]
@@ -2098,7 +2098,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'glossaryAccessOption',
 		type: 'options',
 		default: '',
-		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
+		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
 		options: [
 			{
 				name: '-',
@@ -2223,7 +2223,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'tmPreTranslate',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'TM Auto-Translate settings. Auto-translation translates only new content as files are uploaded, updated, or their settings change. If several auto-translation methods are enabled, they run in the following order: TM, MT, and AI',
 		routing: {
 			send: {
 				property: 'tmPreTranslate',
@@ -2253,7 +2253,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'enabled',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Defines whether TM auto-translation is enabled',
 						placeholder: 'true'
 					},
 					{
@@ -2261,7 +2261,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'autoApproveOption',
 						type: 'options',
 						default: '',
-						description: undefined,
+						description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
 						options: [
 							{
 								name: '-',
@@ -2295,7 +2295,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'minimumMatchRatio',
 						type: 'options',
 						default: '',
-						description: undefined,
+						description: 'Minimum TM match ratio. Available values:\n * perfect – perfect match\n * 100 – 100% match',
 						options: [
 							{
 								name: '-',
@@ -2321,7 +2321,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'mtPreTranslate',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'MT Auto-Translate settings. Runs on new content the same way as `tmPreTranslate`',
 		routing: {
 			send: {
 				property: 'mtPreTranslate',
@@ -2354,7 +2354,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'enabled',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Defines whether MT auto-translation is enabled',
 						placeholder: 'true'
 					},
 					{
@@ -2365,7 +2365,7 @@ export const projectsProperties: INodeProperties[] = [
 							multipleValues: true
 						},
 						default: {},
-						description: undefined,
+						description: 'MT engines to use, each with its target languages',
 						placeholder: 'Add Item',
 						options: [
 							{
@@ -2377,7 +2377,7 @@ export const projectsProperties: INodeProperties[] = [
 										name: 'mtId',
 										type: 'options',
 										default: '',
-										description: undefined,
+										description: 'MT Engine Identifier. Get via [List MTs](#operation/api.mts.getMany)',
 										routing: {
 											send: {
 												property: 'mtPreTranslate.mts.mtId',
@@ -2423,7 +2423,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'aiPreTranslate',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'AI Auto-Translate settings. Runs on new content the same way as `tmPreTranslate`',
 		routing: {
 			send: {
 				property: 'aiPreTranslate',
@@ -2456,7 +2456,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'enabled',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Defines whether AI auto-translation is enabled',
 						placeholder: 'true'
 					},
 					{
@@ -2467,7 +2467,7 @@ export const projectsProperties: INodeProperties[] = [
 							multipleValues: true
 						},
 						default: {},
-						description: undefined,
+						description: 'AI prompts to use, each with its target languages',
 						placeholder: 'Add Item',
 						options: [
 							{
@@ -3596,6 +3596,13 @@ export const projectsProperties: INodeProperties[] = [
 										type: 'boolean',
 										default: true,
 										description: 'Export comments added by translators.'
+									},
+									{
+										displayName: 'Protect Inline Tags',
+										name: 'protectInlineTags',
+										type: 'boolean',
+										default: false,
+										description: 'If `true`, tags in strings (for example, i18next `<1>` or HTML `<b>`) are exported as XLIFF inline codes, so CAT tools protect them from editing.'
 									}
 								]
 							}
@@ -3842,7 +3849,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'glossaryAccessOption',
 				type: 'options',
 				default: '',
-				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
+				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
 				options: [
 					{
 						name: '-',
@@ -3991,7 +3998,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'qaCheckCategories',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /qaCheckCategories',
+				description: 'Defines which QA check categories are enabled in the project',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -4003,7 +4010,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'empty',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Empty translation',
 								placeholder: 'true'
 							},
 							{
@@ -4011,7 +4018,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'size',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Length issues',
 								placeholder: 'true'
 							},
 							{
@@ -4019,7 +4026,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'tags',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Tags mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4027,7 +4034,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'spaces',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spaces mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4035,7 +4042,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'variables',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Placeholders mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4043,7 +4050,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'punctuation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Punctuation mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4051,7 +4058,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'symbolRegister',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Character case mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4059,7 +4066,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'specialSymbols',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Special characters mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4067,7 +4074,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'wrongTranslation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Incorrect translation',
 								placeholder: 'true'
 							},
 							{
@@ -4075,7 +4082,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'spellcheck',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spelling mistakes',
 								placeholder: 'true'
 							},
 							{
@@ -4083,7 +4090,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'icu',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'ICU syntax',
 								placeholder: 'true'
 							},
 							{
@@ -4091,7 +4098,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'terms',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Consistent terminology',
 								placeholder: 'true'
 							},
 							{
@@ -4099,7 +4106,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'duplicate',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Duplicate translation',
 								placeholder: 'true'
 							},
 							{
@@ -4107,7 +4114,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'ftl',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'FTL syntax',
 								placeholder: 'true'
 							},
 							{
@@ -4115,7 +4122,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'android',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Android syntax',
 								placeholder: 'true'
 							},
 							{
@@ -4123,7 +4130,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'numbers',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Numbers mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4131,7 +4138,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'ai',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'AI-powered check',
 								placeholder: 'true'
 							},
 							{
@@ -4139,7 +4146,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'outdated',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Outdated translation',
 								placeholder: 'true'
 							},
 							{
@@ -4147,7 +4154,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'mdx',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'MDX syntax',
 								placeholder: 'true'
 							},
 							{
@@ -4155,7 +4162,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'unifiedPlaceholders',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Unified placeholder mismatch',
 								placeholder: 'true'
 							}
 						]
@@ -4167,7 +4174,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'qaChecksIgnorableCategories',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /qaChecksIgnorableCategories',
+				description: 'Defines whether a translation with a QA issue of the category can be saved. `false` doesn\'t allow saving translations with a QA issue of the category',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -4179,7 +4186,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'empty',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Empty translation',
 								placeholder: 'false'
 							},
 							{
@@ -4187,7 +4194,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'size',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Length issues',
 								placeholder: 'true'
 							},
 							{
@@ -4195,7 +4202,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'tags',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Tags mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4203,7 +4210,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'spaces',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spaces mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4211,7 +4218,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'variables',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Placeholders mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4219,7 +4226,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'punctuation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Punctuation mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4227,7 +4234,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'symbolRegister',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Character case mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4235,7 +4242,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'specialSymbols',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Special characters mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4243,7 +4250,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'wrongTranslation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Incorrect translation',
 								placeholder: 'true'
 							},
 							{
@@ -4251,7 +4258,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'spellcheck',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spelling mistakes',
 								placeholder: 'true'
 							},
 							{
@@ -4259,7 +4266,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'icu',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'ICU syntax',
 								placeholder: 'false'
 							},
 							{
@@ -4267,7 +4274,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'terms',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Consistent terminology',
 								placeholder: 'true'
 							},
 							{
@@ -4275,7 +4282,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'duplicate',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Duplicate translation',
 								placeholder: 'false'
 							},
 							{
@@ -4283,7 +4290,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'ftl',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'FTL syntax',
 								placeholder: 'false'
 							},
 							{
@@ -4291,7 +4298,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'android',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Android syntax',
 								placeholder: 'true'
 							},
 							{
@@ -4299,7 +4306,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'numbers',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Numbers mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -4307,7 +4314,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'ai',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'AI-powered check',
 								placeholder: 'true'
 							},
 							{
@@ -4315,7 +4322,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'outdated',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Outdated translation',
 								placeholder: 'true'
 							},
 							{
@@ -4323,7 +4330,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'mdx',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'MDX syntax',
 								placeholder: 'false'
 							},
 							{
@@ -4331,7 +4338,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'unifiedPlaceholders',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Unified placeholder mismatch',
 								placeholder: 'false'
 							}
 						]
@@ -4522,7 +4529,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'tmPreTranslate',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /tmPreTranslate',
+				description: 'TM Auto-Translate settings. Auto-translation translates only new content as files are uploaded, updated, or their settings change. If several auto-translation methods are enabled, they run in the following order: TM, MT, and AI',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -4534,7 +4541,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'enabled',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Defines whether TM auto-translation is enabled',
 								placeholder: 'true'
 							},
 							{
@@ -4542,7 +4549,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'autoApproveOption',
 								type: 'options',
 								default: '',
-								description: undefined,
+								description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
 								options: [
 									{
 										name: '-',
@@ -4576,7 +4583,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'minimumMatchRatio',
 								type: 'options',
 								default: '',
-								description: undefined,
+								description: 'Minimum TM match ratio. Available values:\n * perfect – perfect match\n * 100 – 100% match',
 								options: [
 									{
 										name: '-',
@@ -4602,7 +4609,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'mtPreTranslate',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /mtPreTranslate',
+				description: 'MT Auto-Translate settings. Runs on new content the same way as `tmPreTranslate`',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -4614,7 +4621,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'enabled',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Defines whether MT auto-translation is enabled',
 								placeholder: 'true'
 							},
 							{
@@ -4625,7 +4632,7 @@ export const projectsProperties: INodeProperties[] = [
 									multipleValues: true
 								},
 								default: {},
-								description: undefined,
+								description: 'MT engines to use, each with its target languages',
 								placeholder: 'Add Item',
 								options: [
 									{
@@ -4637,7 +4644,7 @@ export const projectsProperties: INodeProperties[] = [
 												name: 'mtId',
 												type: 'options',
 												default: '',
-												description: undefined,
+												description: 'MT Engine Identifier. Get via [List MTs](#operation/api.mts.getMany)',
 												routing: {
 													send: {
 														property: 'mtPreTranslate.mts.mtId',
@@ -4683,7 +4690,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'aiPreTranslate',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /aiPreTranslate',
+				description: 'AI Auto-Translate settings. Runs on new content the same way as `tmPreTranslate`',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -4695,7 +4702,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'enabled',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Defines whether AI auto-translation is enabled',
 								placeholder: 'true'
 							},
 							{
@@ -4706,7 +4713,7 @@ export const projectsProperties: INodeProperties[] = [
 									multipleValues: true
 								},
 								default: {},
-								description: undefined,
+								description: 'AI prompts to use, each with its target languages',
 								placeholder: 'Add Item',
 								options: [
 									{

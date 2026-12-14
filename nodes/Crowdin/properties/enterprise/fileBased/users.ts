@@ -157,7 +157,7 @@ export const usersProperties: INodeProperties[] = [
 				name: 'Invite User',
 				value: 'api.users.post',
 				action: 'Invite User',
-				description: '**Required scopes:** `user` (Read and Write).',
+				description: '**Required scopes:** `user` (Read and Write).\n\nInvites a user to the organization by email and sends them an invitation email. The invited user has the `pending` status until they accept the invitation.',
 				routing: {
 					request: {
 						method: 'POST',

@@ -1361,7 +1361,7 @@ export const applicationsProperties: INodeProperties[] = [
 						name: 'permissions',
 						type: 'fixedCollection',
 						default: {},
-						description: undefined,
+						description: 'Application permissions',
 						placeholder: 'Add Field',
 						options: [
 							{
@@ -1487,7 +1487,7 @@ export const applicationsProperties: INodeProperties[] = [
 															multipleValues: true
 														},
 														default: {},
-														description: undefined,
+														description: 'Ids is available only for restricted value',
 														placeholder: 'Add Item',
 														options: [
 															{
@@ -1542,7 +1542,7 @@ export const applicationsProperties: INodeProperties[] = [
 										name: 'permissions',
 										type: 'fixedCollection',
 										default: {},
-										description: undefined,
+										description: 'Who can access this module',
 										placeholder: 'Add Field',
 										options: [
 											{
@@ -1730,11 +1730,11 @@ export const applicationsProperties: INodeProperties[] = [
 										description: 'UI module definitions: an object whose keys are UI module types and whose values are arrays of module definitions.<br><br>`URL` is not allowed (these apps have no `baseUrl`).<br><br>Allowed module types: `editor-right-panel`, `editor-translations-panel`, `editor-asset-panel`, `editor-background-worker`, `editor-button`, `project-tools`, `project-menu`, `project-menu-crowdsource`, `project-reports`, `group-reports`, `project-integrations`, `profile-resources-menu`, `profile-settings-menu`, `organization-menu`, `organization-settings-menu`, `organization-menu-crowdsource`, `modal`, `chat`, `context-menu`, `navbar-extension`.<br><br>For `context-menu` modules only the `modal` and `redirect` option types are supported (`new_tab` needs a page outside the app bundle, which serverless apps cannot serve).<br><br>An `editor-button` must point (`options.module`) at an existing module of the type its `options.type` opens: `panel` opens `editor-right-panel`, `modal` opens `modal`, `event` opens `editor-right-panel` or `editor-background-worker`. Its key must not reuse a key of those module types, and it must share at least one `environments` entry with its target.'
 									},
 									{
-										displayName: 'Application default permissions',
+										displayName: 'Default Permissions',
 										name: 'default_permissions',
 										type: 'fixedCollection',
 										default: {},
-										description: undefined,
+										description: 'Default audience the app is available to after installation (users and projects)',
 										placeholder: 'Add Field',
 										options: [
 											{
@@ -1874,7 +1874,7 @@ export const applicationsProperties: INodeProperties[] = [
 						name: 'permissions',
 						type: 'fixedCollection',
 						default: {},
-						description: undefined,
+						description: 'Application permissions',
 						placeholder: 'Add Field',
 						options: [
 							{
@@ -2000,7 +2000,7 @@ export const applicationsProperties: INodeProperties[] = [
 															multipleValues: true
 														},
 														default: {},
-														description: undefined,
+														description: 'Ids is available only for restricted value',
 														placeholder: 'Add Item',
 														options: [
 															{
@@ -2055,7 +2055,7 @@ export const applicationsProperties: INodeProperties[] = [
 										name: 'permissions',
 										type: 'fixedCollection',
 										default: {},
-										description: undefined,
+										description: 'Who can access this module',
 										placeholder: 'Add Field',
 										options: [
 											{
@@ -2362,7 +2362,7 @@ export const applicationsProperties: INodeProperties[] = [
 															multipleValues: true
 														},
 														default: {},
-														description: undefined,
+														description: 'Ids is available only for restricted value',
 														placeholder: 'Add Item',
 														options: [
 															{
@@ -2417,7 +2417,7 @@ export const applicationsProperties: INodeProperties[] = [
 										name: 'permissions',
 										type: 'fixedCollection',
 										default: {},
-										description: undefined,
+										description: 'Who can access this module',
 										placeholder: 'Add Field',
 										options: [
 											{

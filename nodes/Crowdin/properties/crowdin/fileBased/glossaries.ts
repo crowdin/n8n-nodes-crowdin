@@ -1018,7 +1018,7 @@ export const glossariesProperties: INodeProperties[] = [
 		name: 'translatable',
 		type: 'boolean',
 		default: true,
-		description: undefined,
+		description: 'Defines whether the concept is translatable. If `false`, its target language terms are not shown in the Editor',
 		routing: {
 			send: {
 				property: 'translatable',
@@ -1121,7 +1121,7 @@ export const glossariesProperties: INodeProperties[] = [
 		name: 'languagesDetails',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'Definition and note for each language of the concept',
 		routing: {
 			send: {
 				property: 'languagesDetails',

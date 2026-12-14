@@ -93,7 +93,7 @@ export const distributionsProperties: INodeProperties[] = [
 				name: 'Edit Distribution',
 				value: 'api.projects.distributions.patch',
 				action: 'Edit Distribution',
-				description: '**Required scopes:** `project.translation` (Read and Write).',
+				description: '**Required scopes:** `project.translation` (Read and Write).\n\nUpdates the name, the content or the pause state of the distribution. Replacing `/isPaused` with `true` takes the distribution content offline: the CDN stops serving it, and the distribution cannot be released until `/isPaused` is set back to `false`. The content is moved in the background, so it can take a moment to go offline or back online.\n\n__Note:__ A distribution cannot be edited while Content Delivery of the whole account is paused',
 				routing: {
 					request: {
 						method: 'PATCH',
@@ -659,6 +659,13 @@ export const distributionsProperties: INodeProperties[] = [
 						'projectId'
 					]
 				}
+			},
+			{
+				displayName: 'Is Paused',
+				name: 'isPaused',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a project manager paused this distribution. While it is paused, its content is not served and it cannot be released'
 			}
 		],
 		routing: {

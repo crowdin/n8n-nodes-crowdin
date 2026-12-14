@@ -183,7 +183,7 @@ export const advisorProperties: INodeProperties[] = [
 		displayName: 'Application Identifier',
 		name: 'applicationIdentifier',
 		required: true,
-		description: undefined,
+		description: 'Identifier of the application. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {

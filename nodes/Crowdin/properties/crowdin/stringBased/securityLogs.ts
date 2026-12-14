@@ -150,7 +150,7 @@ export const securityLogsProperties: INodeProperties[] = [
 	{
 		displayName: 'Event',
 		name: 'event',
-		description: undefined,
+		description: 'Filter security logs by event',
 		default: '',
 		type: 'options',
 		options: [
@@ -325,7 +325,7 @@ export const securityLogsProperties: INodeProperties[] = [
 	{
 		displayName: 'Ip Address',
 		name: 'ipAddress',
-		description: undefined,
+		description: 'Filter security logs by IP address',
 		default: '',
 		type: 'string',
 		routing: {
