@@ -572,7 +572,7 @@ export const stringCommentsProperties: INodeProperties[] = [
 		name: 'text',
 		type: 'string',
 		default: '',
-		description: undefined,
+		description: 'Comment text',
 		routing: {
 			send: {
 				property: 'text',

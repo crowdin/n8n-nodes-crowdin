@@ -982,9 +982,10 @@ function getFieldInfoFromPostSchema(doc, postSchema, patchPath) {
 		if (!resolved) return null;
 	}
 	
-	// Navigate through allOf if present
-	if (resolved.allOf) {
-		for (const subSchema of resolved.allOf) {
+	// Navigate through allOf / oneOf / anyOf if present
+	const subSchemas = resolved.allOf || resolved.oneOf || resolved.anyOf;
+	if (subSchemas) {
+		for (const subSchema of subSchemas) {
 			const result = getFieldInfoFromPostSchema(doc, subSchema, patchPath);
 			if (result) return result;
 		}

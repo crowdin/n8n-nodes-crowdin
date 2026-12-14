@@ -469,7 +469,7 @@ export const placeholdersProperties: INodeProperties[] = [
 		name: 'description',
 		type: 'string',
 		default: '',
-		description: undefined,
+		description: 'Custom placeholder description',
 		routing: {
 			send: {
 				property: 'description',
@@ -496,7 +496,7 @@ export const placeholdersProperties: INodeProperties[] = [
 		name: 'definition',
 		type: 'string',
 		default: '',
-		description: undefined,
+		description: 'Custom placeholder expression. Read more about creating [custom placeholder expressions](https://support.crowdin.com/enterprise/custom-placeholders/#expression-syntax-elements)',
 		routing: {
 			send: {
 				property: 'definition',
@@ -1027,7 +1027,7 @@ export const placeholdersProperties: INodeProperties[] = [
 				name: 'description',
 				type: 'string',
 				default: '',
-				description: 'Value for /description',
+				description: 'Custom placeholder description',
 				placeholder: 'URL validation'
 			},
 			{
@@ -1035,7 +1035,7 @@ export const placeholdersProperties: INodeProperties[] = [
 				name: 'definition',
 				type: 'string',
 				default: '',
-				description: 'Value for /definition',
+				description: 'Custom placeholder expression. Read more about creating [custom placeholder expressions](https://support.crowdin.com/enterprise/custom-placeholders/#expression-syntax-elements)',
 				placeholder: 'start, then "http", maybe "s", then "://", maybe "www.", anything but " ", end'
 			},
 			{

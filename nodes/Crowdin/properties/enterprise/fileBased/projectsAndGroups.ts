@@ -1885,7 +1885,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 										name: 'minRelevant',
 										type: 'number',
 										default: 0,
-										description: 'Minimum match for TM suggestions',
+										description: 'Minimum match for TM suggestions: a match percentage from `40` to `100`, or `101` for a perfect match',
 										placeholder: '60'
 									},
 									{
@@ -2686,7 +2686,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'qaCheckCategories',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'Defines which QA check categories are enabled in the project',
 		routing: {
 			send: {
 				property: 'qaCheckCategories',
@@ -2716,7 +2716,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'empty',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Empty translation',
 						placeholder: 'true'
 					},
 					{
@@ -2724,7 +2724,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'size',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Length issues',
 						placeholder: 'true'
 					},
 					{
@@ -2732,7 +2732,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'tags',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Tags mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2740,7 +2740,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'spaces',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spaces mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2748,7 +2748,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'variables',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Placeholders mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2756,7 +2756,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'punctuation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Punctuation mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2764,7 +2764,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'symbolRegister',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Character case mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2772,7 +2772,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'specialSymbols',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Special characters mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2780,7 +2780,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'wrongTranslation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Incorrect translation',
 						placeholder: 'true'
 					},
 					{
@@ -2788,7 +2788,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'spellcheck',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spelling mistakes',
 						placeholder: 'true'
 					},
 					{
@@ -2796,7 +2796,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'icu',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'ICU syntax',
 						placeholder: 'true'
 					},
 					{
@@ -2804,7 +2804,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'terms',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Consistent terminology',
 						placeholder: 'true'
 					},
 					{
@@ -2812,7 +2812,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'duplicate',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Duplicate translation',
 						placeholder: 'true'
 					},
 					{
@@ -2820,7 +2820,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'ftl',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'FTL syntax',
 						placeholder: 'true'
 					},
 					{
@@ -2828,7 +2828,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'android',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Android syntax',
 						placeholder: 'true'
 					},
 					{
@@ -2836,7 +2836,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'numbers',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Numbers mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2844,7 +2844,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'ai',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'AI-powered check',
 						placeholder: 'true'
 					},
 					{
@@ -2852,7 +2852,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'outdated',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Outdated translation',
 						placeholder: 'true'
 					},
 					{
@@ -2860,7 +2860,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'mdx',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'MDX syntax',
 						placeholder: 'true'
 					},
 					{
@@ -2868,7 +2868,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'unifiedPlaceholders',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Unified placeholder mismatch',
 						placeholder: 'true'
 					}
 				]
@@ -2880,7 +2880,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'qaChecksIgnorableCategories',
 		type: 'fixedCollection',
 		default: {},
-		description: undefined,
+		description: 'Defines whether a translation with a QA issue of the category can be saved. `false` doesn\'t allow saving translations with a QA issue of the category',
 		routing: {
 			send: {
 				property: 'qaChecksIgnorableCategories',
@@ -2910,7 +2910,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'empty',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Empty translation',
 						placeholder: 'false'
 					},
 					{
@@ -2918,7 +2918,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'size',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Length issues',
 						placeholder: 'true'
 					},
 					{
@@ -2926,7 +2926,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'tags',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Tags mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2934,7 +2934,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'spaces',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spaces mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2942,7 +2942,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'variables',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Placeholders mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2950,7 +2950,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'punctuation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Punctuation mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2958,7 +2958,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'symbolRegister',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Character case mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2966,7 +2966,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'specialSymbols',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Special characters mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -2974,7 +2974,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'wrongTranslation',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Incorrect translation',
 						placeholder: 'true'
 					},
 					{
@@ -2982,7 +2982,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'spellcheck',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Spelling mistakes',
 						placeholder: 'true'
 					},
 					{
@@ -2990,7 +2990,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'icu',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'ICU syntax',
 						placeholder: 'false'
 					},
 					{
@@ -2998,7 +2998,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'terms',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Consistent terminology',
 						placeholder: 'true'
 					},
 					{
@@ -3006,7 +3006,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'duplicate',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Duplicate translation',
 						placeholder: 'false'
 					},
 					{
@@ -3014,7 +3014,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'ftl',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'FTL syntax',
 						placeholder: 'false'
 					},
 					{
@@ -3022,7 +3022,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'android',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Android syntax',
 						placeholder: 'true'
 					},
 					{
@@ -3030,7 +3030,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'numbers',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'Numbers mismatch',
 						placeholder: 'true'
 					},
 					{
@@ -3038,7 +3038,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'ai',
 						type: 'boolean',
 						default: true,
-						description: undefined,
+						description: 'AI-powered check',
 						placeholder: 'true'
 					},
 					{
@@ -3046,7 +3046,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'outdated',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Outdated translation',
 						placeholder: 'true'
 					},
 					{
@@ -3054,7 +3054,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'mdx',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'MDX syntax',
 						placeholder: 'false'
 					},
 					{
@@ -3062,7 +3062,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'unifiedPlaceholders',
 						type: 'boolean',
 						default: false,
-						description: undefined,
+						description: 'Unified placeholder mismatch',
 						placeholder: 'false'
 					}
 				]
@@ -3102,7 +3102,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'externalQaCheckIds',
 		type: 'multiOptions',
 		default: [],
-		description: 'App QA checks of translations that run in the project. A check whose app lists only `sources` in `targets` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings',
+		description: 'App QA checks of translations that run in the project. A check whose app lists only `sources` in `targets` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings. Get via [List External QA Checks](#operation/api.external-qa-checks.getMany)',
 		routing: {
 			send: {
 				property: 'externalQaCheckIds',
@@ -3272,7 +3272,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'glossaryAccessOption',
 		type: 'options',
 		default: '',
-		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
+		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
 		options: [
 			{
 				name: '-',
@@ -5055,6 +5055,65 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						}
 					},
 					{
+						displayName: 'Excluded Elements',
+						name: 'excludedElements',
+						type: 'fixedCollection',
+						typeOptions: {
+							multipleValues: true
+						},
+						default: {},
+						description: 'CSS selectors of the elements that are not imported. A MadCap element is selected by its name as written in the file, e.g. `MadCap:conditionalText`.\n\n__Note:__ Applies to files with parser version 10 or later',
+						placeholder: 'Add Item',
+						options: [
+							{
+								displayName: 'Items',
+								name: 'items',
+								values: [
+									{
+										displayName: 'Value',
+										name: '_value',
+										type: 'string',
+										default: '',
+										description: undefined
+									}
+								]
+							}
+						]
+					},
+					{
+						displayName: 'Inline Tags',
+						name: 'inlineTags',
+						type: 'fixedCollection',
+						typeOptions: {
+							multipleValues: true
+						},
+						default: {},
+						description: 'Tags that are kept inside the string as inline tags, on top of the built-in ones.\n\n__Note:__ Applies to files with parser version 10 or later',
+						placeholder: 'Add Item',
+						options: [
+							{
+								displayName: 'Items',
+								name: 'items',
+								values: [
+									{
+										displayName: 'Value',
+										name: '_value',
+										type: 'string',
+										default: '',
+										description: undefined
+									}
+								]
+							}
+						]
+					},
+					{
+						displayName: 'Hide Attribute Values',
+						name: 'hideAttributeValues',
+						type: 'boolean',
+						default: true,
+						description: 'If `true`, attribute values such as image sources and link targets are imported as hidden strings.\n\n__Note:__ Applies to files with parser version 10 or later'
+					},
+					{
 						displayName: 'Export Pattern',
 						name: 'exportPattern',
 						type: 'string',
@@ -6354,6 +6413,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 										type: 'boolean',
 										default: true,
 										description: 'Export comments added by translators.'
+									},
+									{
+										displayName: 'Protect Inline Tags',
+										name: 'protectInlineTags',
+										type: 'boolean',
+										default: false,
+										description: 'If `true`, tags in strings (for example, i18next `<1>` or HTML `<b>`) are exported as XLIFF inline codes, so CAT tools protect them from editing.'
 									}
 								]
 							}
@@ -6747,7 +6813,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'glossaryAccessOption',
 				type: 'options',
 				default: '',
-				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
+				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
 				options: [
 					{
 						name: '-',
@@ -6864,7 +6930,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'qaCheckCategories',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /qaCheckCategories',
+				description: 'Defines which QA check categories are enabled in the project',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -6876,7 +6942,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'empty',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Empty translation',
 								placeholder: 'true'
 							},
 							{
@@ -6884,7 +6950,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'size',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Length issues',
 								placeholder: 'true'
 							},
 							{
@@ -6892,7 +6958,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'tags',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Tags mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -6900,7 +6966,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'spaces',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spaces mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -6908,7 +6974,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'variables',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Placeholders mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -6916,7 +6982,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'punctuation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Punctuation mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -6924,7 +6990,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'symbolRegister',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Character case mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -6932,7 +6998,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'specialSymbols',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Special characters mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -6940,7 +7006,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'wrongTranslation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Incorrect translation',
 								placeholder: 'true'
 							},
 							{
@@ -6948,7 +7014,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'spellcheck',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spelling mistakes',
 								placeholder: 'true'
 							},
 							{
@@ -6956,7 +7022,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'icu',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'ICU syntax',
 								placeholder: 'true'
 							},
 							{
@@ -6964,7 +7030,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'terms',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Consistent terminology',
 								placeholder: 'true'
 							},
 							{
@@ -6972,7 +7038,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'duplicate',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Duplicate translation',
 								placeholder: 'true'
 							},
 							{
@@ -6980,7 +7046,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'ftl',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'FTL syntax',
 								placeholder: 'true'
 							},
 							{
@@ -6988,7 +7054,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'android',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Android syntax',
 								placeholder: 'true'
 							},
 							{
@@ -6996,7 +7062,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'numbers',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Numbers mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7004,7 +7070,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'ai',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'AI-powered check',
 								placeholder: 'true'
 							},
 							{
@@ -7012,7 +7078,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'outdated',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Outdated translation',
 								placeholder: 'true'
 							},
 							{
@@ -7020,7 +7086,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'mdx',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'MDX syntax',
 								placeholder: 'true'
 							},
 							{
@@ -7028,7 +7094,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'unifiedPlaceholders',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Unified placeholder mismatch',
 								placeholder: 'true'
 							}
 						]
@@ -7040,7 +7106,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'externalQaCheckIds',
 				type: 'multiOptions',
 				default: [],
-				description: 'App QA checks of translations that run in the project. A check whose app lists only `sources` in `targets` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings',
+				description: 'App QA checks of translations that run in the project. A check whose app lists only `sources` in `targets` gets 400 `notInArray`: a check of source strings is switched on for a project on its Quality assurance page. Saving the project drops from the list the id of a check that runs on source strings. Get via [List External QA Checks](#operation/api.external-qa-checks.getMany)',
 				typeOptions: {
 					loadOptionsMethod: 'getExternalQaChecksMulti'
 				}
@@ -7058,7 +7124,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'qaChecksIgnorableCategories',
 				type: 'fixedCollection',
 				default: {},
-				description: 'Value for /qaChecksIgnorableCategories',
+				description: 'Defines whether a translation with a QA issue of the category can be saved. `false` doesn\'t allow saving translations with a QA issue of the category',
 				placeholder: 'Add Field',
 				options: [
 					{
@@ -7070,7 +7136,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'empty',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Empty translation',
 								placeholder: 'false'
 							},
 							{
@@ -7078,7 +7144,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'size',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Length issues',
 								placeholder: 'true'
 							},
 							{
@@ -7086,7 +7152,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'tags',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Tags mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7094,7 +7160,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'spaces',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spaces mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7102,7 +7168,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'variables',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Placeholders mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7110,7 +7176,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'punctuation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Punctuation mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7118,7 +7184,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'symbolRegister',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Character case mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7126,7 +7192,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'specialSymbols',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Special characters mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7134,7 +7200,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'wrongTranslation',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Incorrect translation',
 								placeholder: 'true'
 							},
 							{
@@ -7142,7 +7208,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'spellcheck',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Spelling mistakes',
 								placeholder: 'true'
 							},
 							{
@@ -7150,7 +7216,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'icu',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'ICU syntax',
 								placeholder: 'false'
 							},
 							{
@@ -7158,7 +7224,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'terms',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Consistent terminology',
 								placeholder: 'true'
 							},
 							{
@@ -7166,7 +7232,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'duplicate',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Duplicate translation',
 								placeholder: 'false'
 							},
 							{
@@ -7174,7 +7240,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'ftl',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'FTL syntax',
 								placeholder: 'false'
 							},
 							{
@@ -7182,7 +7248,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'android',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Android syntax',
 								placeholder: 'true'
 							},
 							{
@@ -7190,7 +7256,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'numbers',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'Numbers mismatch',
 								placeholder: 'true'
 							},
 							{
@@ -7198,7 +7264,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'ai',
 								type: 'boolean',
 								default: true,
-								description: undefined,
+								description: 'AI-powered check',
 								placeholder: 'true'
 							},
 							{
@@ -7206,7 +7272,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'outdated',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Outdated translation',
 								placeholder: 'true'
 							},
 							{
@@ -7214,7 +7280,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'mdx',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'MDX syntax',
 								placeholder: 'false'
 							},
 							{
@@ -7222,7 +7288,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'unifiedPlaceholders',
 								type: 'boolean',
 								default: false,
-								description: undefined,
+								description: 'Unified placeholder mismatch',
 								placeholder: 'false'
 							}
 						]
@@ -7650,7 +7716,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 												name: 'minRelevant',
 												type: 'number',
 												default: 0,
-												description: 'Minimum match for TM suggestions',
+												description: 'Minimum match for TM suggestions: a match percentage from `40` to `100`, or `101` for a perfect match',
 												placeholder: '60'
 											},
 											{
@@ -8879,6 +8945,65 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								typeOptions: {
 									loadOptionsMethod: 'getStorages'
 								}
+							},
+							{
+								displayName: 'Excluded Elements',
+								name: 'excludedElements',
+								type: 'fixedCollection',
+								typeOptions: {
+									multipleValues: true
+								},
+								default: {},
+								description: 'CSS selectors of the elements that are not imported. A MadCap element is selected by its name as written in the file, e.g. `MadCap:conditionalText`.\n\n__Note:__ Applies to files with parser version 10 or later',
+								placeholder: 'Add Item',
+								options: [
+									{
+										name: 'items',
+										displayName: 'Items',
+										values: [
+											{
+												displayName: 'Value',
+												name: '_value',
+												type: 'string',
+												default: '',
+												description: undefined
+											}
+										]
+									}
+								]
+							},
+							{
+								displayName: 'Inline Tags',
+								name: 'inlineTags',
+								type: 'fixedCollection',
+								typeOptions: {
+									multipleValues: true
+								},
+								default: {},
+								description: 'Tags that are kept inside the string as inline tags, on top of the built-in ones.\n\n__Note:__ Applies to files with parser version 10 or later',
+								placeholder: 'Add Item',
+								options: [
+									{
+										name: 'items',
+										displayName: 'Items',
+										values: [
+											{
+												displayName: 'Value',
+												name: '_value',
+												type: 'string',
+												default: '',
+												description: undefined
+											}
+										]
+									}
+								]
+							},
+							{
+								displayName: 'Hide Attribute Values',
+								name: 'hideAttributeValues',
+								type: 'boolean',
+								default: true,
+								description: 'If `true`, attribute values such as image sources and link targets are imported as hidden strings.\n\n__Note:__ Applies to files with parser version 10 or later'
 							},
 							{
 								displayName: 'Export Pattern',

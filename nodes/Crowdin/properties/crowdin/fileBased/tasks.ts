@@ -1906,7 +1906,7 @@ export const tasksProperties: INodeProperties[] = [
 											multipleValues: true
 										},
 										default: {},
-										description: undefined,
+										description: 'Task assigned users',
 										placeholder: 'Add Item',
 										options: [
 											{
@@ -2131,7 +2131,7 @@ export const tasksProperties: INodeProperties[] = [
 											multipleValues: true
 										},
 										default: {},
-										description: undefined,
+										description: 'Task assigned users',
 										placeholder: 'Add Item',
 										options: [
 											{
@@ -2312,7 +2312,7 @@ export const tasksProperties: INodeProperties[] = [
 							multipleValues: true
 						},
 						default: {},
-						description: undefined,
+						description: 'Task assigned users',
 						placeholder: 'Add Item',
 						options: [
 							{

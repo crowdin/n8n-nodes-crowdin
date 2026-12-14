@@ -605,7 +605,7 @@ export const stringAssetCommentsProperties: INodeProperties[] = [
 						name: 'text',
 						type: 'string',
 						default: '',
-						description: undefined,
+						description: 'Comment text',
 						required: true,
 						placeholder: 'some issue with translation'
 					},
@@ -728,7 +728,7 @@ export const stringAssetCommentsProperties: INodeProperties[] = [
 						name: 'text',
 						type: 'string',
 						default: '',
-						description: undefined,
+						description: 'Comment text',
 						required: true,
 						placeholder: 'some issue with asset'
 					},

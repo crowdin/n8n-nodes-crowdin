@@ -835,7 +835,7 @@ export const reportsProperties: INodeProperties[] = [
 	{
 		displayName: 'Name',
 		name: 'name',
-		description: undefined,
+		description: 'Filter report archives by report name',
 		default: '',
 		type: 'options',
 		options: [
@@ -2142,14 +2142,14 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'calculateInternalMatches',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Calculates all internal matches, displaying the number of strings that can be added to a TM and used if translated in the original order.\n\n__Note:__ These calculations are approximate, as the strings may be translated in a different order.'
 									},
 									{
 										displayName: 'Include Pre Translated Strings',
 										name: 'includePreTranslatedStrings',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Include strings that were auto-translated via TM, MT, or AI, provided they have not yet been approved.'
 									},
 									{
 										displayName: 'Language Id',
@@ -2540,14 +2540,14 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'calculateInternalMatches',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Calculates all internal matches, displaying the number of strings that can be added to a TM and used if translated in the original order.\n\n__Note:__ These calculations are approximate, as the strings may be translated in a different order.'
 									},
 									{
 										displayName: 'Include Pre Translated Strings',
 										name: 'includePreTranslatedStrings',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Include strings that were auto-translated via TM, MT, or AI, provided they have not yet been approved.'
 									},
 									{
 										displayName: 'Task Ids',
@@ -4718,7 +4718,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'mode',
 										type: 'options',
 										default: '',
-										description: undefined,
+										description: 'Defines report mode',
 										options: [
 											{
 												name: '-',
@@ -5007,7 +5007,7 @@ export const reportsProperties: INodeProperties[] = [
 														name: 'hourly',
 														type: 'number',
 														default: undefined,
-														description: undefined,
+														description: 'Hourly rate',
 														placeholder: '0.1',
 														required: true
 													}
@@ -5038,7 +5038,7 @@ export const reportsProperties: INodeProperties[] = [
 															loadOptionsMethod: 'getLanguagesMulti'
 														},
 														default: [],
-														description: undefined,
+														description: 'Array of language ids. Get via [List Supported Languages](#operation/api.languages.getMany)',
 														required: true
 													},
 													{
@@ -5057,7 +5057,7 @@ export const reportsProperties: INodeProperties[] = [
 														name: 'hourly',
 														type: 'number',
 														default: undefined,
-														description: undefined,
+														description: 'Hourly rate',
 														placeholder: '0.1',
 														required: true
 													}
@@ -5624,7 +5624,7 @@ export const reportsProperties: INodeProperties[] = [
 																		type: 'string',
 																		default: '',
 																		description: 'Match type, %. Possible values: `perfect`, `100`, or a percentage range (e.g., `99-82`, `81-60`)',
-																		placeholder: '100-82',
+																		placeholder: '99-82',
 																		required: true
 																	},
 																	{
@@ -5700,7 +5700,7 @@ export const reportsProperties: INodeProperties[] = [
 																		type: 'string',
 																		default: '',
 																		description: 'Match type, %. Possible values: `100` or a percentage range (e.g., `99-82`, `81-60`)',
-																		placeholder: '100-93',
+																		placeholder: '99-82',
 																		required: true
 																	},
 																	{
@@ -5764,14 +5764,14 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'calculateInternalMatches',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Calculates all internal matches, displaying the number of strings that can be added to a TM and used if translated in the original order.\n\n__Note:__ These calculations are approximate, as the strings may be translated in a different order.'
 									},
 									{
 										displayName: 'Include Pre Translated Strings',
 										name: 'includePreTranslatedStrings',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Include strings that were auto-translated via TM, MT, or AI, provided they have not yet been approved.'
 									},
 									{
 										displayName: 'Use Category Based Proofread Rates',
@@ -5973,7 +5973,7 @@ export const reportsProperties: INodeProperties[] = [
 														name: 'hourly',
 														type: 'number',
 														default: undefined,
-														description: undefined,
+														description: 'Hourly rate',
 														placeholder: '0.1',
 														required: true
 													}
@@ -6024,7 +6024,7 @@ export const reportsProperties: INodeProperties[] = [
 														name: 'hourly',
 														type: 'number',
 														default: undefined,
-														description: undefined,
+														description: 'Hourly rate',
 														placeholder: '0.1',
 														required: true
 													}
@@ -6560,7 +6560,7 @@ export const reportsProperties: INodeProperties[] = [
 																		type: 'string',
 																		default: '',
 																		description: 'Match type, %. Possible values: `perfect`, `100`, or a percentage range (e.g., `99-82`, `81-60`)',
-																		placeholder: '100-82',
+																		placeholder: '99-82',
 																		required: true
 																	},
 																	{
@@ -6636,7 +6636,7 @@ export const reportsProperties: INodeProperties[] = [
 																		type: 'string',
 																		default: '',
 																		description: 'Match type, %. Possible values: `100` or a percentage range (e.g., `99-82`, `81-60`)',
-																		placeholder: '100-93',
+																		placeholder: '99-82',
 																		required: true
 																	},
 																	{
@@ -6700,14 +6700,14 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'calculateInternalMatches',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Calculates all internal matches, displaying the number of strings that can be added to a TM and used if translated in the original order.\n\n__Note:__ These calculations are approximate, as the strings may be translated in a different order.'
 									},
 									{
 										displayName: 'Include Pre Translated Strings',
 										name: 'includePreTranslatedStrings',
 										type: 'boolean',
 										default: false,
-										description: undefined
+										description: 'Include strings that were auto-translated via TM, MT, or AI, provided they have not yet been approved.'
 									},
 									{
 										displayName: 'Use Category Based Proofread Rates',
@@ -6893,7 +6893,7 @@ export const reportsProperties: INodeProperties[] = [
 														name: 'hourly',
 														type: 'number',
 														default: undefined,
-														description: undefined,
+														description: 'Hourly rate',
 														placeholder: '0.1',
 														required: true
 													}
@@ -6933,7 +6933,7 @@ export const reportsProperties: INodeProperties[] = [
 														name: 'hourly',
 														type: 'number',
 														default: undefined,
-														description: undefined,
+														description: 'Hourly rate',
 														placeholder: '0.1',
 														required: true
 													}
