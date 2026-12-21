@@ -2654,19 +2654,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -2812,19 +2816,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -2962,19 +2970,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -3120,19 +3132,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -3294,19 +3310,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -3902,19 +3922,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -6885,19 +6909,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -7043,19 +7071,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -7193,19 +7225,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -7351,19 +7387,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -7525,19 +7565,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -8133,19 +8177,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -11975,19 +12023,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -12119,19 +12171,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -12255,19 +12311,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -12399,19 +12459,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -12559,19 +12623,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -13504,19 +13572,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},

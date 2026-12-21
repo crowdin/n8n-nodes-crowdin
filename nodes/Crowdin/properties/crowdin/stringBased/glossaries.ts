@@ -1564,11 +1564,13 @@ export const glossariesProperties: INodeProperties[] = [
 			},
 			{
 				name: 'concepts',
-				value: 'concepts'
+				value: 'concepts',
+				description: 'Every term of the concept (default)'
 			},
 			{
 				name: 'terms',
-				value: 'terms'
+				value: 'terms',
+				description: 'Only the terms that match the active filters'
 			}
 		],
 		routing: {

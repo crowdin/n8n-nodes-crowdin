@@ -1180,79 +1180,98 @@ export const sourceStringsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'auto',
-				value: 'auto'
+				value: 'auto',
+				description: 'Try to detect file type by extension or MIME type. An empty value works the same'
 			},
 			{
 				name: 'android',
-				value: 'android'
+				value: 'android',
+				description: 'Android (*.xml)'
 			},
 			{
 				name: 'macosx',
-				value: 'macosx'
+				value: 'macosx',
+				description: 'Mac OS X / iOS (*.strings)'
 			},
 			{
 				name: 'arb',
-				value: 'arb'
+				value: 'arb',
+				description: 'Application Resource Bundle (*.arb)'
 			},
 			{
 				name: 'csv',
-				value: 'csv'
+				value: 'csv',
+				description: 'Comma Separated Values (*.csv)'
 			},
 			{
 				name: 'json',
-				value: 'json'
+				value: 'json',
+				description: 'Generic JSON (*.json)'
 			},
 			{
 				name: 'xlsx',
-				value: 'xlsx'
+				value: 'xlsx',
+				description: 'Microsoft Excel (*.xlsx)'
 			},
 			{
 				name: 'xliff',
-				value: 'xliff'
+				value: 'xliff',
+				description: 'XLIFF (*.xliff, *.xlf)'
 			},
 			{
 				name: 'xliff_two',
-				value: 'xliff_two'
+				value: 'xliff_two',
+				description: 'XLIFF 2.0 (*.xliff, *.xlf)'
 			},
 			{
 				name: 'resx',
-				value: 'resx'
+				value: 'resx',
+				description: '.NET, Windows Phone (*.resx)'
 			},
 			{
 				name: 'gettext',
-				value: 'gettext'
+				value: 'gettext',
+				description: 'GNU GetText (*.po, *.pot)'
 			},
 			{
 				name: 'i18next_json',
-				value: 'i18next_json'
+				value: 'i18next_json',
+				description: 'i18next (*.json)'
 			},
 			{
 				name: 'properties',
-				value: 'properties'
+				value: 'properties',
+				description: 'Java (*.properties)'
 			},
 			{
 				name: 'properties_xml',
-				value: 'properties_xml'
+				value: 'properties_xml',
+				description: 'Java Application (*.xml)'
 			},
 			{
 				name: 'properties_play',
-				value: 'properties_play'
+				value: 'properties_play',
+				description: 'Play Framework'
 			},
 			{
 				name: 'yaml',
-				value: 'yaml'
+				value: 'yaml',
+				description: 'Ruby On Rails (*.yaml, *.yml)'
 			},
 			{
 				name: 'string_catalog',
-				value: 'string_catalog'
+				value: 'string_catalog',
+				description: 'String Catalog (*.xcstrings)'
 			},
 			{
 				name: 'nestjs_i18n',
-				value: 'nestjs_i18n'
+				value: 'nestjs_i18n',
+				description: 'NestJS i18n (*.json)'
 			},
 			{
 				name: 'stringsdict',
-				value: 'stringsdict'
+				value: 'stringsdict',
+				description: 'iOS (*.stringsdict)'
 			}
 		],
 		routing: {

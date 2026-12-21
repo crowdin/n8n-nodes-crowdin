@@ -1761,11 +1761,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											}
 										]
 									},
@@ -1828,11 +1830,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -1862,11 +1866,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -1928,11 +1934,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'Tasks on any workflow step, and tasks not assigned to a workflow step'
 											},
 											{
 												name: 'sameWorkflowStep',
-												value: 'sameWorkflowStep'
+												value: 'sameWorkflowStep',
+												description: 'Only tasks on the same workflow step as this task'
 											}
 										]
 									},
@@ -2131,11 +2139,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											}
 										]
 									},
@@ -2230,11 +2240,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'Tasks on any workflow step, and tasks not assigned to a workflow step'
 											},
 											{
 												name: 'sameWorkflowStep',
-												value: 'sameWorkflowStep'
+												value: 'sameWorkflowStep',
+												description: 'Only tasks on the same workflow step as this task'
 											}
 										]
 									},
@@ -2520,11 +2532,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2554,11 +2568,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2591,11 +2607,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'Tasks on any workflow step, and tasks not assigned to a workflow step'
 											},
 											{
 												name: 'sameWorkflowStep',
-												value: 'sameWorkflowStep'
+												value: 'sameWorkflowStep',
+												description: 'Only tasks on the same workflow step as this task'
 											}
 										]
 									},
@@ -2753,11 +2771,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2790,11 +2810,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'Tasks on any workflow step, and tasks not assigned to a workflow step'
 											},
 											{
 												name: 'sameWorkflowStep',
-												value: 'sameWorkflowStep'
+												value: 'sameWorkflowStep',
+												description: 'Only tasks on the same workflow step as this task'
 											}
 										]
 									},
@@ -2909,11 +2931,13 @@ export const tasksProperties: INodeProperties[] = [
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Proofread'
 							},
 							{
 								name: '3',
-								value: 3
+								value: 3,
+								description: 'Proofread by vendor (requires `vendor` field)'
 							}
 						]
 					},

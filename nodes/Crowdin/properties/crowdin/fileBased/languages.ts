@@ -324,11 +324,13 @@ export const languagesProperties: INodeProperties[] = [
 		options: [
 			{
 				name: 'ltr',
-				value: 'ltr'
+				value: 'ltr',
+				description: 'Left-to-right'
 			},
 			{
 				name: 'rtl',
-				value: 'rtl'
+				value: 'rtl',
+				description: 'Right-to-left'
 			}
 		],
 		routing: {
@@ -600,11 +602,13 @@ export const languagesProperties: INodeProperties[] = [
 					},
 					{
 						name: 'ltr',
-						value: 'ltr'
+						value: 'ltr',
+						description: 'Left-to-right'
 					},
 					{
 						name: 'rtl',
-						value: 'rtl'
+						value: 'rtl',
+						description: 'Right-to-left'
 					}
 				]
 			},

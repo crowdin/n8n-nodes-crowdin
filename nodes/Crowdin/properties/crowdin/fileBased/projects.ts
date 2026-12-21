@@ -910,11 +910,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			}
 		],
 		routing: {
@@ -1090,11 +1092,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'open',
-				value: 'open'
+				value: 'open',
+				description: 'Anyone can join the project'
 			},
 			{
 				name: 'private',
-				value: 'private'
+				value: 'private',
+				description: 'Only invited users can join the project'
 			}
 		],
 		routing: {
@@ -1129,11 +1133,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'open',
-				value: 'open'
+				value: 'open',
+				description: 'Each project user can access all project languages'
 			},
 			{
 				name: 'moderate',
-				value: 'moderate'
+				value: 'moderate',
+				description: 'Users should join each project language separately'
 			}
 		],
 		routing: {
@@ -1220,15 +1226,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Auto'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Count tags'
 			},
 			{
 				name: '2',
-				value: 2
+				value: 2,
+				description: 'Skip tags'
 			}
 		],
 		routing: {
@@ -2067,15 +2076,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'readOnly',
-				value: 'readOnly'
+				value: 'readOnly',
+				description: 'Members can view glossary terms but cannot make any changes'
 			},
 			{
 				name: 'fullAccess',
-				value: 'fullAccess'
+				value: 'fullAccess',
+				description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 			},
 			{
 				name: 'manageDrafts',
-				value: 'manageDrafts'
+				value: 'manageDrafts',
+				description: 'Members can view, edit, add, and delete draft glossary terms'
 			}
 		],
 		routing: {
@@ -2234,19 +2246,23 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'perfectMatchOnly',
-								value: 'perfectMatchOnly'
+								value: 'perfectMatchOnly',
+								description: 'With perfect TM match'
 							},
 							{
 								name: 'exceptAutoSubstituted',
-								value: 'exceptAutoSubstituted'
+								value: 'exceptAutoSubstituted',
+								description: 'All (skip auto-substituted suggestions)'
 							},
 							{
 								name: 'perfectMatchApprovedOnly',
-								value: 'perfectMatchApprovedOnly'
+								value: 'perfectMatchApprovedOnly',
+								description: 'With perfect TM match (approved previously)'
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'No auto-approve'
 							}
 						],
 						placeholder: 'all'
@@ -2264,11 +2280,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'perfect',
-								value: 'perfect'
+								value: 'perfect',
+								description: 'Perfect match'
 							},
 							{
 								name: '100',
-								value: '100'
+								value: '100',
+								description: '100% match'
 							}
 						],
 						placeholder: 'perfect'
@@ -2791,11 +2809,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			}
 		],
 		routing: {
@@ -2855,15 +2875,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'segmentContext',
-				value: 'segmentContext'
+				value: 'segmentContext',
+				description: 'Searching by context'
 			},
 			{
 				name: 'auto',
-				value: 'auto'
+				value: 'auto',
+				description: 'Context search for key-value formats and segment search for others'
 			},
 			{
 				name: 'prevAndNextSegment',
-				value: 'prevAndNextSegment'
+				value: 'prevAndNextSegment',
+				description: 'Search by previous and next segment'
 			}
 		],
 		routing: {
@@ -3149,19 +3172,23 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: '0',
-								value: 0
+								value: 0,
+								description: 'Do not escape single quote'
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Escape single quote by another single quote'
 							},
 							{
 								name: '2',
-								value: 2
+								value: 2,
+								description: 'Escape single quote by a backslash'
 							},
 							{
 								name: '3',
-								value: 3
+								value: 3,
+								description: 'Escape single quote by another single quote only in strings containing variables (`{0}`)'
 							}
 						]
 					},
@@ -3178,11 +3205,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: '0',
-								value: 0
+								value: 0,
+								description: 'Do not escape special characters'
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Escape special characters by a backslash'
 							}
 						]
 					}
@@ -3699,11 +3728,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'mdx_v1',
-								value: 'mdx_v1'
+								value: 'mdx_v1',
+								description: 'MDX (v1)'
 							},
 							{
 								name: 'mdx_v2',
-								value: 'mdx_v2'
+								value: 'mdx_v2',
+								description: 'MDX (v2)'
 							}
 						]
 					},
@@ -4765,11 +4796,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'i18next_json',
-								value: 'i18next_json'
+								value: 'i18next_json',
+								description: 'i18next (*.json)'
 							},
 							{
 								name: 'nestjs_i18n',
-								value: 'nestjs_i18n'
+								value: 'nestjs_i18n',
+								description: 'NestJS i18n'
 							}
 						],
 						placeholder: 'nestjs_i18n'
@@ -5063,11 +5096,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'single',
-								value: 'single'
+								value: 'single',
+								description: 'Output will be enclosed in single quotes'
 							},
 							{
 								name: 'double',
-								value: 'double'
+								value: 'double',
+								description: 'Output will be enclosed in double quotes'
 							}
 						]
 					}
@@ -5725,11 +5760,13 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'open',
-						value: 'open'
+						value: 'open',
+						description: 'Anyone can join the project'
 					},
 					{
 						name: 'private',
-						value: 'private'
+						value: 'private',
+						description: 'Only invited users can join the project'
 					}
 				]
 			},
@@ -5746,11 +5783,13 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'open',
-						value: 'open'
+						value: 'open',
+						description: 'Each project user can access all project languages'
 					},
 					{
 						name: 'moderate',
-						value: 'moderate'
+						value: 'moderate',
+						description: 'Users should join each project language separately'
 					}
 				]
 			},
@@ -5767,15 +5806,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'readOnly',
-						value: 'readOnly'
+						value: 'readOnly',
+						description: 'Members can view glossary terms but cannot make any changes'
 					},
 					{
 						name: 'fullAccess',
-						value: 'fullAccess'
+						value: 'fullAccess',
+						description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 					},
 					{
 						name: 'manageDrafts',
-						value: 'manageDrafts'
+						value: 'manageDrafts',
+						description: 'Members can view, edit, add, and delete draft glossary terms'
 					}
 				]
 			},
@@ -5899,15 +5941,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: '0',
-						value: 0
+						value: 0,
+						description: 'Auto'
 					},
 					{
 						name: '1',
-						value: 1
+						value: 1,
+						description: 'Count tags'
 					},
 					{
 						name: '2',
-						value: 2
+						value: 2,
+						description: 'Skip tags'
 					}
 				]
 			},
@@ -6461,15 +6506,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'segmentContext',
-						value: 'segmentContext'
+						value: 'segmentContext',
+						description: 'Searching by context'
 					},
 					{
 						name: 'auto',
-						value: 'auto'
+						value: 'auto',
+						description: 'Context search for key-value formats and segment search for others'
 					},
 					{
 						name: 'prevAndNextSegment',
-						value: 'prevAndNextSegment'
+						value: 'prevAndNextSegment',
+						description: 'Search by previous and next segment'
 					}
 				]
 			},
@@ -6510,19 +6558,23 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'perfectMatchOnly',
-										value: 'perfectMatchOnly'
+										value: 'perfectMatchOnly',
+										description: 'With perfect TM match'
 									},
 									{
 										name: 'exceptAutoSubstituted',
-										value: 'exceptAutoSubstituted'
+										value: 'exceptAutoSubstituted',
+										description: 'All (skip auto-substituted suggestions)'
 									},
 									{
 										name: 'perfectMatchApprovedOnly',
-										value: 'perfectMatchApprovedOnly'
+										value: 'perfectMatchApprovedOnly',
+										description: 'With perfect TM match (approved previously)'
 									},
 									{
 										name: 'none',
-										value: 'none'
+										value: 'none',
+										description: 'No auto-approve'
 									}
 								],
 								placeholder: 'all'
@@ -6540,11 +6592,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'perfect',
-										value: 'perfect'
+										value: 'perfect',
+										description: 'Perfect match'
 									},
 									{
 										name: '100',
-										value: '100'
+										value: '100',
+										description: '100% match'
 									}
 								],
 								placeholder: 'perfect'
@@ -6817,19 +6871,23 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: '0',
-										value: 0
+										value: 0,
+										description: 'Do not escape single quote'
 									},
 									{
 										name: '1',
-										value: 1
+										value: 1,
+										description: 'Escape single quote by another single quote'
 									},
 									{
 										name: '2',
-										value: 2
+										value: 2,
+										description: 'Escape single quote by a backslash'
 									},
 									{
 										name: '3',
-										value: 3
+										value: 3,
+										description: 'Escape single quote by another single quote only in strings containing variables (`{0}`)'
 									}
 								]
 							},
@@ -6846,11 +6904,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: '0',
-										value: 0
+										value: 0,
+										description: 'Do not escape special characters'
 									},
 									{
 										name: '1',
-										value: 1
+										value: 1,
+										description: 'Escape special characters by a backslash'
 									}
 								]
 							}
@@ -7367,11 +7427,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'mdx_v1',
-										value: 'mdx_v1'
+										value: 'mdx_v1',
+										description: 'MDX (v1)'
 									},
 									{
 										name: 'mdx_v2',
-										value: 'mdx_v2'
+										value: 'mdx_v2',
+										description: 'MDX (v2)'
 									}
 								]
 							},
@@ -8433,11 +8495,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'i18next_json',
-										value: 'i18next_json'
+										value: 'i18next_json',
+										description: 'i18next (*.json)'
 									},
 									{
 										name: 'nestjs_i18n',
-										value: 'nestjs_i18n'
+										value: 'nestjs_i18n',
+										description: 'NestJS i18n'
 									}
 								],
 								placeholder: 'nestjs_i18n'
@@ -8731,11 +8795,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'single',
-										value: 'single'
+										value: 'single',
+										description: 'Output will be enclosed in single quotes'
 									},
 									{
 										name: 'double',
-										value: 'double'
+										value: 'double',
+										description: 'Output will be enclosed in double quotes'
 									}
 								]
 							}

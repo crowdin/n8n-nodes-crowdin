@@ -1174,6 +1174,8 @@ let enumArraysMetadata = new Map();
 /** Map of single-value enums: "operationId:fieldName" -> { values, description } */
 let singleEnumsMetadata = new Map();
 
+let enumDescriptionsMetadata = new Map();
+
 /** Set of operationIds that are batch operations (array body transformed) */
 let batchOperationIds = new Set();
 
@@ -1837,6 +1839,44 @@ function markSingleEnumsInSpec(doc) {
 	}
 	
 	return markedCount;
+}
+
+function enumDescriptionsKey(fieldName, enumValues) {
+	return `${fieldName}:${enumValues.map(String).sort().join('|')}`;
+}
+
+function markEnumDescriptionsInSpec(doc) {
+	const visitedRefs = new Set();
+
+	function walk(node, fieldName) {
+		if (!node || typeof node !== 'object') return;
+
+		if (node.$ref) {
+			const visitKey = `${node.$ref}:${fieldName}`;
+			if (visitedRefs.has(visitKey)) return;
+			visitedRefs.add(visitKey);
+			walk(resolveRef(doc, node.$ref), fieldName);
+			return;
+		}
+
+		if (fieldName && Array.isArray(node.enum) && node['x-enumDescriptions']) {
+			enumDescriptionsMetadata.set(enumDescriptionsKey(fieldName, node.enum), node['x-enumDescriptions']);
+		}
+
+		const ownFieldName = node.in && node.name ? node.name : fieldName;
+
+		for (const [key, value] of Object.entries(node)) {
+			if (key === 'properties' && value && typeof value === 'object') {
+				for (const [propName, propSchema] of Object.entries(value)) {
+					walk(propSchema, propName);
+				}
+			} else {
+				walk(value, ownFieldName);
+			}
+		}
+	}
+
+	walk(doc.paths, null);
 }
 
 /**
@@ -5112,10 +5152,12 @@ function buildFieldFromSchema(name, schema, parentPath, doc = null, depth = 0) {
 function findPaginatedOperations(properties) {
 	const opsWithLimit = new Map();
 	const opsWithOffset = new Set();
+	const opsWithCursor = new Set();
 
 	for (const prop of properties) {
 		const isLimitOrOffset = prop.name === 'limit' || prop.name === 'offset';
-		if (!isLimitOrOffset || !prop.displayOptions?.show?.operation) {
+		const isCursorMode = prop.name === 'pagination' && prop.options?.some(option => option.value === 'cursor');
+		if ((!isLimitOrOffset && !isCursorMode) || !prop.displayOptions?.show?.operation) {
 			continue;
 		}
 
@@ -5126,8 +5168,10 @@ function findPaginatedOperations(properties) {
 				const key = `${resource}:${op}`;
 				if (prop.name === 'limit') {
 					opsWithLimit.set(key, { resource, operation: op });
-				} else {
+				} else if (prop.name === 'offset') {
 					opsWithOffset.add(key);
+				} else {
+					opsWithCursor.add(key);
 			}
 		}
 	}
@@ -5136,7 +5180,7 @@ function findPaginatedOperations(properties) {
 	const paginatedOps = new Map();
 	for (const [key, value] of opsWithLimit) {
 		if (opsWithOffset.has(key)) {
-			paginatedOps.set(key, value);
+			paginatedOps.set(key, { ...value, cursor: opsWithCursor.has(key) });
 		}
 	}
 
@@ -5173,6 +5217,9 @@ function addPaginationRouting(properties, paginatedOps) {
 							}
 						]
 					};
+					if (paginatedOps.get(key).cursor) {
+						option.routing.operations = { pagination: '__PAGINATION_CURSOR__' };
+					}
 				}
 			}
 		}
@@ -5705,6 +5752,11 @@ function normalizeEnumOptions(properties) {
 		
 		// Handle options arrays (for 'options' type fields)
 		if (prop.options && Array.isArray(prop.options)) {
+			const enumValues = prop.options
+				.filter(option => !option.routing && !option.values && option.value !== undefined && option.value !== '')
+				.map(option => option.value);
+			const enumDescriptions = enumDescriptionsMetadata.get(enumDescriptionsKey(prop.name, enumValues));
+
 			for (const option of prop.options) {
 				// Skip operation options (they have routing)
 				if (option.routing) continue;
@@ -5721,6 +5773,10 @@ function normalizeEnumOptions(properties) {
 				// Make name equal to value (keep original API value)
 				if (option.value !== undefined && option.name !== option.value) {
 					option.name = String(option.value);
+				}
+
+				if (enumDescriptions?.[option.value]) {
+					option.description = enumDescriptions[option.value];
 				}
 			}
 		}
@@ -5846,8 +5902,11 @@ function addPaginationToOperations(properties) {
 			continue;
 		}
 
+		const isCursorField = ['pagination', 'after', 'before'].includes(prop.name) &&
+			propOperations?.some(op => paginatedOps.get(`${propResource}:${op}`)?.cursor);
+
 		// Add returnAll condition to limit
-		if (prop.name === 'limit' && isForPaginatedOp) {
+		if ((prop.name === 'limit' && isForPaginatedOp) || isCursorField) {
 			prop.displayOptions = JSON.parse(JSON.stringify(prop.displayOptions));
 			prop.displayOptions.show.returnAll = [false];
 		}
@@ -5931,7 +5990,8 @@ function generateResourceFileContent(resourceValue, properties) {
 	
 	// Check for JSON body field placeholder
 	const hasParseJsonBody = propertiesStr.includes('__PRESEND_JSON_BODY_FIELD__');
-	
+	const hasCursorPagination = propertiesStr.includes('__PAGINATION_CURSOR__');
+
 	// Replace placeholders with actual function references
 	if (hasPatchOperations) {
 		propertiesStr = propertiesStr.replace(
@@ -5964,6 +6024,12 @@ function generateResourceFileContent(resourceValue, properties) {
 			'parseJsonBodyField()'
 		);
 	}
+	if (hasCursorPagination) {
+		propertiesStr = propertiesStr.replace(
+			/'__PAGINATION_CURSOR__'/g,
+			'cursorPagination'
+		);
+	}
 	// Build imports
 	const imports = [`import type { INodeProperties } from 'n8n-workflow';`];
 	const preSendImports = [];
@@ -5975,6 +6041,9 @@ function generateResourceFileContent(resourceValue, properties) {
 	
 	if (preSendImports.length > 0) {
 		imports.push(`import { ${preSendImports.join(', ')} } from '../../../utils/preSend';`);
+	}
+	if (hasCursorPagination) {
+		imports.push(`import { cursorPagination } from '../../../utils/pagination';`);
 	}
 
 	return `// Auto-generated - do not edit manually
@@ -6102,6 +6171,7 @@ async function processConfig(config) {
 	oneOfMetadata = new Map();
 	enumArraysMetadata = new Map();
 	singleEnumsMetadata = new Map();
+	enumDescriptionsMetadata = new Map();
 	polymorphicArraysMetadata = new Map();
 	objectPropertiesMetadata = new Map();
 	objectArraysMetadata = new Map();
@@ -6132,7 +6202,9 @@ async function processConfig(config) {
 	
 	// Mark single-value enums for conversion to options
 	markSingleEnumsInSpec(doc);
-	
+
+	markEnumDescriptionsInSpec(doc);
+
 	// Mark simple arrays for conversion to fixedCollection
 	markSimpleArraysInSpec(doc);
 	

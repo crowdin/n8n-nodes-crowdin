@@ -2780,11 +2780,13 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 		options: [
 			{
 				name: 'up',
-				value: 'up'
+				value: 'up',
+				description: 'Upvote translation'
 			},
 			{
 				name: 'down',
-				value: 'down'
+				value: 'down',
+				description: 'Downvote translation'
 			}
 		],
 		routing: {

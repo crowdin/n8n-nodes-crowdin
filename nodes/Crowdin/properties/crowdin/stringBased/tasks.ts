@@ -1744,11 +1744,13 @@ export const tasksProperties: INodeProperties[] = [
 										options: [
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											}
 										]
 									},
@@ -1778,11 +1780,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -1812,11 +1816,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2037,11 +2043,13 @@ export const tasksProperties: INodeProperties[] = [
 										options: [
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											}
 										]
 									},
@@ -2247,11 +2255,13 @@ export const tasksProperties: INodeProperties[] = [
 						options: [
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Proofread'
 							},
 							{
 								name: '3',
-								value: 3
+								value: 3,
+								description: 'Proofread by vendor (requires `vendor` field)'
 							}
 						]
 					},
@@ -2379,11 +2389,13 @@ export const tasksProperties: INodeProperties[] = [
 										options: [
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -2422,11 +2434,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2456,11 +2470,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2623,11 +2639,13 @@ export const tasksProperties: INodeProperties[] = [
 										options: [
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -2666,11 +2684,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2700,11 +2720,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},

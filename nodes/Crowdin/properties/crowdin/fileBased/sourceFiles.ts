@@ -3141,271 +3141,338 @@ export const sourceFilesProperties: INodeProperties[] = [
 			},
 			{
 				name: 'auto',
-				value: 'auto'
+				value: 'auto',
+				description: 'Try to detect file type by extension or MIME type. An empty value works the same'
 			},
 			{
 				name: 'android',
-				value: 'android'
+				value: 'android',
+				description: 'Android (*.xml)'
 			},
 			{
 				name: 'macosx',
-				value: 'macosx'
+				value: 'macosx',
+				description: 'Mac OS X / iOS (*.strings)'
 			},
 			{
 				name: 'resx',
-				value: 'resx'
+				value: 'resx',
+				description: '.NET, Windows Phone (*.resx)'
 			},
 			{
 				name: 'properties',
-				value: 'properties'
+				value: 'properties',
+				description: 'Java (*.properties)'
 			},
 			{
 				name: 'gettext',
-				value: 'gettext'
+				value: 'gettext',
+				description: 'GNU GetText (*.po, *.pot)'
 			},
 			{
 				name: 'yaml',
-				value: 'yaml'
+				value: 'yaml',
+				description: 'Ruby On Rails (*.yaml, *.yml)'
 			},
 			{
 				name: 'php',
-				value: 'php'
+				value: 'php',
+				description: 'Hypertext Preprocessor (*.php)'
 			},
 			{
 				name: 'json',
-				value: 'json'
+				value: 'json',
+				description: 'Generic JSON (*.json)'
 			},
 			{
 				name: 'xml',
-				value: 'xml'
+				value: 'xml',
+				description: 'Generic XML (*.xml)'
 			},
 			{
 				name: 'ini',
-				value: 'ini'
+				value: 'ini',
+				description: 'Generic INI (*.ini)'
 			},
 			{
 				name: 'rc',
-				value: 'rc'
+				value: 'rc',
+				description: 'Windows Resources (*.rc)'
 			},
 			{
 				name: 'resw',
-				value: 'resw'
+				value: 'resw',
+				description: 'Windows 8 Metro (*.resw)'
 			},
 			{
 				name: 'resjson',
-				value: 'resjson'
+				value: 'resjson',
+				description: 'Windows 8 Metro (*.resjson)'
 			},
 			{
 				name: 'qtts',
-				value: 'qtts'
+				value: 'qtts',
+				description: 'Nokia Qt (*.ts)'
 			},
 			{
 				name: 'joomla',
-				value: 'joomla'
+				value: 'joomla',
+				description: 'Joomla localizable resources (*.ini)'
 			},
 			{
 				name: 'chrome',
-				value: 'chrome'
+				value: 'chrome',
+				description: 'Google Chrome Extension (*.json)'
 			},
 			{
 				name: 'dtd',
-				value: 'dtd'
+				value: 'dtd',
+				description: 'Mozilla DTD (*.dtd)'
 			},
 			{
 				name: 'dklang',
-				value: 'dklang'
+				value: 'dklang',
+				description: 'Delphi DKLang (*.dklang)'
 			},
 			{
 				name: 'flex',
-				value: 'flex'
+				value: 'flex',
+				description: 'Flex (*.properties)'
 			},
 			{
 				name: 'nsh',
-				value: 'nsh'
+				value: 'nsh',
+				description: 'NSIS Installer Resources (*.nsh)'
 			},
 			{
 				name: 'wxl',
-				value: 'wxl'
+				value: 'wxl',
+				description: 'WiX Installer (*.wxl)'
 			},
 			{
 				name: 'xliff',
-				value: 'xliff'
+				value: 'xliff',
+				description: 'XLIFF (*.xliff, *.xlf)'
 			},
 			{
 				name: 'xliff_two',
-				value: 'xliff_two'
+				value: 'xliff_two',
+				description: 'XLIFF 2.0 (*.xliff, *.xlf)'
 			},
 			{
 				name: 'html',
-				value: 'html'
+				value: 'html',
+				description: 'HTML (*.html, *.htm, *.xhtml, *.xhtm, *.xht, *.hbs, *.liquid)'
 			},
 			{
 				name: 'haml',
-				value: 'haml'
+				value: 'haml',
+				description: 'Haml (*.haml)'
 			},
 			{
 				name: 'txt',
-				value: 'txt'
+				value: 'txt',
+				description: 'Plain Text (*.txt)'
 			},
 			{
 				name: 'csv',
-				value: 'csv'
+				value: 'csv',
+				description: 'Comma Separated Values (*.csv)'
 			},
 			{
 				name: 'md',
-				value: 'md'
+				value: 'md',
+				description: 'Markdown (*.md, *.text, *.markdown...)'
 			},
 			{
 				name: 'mdx_v1',
-				value: 'mdx_v1'
+				value: 'mdx_v1',
+				description: 'MDX (v1) (*.mdx)'
 			},
 			{
 				name: 'mdx_v2',
-				value: 'mdx_v2'
+				value: 'mdx_v2',
+				description: 'MDX (v2) (*.mdx)'
 			},
 			{
 				name: 'flsnp',
-				value: 'flsnp'
+				value: 'flsnp',
+				description: 'MadCap Flare (*.flnsp, .flpgpl .fltoc)'
 			},
 			{
 				name: 'fm_html',
-				value: 'fm_html'
+				value: 'fm_html',
+				description: 'Jekyll HTML (*.html)'
 			},
 			{
 				name: 'fm_md',
-				value: 'fm_md'
+				value: 'fm_md',
+				description: 'Jekyll Markdown (*.md)'
 			},
 			{
 				name: 'mediawiki',
-				value: 'mediawiki'
+				value: 'mediawiki',
+				description: 'MediaWiki (*.wiki, *.wikitext, *.mediawiki)'
 			},
 			{
 				name: 'docx',
-				value: 'docx'
+				value: 'docx',
+				description: 'Microsoft Office, OpenOffice.org Documents, Adobe InDesign, Adobe FrameMaker(*.docx, *.dotx, *.docm, *.dotm, *.xlsx, *.xltx, *.xlsm, *.xltm, *.pptx, *.potx, *.ppsx, *.pptm, *.potm, *.ppsm, *.odt, *.ods, *.odg, *.odp, *.imdl, *.mif)'
 			},
 			{
 				name: 'vsdx',
-				value: 'vsdx'
+				value: 'vsdx',
+				description: 'Microsoft Visio (*.vsdx, *.vsdm)'
 			},
 			{
 				name: 'pdf',
-				value: 'pdf'
+				value: 'pdf',
+				description: 'PDF (*.pdf)'
 			},
 			{
 				name: 'xlsx',
-				value: 'xlsx'
+				value: 'xlsx',
+				description: 'Microsoft Excel (*.xlsx)'
 			},
 			{
 				name: 'sbv',
-				value: 'sbv'
+				value: 'sbv',
+				description: 'Youtube .sbv (*.sbv)'
 			},
 			{
 				name: 'properties_play',
-				value: 'properties_play'
+				value: 'properties_play',
+				description: 'Play Framework'
 			},
 			{
 				name: 'properties_xml',
-				value: 'properties_xml'
+				value: 'properties_xml',
+				description: 'Java Application (*.xml)'
 			},
 			{
 				name: 'maxthon',
-				value: 'maxthon'
+				value: 'maxthon',
+				description: 'Maxthon Browser (*.ini)'
 			},
 			{
 				name: 'go_json',
-				value: 'go_json'
+				value: 'go_json',
+				description: 'Go (*.gotext.json)'
 			},
 			{
 				name: 'dita',
-				value: 'dita'
+				value: 'dita',
+				description: 'DITA Document (*.dita, *.ditamap)'
 			},
 			{
 				name: 'idml',
-				value: 'idml'
+				value: 'idml',
+				description: 'Adobe InDesign (*.idml)'
 			},
 			{
 				name: 'mif',
-				value: 'mif'
+				value: 'mif',
+				description: 'Adobe FrameMaker (*.mif)'
 			},
 			{
 				name: 'stringsdict',
-				value: 'stringsdict'
+				value: 'stringsdict',
+				description: 'iOS (*.stringsdict)'
 			},
 			{
 				name: 'plist',
-				value: 'plist'
+				value: 'plist',
+				description: 'Mac OS property list (*.plist)'
 			},
 			{
 				name: 'vtt',
-				value: 'vtt'
+				value: 'vtt',
+				description: 'Video Subtitling and WebVTT (*.vtt)'
 			},
 			{
 				name: 'vdf',
-				value: 'vdf'
+				value: 'vdf',
+				description: 'Steamworks Localization Valve Data File (*.vdf)'
 			},
 			{
 				name: 'srt',
-				value: 'srt'
+				value: 'srt',
+				description: 'SubRip .srt (*.srt)'
 			},
 			{
 				name: 'stf',
-				value: 'stf'
+				value: 'stf',
+				description: 'Salesforce (*.stf)'
 			},
 			{
 				name: 'toml',
-				value: 'toml'
+				value: 'toml',
+				description: 'Toml (*.toml)'
 			},
 			{
 				name: 'contentful_rt',
-				value: 'contentful_rt'
+				value: 'contentful_rt',
+				description: 'Contentful (*.json)'
 			},
 			{
 				name: 'svg',
-				value: 'svg'
+				value: 'svg',
+				description: 'SVG (*.svg)'
 			},
 			{
 				name: 'js',
-				value: 'js'
+				value: 'js',
+				description: 'JavaScript (*.js)'
 			},
 			{
 				name: 'coffee',
-				value: 'coffee'
+				value: 'coffee',
+				description: 'CoffeeScript (*.coffee)'
 			},
 			{
 				name: 'ts',
-				value: 'ts'
+				value: 'ts',
+				description: 'TypeScript (*.ts)'
 			},
 			{
 				name: 'i18next_json',
-				value: 'i18next_json'
+				value: 'i18next_json',
+				description: 'i18next (*.json)'
 			},
 			{
 				name: 'xaml',
-				value: 'xaml'
+				value: 'xaml',
+				description: 'XAML (*.xaml)'
 			},
 			{
 				name: 'arb',
-				value: 'arb'
+				value: 'arb',
+				description: 'Application Resource Bundle (*.arb)'
 			},
 			{
 				name: 'adoc',
-				value: 'adoc'
+				value: 'adoc',
+				description: 'AsciiDoc (*.adoc)'
 			},
 			{
 				name: 'fbt',
-				value: 'fbt'
+				value: 'fbt',
+				description: 'Facebook FBT (*.json)'
 			},
 			{
 				name: 'webxml',
-				value: 'webxml'
+				value: 'webxml',
+				description: 'Web XML'
 			},
 			{
 				name: 'nestjs_i18n',
-				value: 'nestjs_i18n'
+				value: 'nestjs_i18n',
+				description: 'NestJS i18n'
 			},
 			{
 				name: 'loc',
-				value: 'loc'
+				value: 'loc',
+				description: 'LOC (*.loc)'
 			}
 		],
 		routing: {
@@ -4842,19 +4909,23 @@ export const sourceFilesProperties: INodeProperties[] = [
 							},
 							{
 								name: '0',
-								value: 0
+								value: 0,
+								description: 'Do not escape single quote'
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Escape single quote by another single quote'
 							},
 							{
 								name: '2',
-								value: 2
+								value: 2,
+								description: 'Escape single quote by a backslash'
 							},
 							{
 								name: '3',
-								value: 3
+								value: 3,
+								description: 'Escape single quote by another single quote only in strings containing variables (`{0}`)'
 							}
 						]
 					},
@@ -4871,11 +4942,13 @@ export const sourceFilesProperties: INodeProperties[] = [
 							},
 							{
 								name: '0',
-								value: 0
+								value: 0,
+								description: 'Do not escape special characters'
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Escape special characters by a backslash'
 							}
 						]
 					}
@@ -4905,11 +4978,13 @@ export const sourceFilesProperties: INodeProperties[] = [
 							},
 							{
 								name: 'single',
-								value: 'single'
+								value: 'single',
+								description: 'Output will be enclosed in single quotes'
 							},
 							{
 								name: 'double',
-								value: 'double'
+								value: 'double',
+								description: 'Output will be enclosed in double quotes'
 							}
 						]
 					}
@@ -6775,19 +6850,23 @@ export const sourceFilesProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Do not escape single quote'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Escape single quote by another single quote'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Escape single quote by a backslash'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Escape single quote by another single quote only in strings containing variables (`{0}`)'
 											}
 										]
 									},
@@ -6804,11 +6883,13 @@ export const sourceFilesProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Do not escape special characters'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Escape special characters by a backslash'
 											}
 										]
 									}
@@ -6838,11 +6919,13 @@ export const sourceFilesProperties: INodeProperties[] = [
 											},
 											{
 												name: 'single',
-												value: 'single'
+												value: 'single',
+												description: 'Output will be enclosed in single quotes'
 											},
 											{
 												name: 'double',
-												value: 'double'
+												value: 'double',
+												description: 'Output will be enclosed in double quotes'
 											}
 										]
 									}

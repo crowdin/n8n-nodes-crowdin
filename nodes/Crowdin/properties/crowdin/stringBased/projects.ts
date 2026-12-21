@@ -910,11 +910,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			}
 		],
 		routing: {
@@ -1033,11 +1035,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			}
 		],
 		routing: {
@@ -1129,11 +1133,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'open',
-				value: 'open'
+				value: 'open',
+				description: 'Anyone can join the project'
 			},
 			{
 				name: 'private',
-				value: 'private'
+				value: 'private',
+				description: 'Only invited users can join the project'
 			}
 		],
 		routing: {
@@ -1168,11 +1174,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'open',
-				value: 'open'
+				value: 'open',
+				description: 'Each project user can access all project languages'
 			},
 			{
 				name: 'moderate',
-				value: 'moderate'
+				value: 'moderate',
+				description: 'Users should join each project language separately'
 			}
 		],
 		routing: {
@@ -1259,15 +1267,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Auto'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Count tags'
 			},
 			{
 				name: '2',
-				value: 2
+				value: 2,
+				description: 'Skip tags'
 			}
 		],
 		routing: {
@@ -2106,15 +2117,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'readOnly',
-				value: 'readOnly'
+				value: 'readOnly',
+				description: 'Members can view glossary terms but cannot make any changes'
 			},
 			{
 				name: 'fullAccess',
-				value: 'fullAccess'
+				value: 'fullAccess',
+				description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 			},
 			{
 				name: 'manageDrafts',
-				value: 'manageDrafts'
+				value: 'manageDrafts',
+				description: 'Members can view, edit, add, and delete draft glossary terms'
 			}
 		],
 		routing: {
@@ -2273,19 +2287,23 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'perfectMatchOnly',
-								value: 'perfectMatchOnly'
+								value: 'perfectMatchOnly',
+								description: 'With perfect TM match'
 							},
 							{
 								name: 'exceptAutoSubstituted',
-								value: 'exceptAutoSubstituted'
+								value: 'exceptAutoSubstituted',
+								description: 'All (skip auto-substituted suggestions)'
 							},
 							{
 								name: 'perfectMatchApprovedOnly',
-								value: 'perfectMatchApprovedOnly'
+								value: 'perfectMatchApprovedOnly',
+								description: 'With perfect TM match (approved previously)'
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'No auto-approve'
 							}
 						],
 						placeholder: 'all'
@@ -2303,11 +2321,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'perfect',
-								value: 'perfect'
+								value: 'perfect',
+								description: 'Perfect match'
 							},
 							{
 								name: '100',
-								value: '100'
+								value: '100',
+								description: '100% match'
 							}
 						],
 						placeholder: 'perfect'
@@ -3135,11 +3155,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'i18next_json',
-								value: 'i18next_json'
+								value: 'i18next_json',
+								description: 'i18next (*.json)'
 							},
 							{
 								name: 'nestjs_i18n',
-								value: 'nestjs_i18n'
+								value: 'nestjs_i18n',
+								description: 'NestJS i18n'
 							}
 						],
 						placeholder: 'nestjs_i18n'
@@ -3815,11 +3837,13 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'open',
-						value: 'open'
+						value: 'open',
+						description: 'Anyone can join the project'
 					},
 					{
 						name: 'private',
-						value: 'private'
+						value: 'private',
+						description: 'Only invited users can join the project'
 					}
 				]
 			},
@@ -3836,11 +3860,13 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'open',
-						value: 'open'
+						value: 'open',
+						description: 'Each project user can access all project languages'
 					},
 					{
 						name: 'moderate',
-						value: 'moderate'
+						value: 'moderate',
+						description: 'Users should join each project language separately'
 					}
 				]
 			},
@@ -3857,15 +3883,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'readOnly',
-						value: 'readOnly'
+						value: 'readOnly',
+						description: 'Members can view glossary terms but cannot make any changes'
 					},
 					{
 						name: 'fullAccess',
-						value: 'fullAccess'
+						value: 'fullAccess',
+						description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 					},
 					{
 						name: 'manageDrafts',
-						value: 'manageDrafts'
+						value: 'manageDrafts',
+						description: 'Members can view, edit, add, and delete draft glossary terms'
 					}
 				]
 			},
@@ -4365,15 +4394,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: '0',
-						value: 0
+						value: 0,
+						description: 'Auto'
 					},
 					{
 						name: '1',
-						value: 1
+						value: 1,
+						description: 'Count tags'
 					},
 					{
 						name: '2',
-						value: 2
+						value: 2,
+						description: 'Skip tags'
 					}
 				]
 			},
@@ -4561,19 +4593,23 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'perfectMatchOnly',
-										value: 'perfectMatchOnly'
+										value: 'perfectMatchOnly',
+										description: 'With perfect TM match'
 									},
 									{
 										name: 'exceptAutoSubstituted',
-										value: 'exceptAutoSubstituted'
+										value: 'exceptAutoSubstituted',
+										description: 'All (skip auto-substituted suggestions)'
 									},
 									{
 										name: 'perfectMatchApprovedOnly',
-										value: 'perfectMatchApprovedOnly'
+										value: 'perfectMatchApprovedOnly',
+										description: 'With perfect TM match (approved previously)'
 									},
 									{
 										name: 'none',
-										value: 'none'
+										value: 'none',
+										description: 'No auto-approve'
 									}
 								],
 								placeholder: 'all'
@@ -4591,11 +4627,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'perfect',
-										value: 'perfect'
+										value: 'perfect',
+										description: 'Perfect match'
 									},
 									{
 										name: '100',
-										value: '100'
+										value: '100',
+										description: '100% match'
 									}
 								],
 								placeholder: 'perfect'
@@ -4947,11 +4985,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'i18next_json',
-										value: 'i18next_json'
+										value: 'i18next_json',
+										description: 'i18next (*.json)'
 									},
 									{
 										name: 'nestjs_i18n',
-										value: 'nestjs_i18n'
+										value: 'nestjs_i18n',
+										description: 'NestJS i18n'
 									}
 								],
 								placeholder: 'nestjs_i18n'

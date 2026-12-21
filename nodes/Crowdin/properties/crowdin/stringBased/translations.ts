@@ -1435,11 +1435,13 @@ export const translationsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'all',
-				value: 'all'
+				value: 'all',
+				description: 'All labels must be present in string'
 			},
 			{
 				name: 'any',
-				value: 'any'
+				value: 'any',
+				description: 'Any of the labels must be present in string'
 			}
 		],
 		routing: {
@@ -1474,11 +1476,13 @@ export const translationsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'all',
-				value: 'all'
+				value: 'all',
+				description: 'All labels must be present in string'
 			},
 			{
 				name: 'any',
-				value: 'any'
+				value: 'any',
+				description: 'Any of the labels must be present in string'
 			}
 		],
 		routing: {
@@ -2095,11 +2099,13 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'all',
-								value: 'all'
+								value: 'all',
+								description: 'All labels must be present in string'
 							},
 							{
 								name: 'any',
-								value: 'any'
+								value: 'any',
+								description: 'Any of the labels must be present in string'
 							}
 						]
 					},
@@ -2116,11 +2122,13 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'all',
-								value: 'all'
+								value: 'all',
+								description: 'All labels must be present in string'
 							},
 							{
 								name: 'any',
-								value: 'any'
+								value: 'any',
+								description: 'Any of the labels must be present in string'
 							}
 						]
 					},
@@ -2137,15 +2145,18 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'tm',
-								value: 'tm'
+								value: 'tm',
+								description: 'Auto-translation via Translation Memory'
 							},
 							{
 								name: 'mt',
-								value: 'mt'
+								value: 'mt',
+								description: 'Auto-translation via Machine Translation. \'mt\' should be used with `engineId` parameter'
 							},
 							{
 								name: 'ai',
-								value: 'ai'
+								value: 'ai',
+								description: 'Auto-translation via AI. \'ai\' should be used with `aiPromptId` parameter'
 							}
 						],
 						placeholder: 'mt'
@@ -2212,19 +2223,23 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'exceptAutoSubstituted',
-								value: 'exceptAutoSubstituted'
+								value: 'exceptAutoSubstituted',
+								description: 'All (skip auto-substituted suggestions)'
 							},
 							{
 								name: 'perfectMatchApprovedOnly',
-								value: 'perfectMatchApprovedOnly'
+								value: 'perfectMatchApprovedOnly',
+								description: 'With perfect TM match (approved previously)'
 							},
 							{
 								name: 'perfectMatchOnly',
-								value: 'perfectMatchOnly'
+								value: 'perfectMatchOnly',
+								description: 'With perfect TM match'
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'No auto-approve'
 							}
 						]
 					},
@@ -2255,15 +2270,18 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'untranslated',
-								value: 'untranslated'
+								value: 'untranslated',
+								description: 'Strings without an existing translation (default)'
 							},
 							{
 								name: 'translated',
-								value: 'translated'
+								value: 'translated',
+								description: 'Strings that already have a translation (re-translation)'
 							},
 							{
 								name: 'all',
-								value: 'all'
+								value: 'all',
+								description: 'Both untranslated and translated strings'
 							}
 						]
 					},
@@ -2296,15 +2314,18 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'Add the new translation alongside existing ones (default)'
 							},
 							{
 								name: 'autoTranslated',
-								value: 'autoTranslated'
+								value: 'autoTranslated',
+								description: 'Replace auto-generated translations (TM, MT, AI). Human translations are kept'
 							},
 							{
 								name: 'all',
-								value: 'all'
+								value: 'all',
+								description: 'Replace all existing translations'
 							}
 						]
 					},
@@ -2406,15 +2427,18 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'tm',
-								value: 'tm'
+								value: 'tm',
+								description: 'Auto-translation via Translation Memory'
 							},
 							{
 								name: 'mt',
-								value: 'mt'
+								value: 'mt',
+								description: 'Auto-translation via Machine Translation. \'mt\' should be used with `engineId` parameter'
 							},
 							{
 								name: 'ai',
-								value: 'ai'
+								value: 'ai',
+								description: 'Auto-translation via AI. \'ai\' should be used with `aiPromptId` parameter'
 							}
 						],
 						placeholder: 'mt'
@@ -2481,19 +2505,23 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'exceptAutoSubstituted',
-								value: 'exceptAutoSubstituted'
+								value: 'exceptAutoSubstituted',
+								description: 'All (skip auto-substituted suggestions)'
 							},
 							{
 								name: 'perfectMatchApprovedOnly',
-								value: 'perfectMatchApprovedOnly'
+								value: 'perfectMatchApprovedOnly',
+								description: 'With perfect TM match (approved previously)'
 							},
 							{
 								name: 'perfectMatchOnly',
-								value: 'perfectMatchOnly'
+								value: 'perfectMatchOnly',
+								description: 'With perfect TM match'
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'No auto-approve'
 							}
 						]
 					},
@@ -2524,15 +2552,18 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'untranslated',
-								value: 'untranslated'
+								value: 'untranslated',
+								description: 'Strings without an existing translation (default)'
 							},
 							{
 								name: 'translated',
-								value: 'translated'
+								value: 'translated',
+								description: 'Strings that already have a translation (re-translation)'
 							},
 							{
 								name: 'all',
-								value: 'all'
+								value: 'all',
+								description: 'Both untranslated and translated strings'
 							}
 						]
 					},
@@ -2565,15 +2596,18 @@ export const translationsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'Add the new translation alongside existing ones (default)'
 							},
 							{
 								name: 'autoTranslated',
-								value: 'autoTranslated'
+								value: 'autoTranslated',
+								description: 'Replace auto-generated translations (TM, MT, AI). Human translations are kept'
 							},
 							{
 								name: 'all',
-								value: 'all'
+								value: 'all',
+								description: 'Replace all existing translations'
 							}
 						]
 					},
@@ -3793,11 +3827,13 @@ export const translationsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'all',
-				value: 'all'
+				value: 'all',
+				description: 'All labels must be present in string'
 			},
 			{
 				name: 'any',
-				value: 'any'
+				value: 'any',
+				description: 'Any of the labels must be present in string'
 			}
 		],
 		routing: {
@@ -4425,11 +4461,13 @@ export const translationsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'all',
-						value: 'all'
+						value: 'all',
+						description: 'All labels must be present in string'
 					},
 					{
 						name: 'any',
-						value: 'any'
+						value: 'any',
+						description: 'Any of the labels must be present in string'
 					}
 				]
 			},
@@ -4446,11 +4484,13 @@ export const translationsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'all',
-						value: 'all'
+						value: 'all',
+						description: 'All labels must be present in string'
 					},
 					{
 						name: 'any',
-						value: 'any'
+						value: 'any',
+						description: 'Any of the labels must be present in string'
 					}
 				]
 			}

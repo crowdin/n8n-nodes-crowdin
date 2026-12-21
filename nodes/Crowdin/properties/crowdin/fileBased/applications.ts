@@ -1393,23 +1393,28 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'owner',
-																value: 'owner'
+																value: 'owner',
+																description: 'Only organization admins (Enterprise) / All project members'
 															},
 															{
 																name: 'managers',
-																value: 'managers'
+																value: 'managers',
+																description: 'Organization admins, project managers and developers'
 															},
 															{
 																name: 'all',
-																value: 'all'
+																value: 'all',
+																description: 'All users in the organization projects'
 															},
 															{
 																name: 'guests',
-																value: 'guests'
+																value: 'guests',
+																description: 'All users, including guests (unauthenticated users)'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected users'
 															}
 														],
 														placeholder: 'restricted'
@@ -1470,11 +1475,13 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'own',
-																value: 'own'
+																value: 'own',
+																description: 'All projects (Enterprise) / Projects you own'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected projects'
 															}
 														],
 														placeholder: 'restricted'
@@ -1574,23 +1581,28 @@ export const applicationsProperties: INodeProperties[] = [
 																			},
 																			{
 																				name: 'owner',
-																				value: 'owner'
+																				value: 'owner',
+																				description: 'Only organization admins (Enterprise) / All project members'
 																			},
 																			{
 																				name: 'managers',
-																				value: 'managers'
+																				value: 'managers',
+																				description: 'Organization admins, project managers and developers'
 																			},
 																			{
 																				name: 'all',
-																				value: 'all'
+																				value: 'all',
+																				description: 'All users in the organization projects'
 																			},
 																			{
 																				name: 'guests',
-																				value: 'guests'
+																				value: 'guests',
+																				description: 'All users, including guests (unauthenticated users)'
 																			},
 																			{
 																				name: 'restricted',
-																				value: 'restricted'
+																				value: 'restricted',
+																				description: 'Selected users'
 																			}
 																		],
 																		placeholder: 'restricted'
@@ -1906,23 +1918,28 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'owner',
-																value: 'owner'
+																value: 'owner',
+																description: 'Only organization admins (Enterprise) / All project members'
 															},
 															{
 																name: 'managers',
-																value: 'managers'
+																value: 'managers',
+																description: 'Organization admins, project managers and developers'
 															},
 															{
 																name: 'all',
-																value: 'all'
+																value: 'all',
+																description: 'All users in the organization projects'
 															},
 															{
 																name: 'guests',
-																value: 'guests'
+																value: 'guests',
+																description: 'All users, including guests (unauthenticated users)'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected users'
 															}
 														],
 														placeholder: 'restricted'
@@ -1983,11 +2000,13 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'own',
-																value: 'own'
+																value: 'own',
+																description: 'All projects (Enterprise) / Projects you own'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected projects'
 															}
 														],
 														placeholder: 'restricted'
@@ -2087,23 +2106,28 @@ export const applicationsProperties: INodeProperties[] = [
 																			},
 																			{
 																				name: 'owner',
-																				value: 'owner'
+																				value: 'owner',
+																				description: 'Only organization admins (Enterprise) / All project members'
 																			},
 																			{
 																				name: 'managers',
-																				value: 'managers'
+																				value: 'managers',
+																				description: 'Organization admins, project managers and developers'
 																			},
 																			{
 																				name: 'all',
-																				value: 'all'
+																				value: 'all',
+																				description: 'All users in the organization projects'
 																			},
 																			{
 																				name: 'guests',
-																				value: 'guests'
+																				value: 'guests',
+																				description: 'All users, including guests (unauthenticated users)'
 																			},
 																			{
 																				name: 'restricted',
-																				value: 'restricted'
+																				value: 'restricted',
+																				description: 'Selected users'
 																			}
 																		],
 																		placeholder: 'restricted'
@@ -2268,23 +2292,28 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'owner',
-																value: 'owner'
+																value: 'owner',
+																description: 'Only organization admins (Enterprise) / All project members'
 															},
 															{
 																name: 'managers',
-																value: 'managers'
+																value: 'managers',
+																description: 'Organization admins, project managers and developers'
 															},
 															{
 																name: 'all',
-																value: 'all'
+																value: 'all',
+																description: 'All users in the organization projects'
 															},
 															{
 																name: 'guests',
-																value: 'guests'
+																value: 'guests',
+																description: 'All users, including guests (unauthenticated users)'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected users'
 															}
 														],
 														placeholder: 'restricted'
@@ -2345,11 +2374,13 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'own',
-																value: 'own'
+																value: 'own',
+																description: 'All projects (Enterprise) / Projects you own'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected projects'
 															}
 														],
 														placeholder: 'restricted'
@@ -2449,23 +2480,28 @@ export const applicationsProperties: INodeProperties[] = [
 																			},
 																			{
 																				name: 'owner',
-																				value: 'owner'
+																				value: 'owner',
+																				description: 'Only organization admins (Enterprise) / All project members'
 																			},
 																			{
 																				name: 'managers',
-																				value: 'managers'
+																				value: 'managers',
+																				description: 'Organization admins, project managers and developers'
 																			},
 																			{
 																				name: 'all',
-																				value: 'all'
+																				value: 'all',
+																				description: 'All users in the organization projects'
 																			},
 																			{
 																				name: 'guests',
-																				value: 'guests'
+																				value: 'guests',
+																				description: 'All users, including guests (unauthenticated users)'
 																			},
 																			{
 																				name: 'restricted',
-																				value: 'restricted'
+																				value: 'restricted',
+																				description: 'Selected users'
 																			}
 																		],
 																		placeholder: 'restricted'

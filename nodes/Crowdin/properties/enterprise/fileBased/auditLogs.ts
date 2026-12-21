@@ -1,6 +1,7 @@
 // Auto-generated - do not edit manually
 
 import type { INodeProperties } from 'n8n-workflow';
+import { cursorPagination } from '../../../utils/pagination';
 
 export const auditLogsProperties: INodeProperties[] = [
 	{
@@ -39,6 +40,9 @@ export const auditLogsProperties: INodeProperties[] = [
 								}
 							}
 						]
+					},
+					operations: {
+						pagination: cursorPagination
 					}
 				}
 			},
@@ -223,6 +227,9 @@ export const auditLogsProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.audit-logs.getMany'
+				],
+				returnAll: [
+					false
 				]
 			}
 		}
@@ -248,6 +255,9 @@ export const auditLogsProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.audit-logs.getMany'
+				],
+				returnAll: [
+					false
 				]
 			}
 		},
@@ -274,6 +284,9 @@ export const auditLogsProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.audit-logs.getMany'
+				],
+				returnAll: [
+					false
 				]
 			}
 		},

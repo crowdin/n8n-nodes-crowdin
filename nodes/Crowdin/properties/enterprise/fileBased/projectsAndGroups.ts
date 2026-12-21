@@ -1913,19 +1913,23 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 											},
 											{
 												name: 'perfectMatchOnly',
-												value: 'perfectMatchOnly'
+												value: 'perfectMatchOnly',
+												description: 'With perfect TM match'
 											},
 											{
 												name: 'exceptAutoSubstituted',
-												value: 'exceptAutoSubstituted'
+												value: 'exceptAutoSubstituted',
+												description: 'All (skip auto-substituted suggestions)'
 											},
 											{
 												name: 'perfectMatchApprovedOnly',
-												value: 'perfectMatchApprovedOnly'
+												value: 'perfectMatchApprovedOnly',
+												description: 'With perfect TM match (approved previously)'
 											},
 											{
 												name: 'none',
-												value: 'none'
+												value: 'none',
+												description: 'No auto-approve'
 											}
 										],
 										placeholder: 'all'
@@ -2191,27 +2195,33 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Show – translators will translate each instance separately'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Hide (regular detection) – all duplicates will share the same translation'
 			},
 			{
 				name: '2',
-				value: 2
+				value: 2,
+				description: 'Show, but auto-translate them'
 			},
 			{
 				name: '3',
-				value: 3
+				value: 3,
+				description: 'Show within a version branch (regular detection) - duplicates will be hidden only between versions branches'
 			},
 			{
 				name: '4',
-				value: 4
+				value: 4,
+				description: 'Hide (strict detection) – all duplicates will share the same translation'
 			},
 			{
 				name: '5',
-				value: 5
+				value: 5,
+				description: 'Show within a version branch (strict detection) - duplicates will be hidden only between versions branches'
 			}
 		],
 		routing: {
@@ -2246,15 +2256,18 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Auto'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Count tags'
 			},
 			{
 				name: '2',
-				value: 2
+				value: 2,
+				description: 'Skip tags'
 			}
 		],
 		routing: {
@@ -3280,15 +3293,18 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'readOnly',
-				value: 'readOnly'
+				value: 'readOnly',
+				description: 'Members can view glossary terms but cannot make any changes'
 			},
 			{
 				name: 'fullAccess',
-				value: 'fullAccess'
+				value: 'fullAccess',
+				description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 			},
 			{
 				name: 'manageDrafts',
-				value: 'manageDrafts'
+				value: 'manageDrafts',
+				description: 'Members can view, edit, add, and delete draft glossary terms'
 			}
 		],
 		routing: {
@@ -3705,11 +3721,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			}
 		],
 		routing: {
@@ -3769,15 +3787,18 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'segmentContext',
-				value: 'segmentContext'
+				value: 'segmentContext',
+				description: 'Searching by context'
 			},
 			{
 				name: 'auto',
-				value: 'auto'
+				value: 'auto',
+				description: 'Context search for key-value formats and segment search for others'
 			},
 			{
 				name: 'prevAndNextSegment',
-				value: 'prevAndNextSegment'
+				value: 'prevAndNextSegment',
+				description: 'Search by previous and next segment'
 			}
 		],
 		routing: {
@@ -4063,19 +4084,23 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 							},
 							{
 								name: '0',
-								value: 0
+								value: 0,
+								description: 'Do not escape single quote'
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Escape single quote by another single quote'
 							},
 							{
 								name: '2',
-								value: 2
+								value: 2,
+								description: 'Escape single quote by a backslash'
 							},
 							{
 								name: '3',
-								value: 3
+								value: 3,
+								description: 'Escape single quote by another single quote only in strings containing variables (`{0}`)'
 							}
 						]
 					},
@@ -4092,11 +4117,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 							},
 							{
 								name: '0',
-								value: 0
+								value: 0,
+								description: 'Do not escape special characters'
 							},
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Escape special characters by a backslash'
 							}
 						]
 					}
@@ -4613,11 +4640,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'mdx_v1',
-								value: 'mdx_v1'
+								value: 'mdx_v1',
+								description: 'MDX (v1)'
 							},
 							{
 								name: 'mdx_v2',
-								value: 'mdx_v2'
+								value: 'mdx_v2',
+								description: 'MDX (v2)'
 							}
 						]
 					},
@@ -5679,11 +5708,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'i18next_json',
-								value: 'i18next_json'
+								value: 'i18next_json',
+								description: 'i18next (*.json)'
 							},
 							{
 								name: 'nestjs_i18n',
-								value: 'nestjs_i18n'
+								value: 'nestjs_i18n',
+								description: 'NestJS i18n'
 							}
 						],
 						placeholder: 'nestjs_i18n'
@@ -5977,11 +6008,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'single',
-								value: 'single'
+								value: 'single',
+								description: 'Output will be enclosed in single quotes'
 							},
 							{
 								name: 'double',
-								value: 'double'
+								value: 'double',
+								description: 'Output will be enclosed in double quotes'
 							}
 						]
 					}
@@ -6710,27 +6743,33 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 					},
 					{
 						name: '0',
-						value: 0
+						value: 0,
+						description: 'Show – translators will translate each instance separately'
 					},
 					{
 						name: '1',
-						value: 1
+						value: 1,
+						description: 'Hide (regular detection) – all duplicates will share the same translation'
 					},
 					{
 						name: '2',
-						value: 2
+						value: 2,
+						description: 'Show, but auto-translate them'
 					},
 					{
 						name: '3',
-						value: 3
+						value: 3,
+						description: 'Show within a version branch (regular detection) - duplicates will be hidden only between versions branches'
 					},
 					{
 						name: '4',
-						value: 4
+						value: 4,
+						description: 'Hide (strict detection) – all duplicates will share the same translation'
 					},
 					{
 						name: '5',
-						value: 5
+						value: 5,
+						description: 'Show within a version branch (strict detection) - duplicates will be hidden only between versions branches'
 					}
 				]
 			},
@@ -6828,15 +6867,18 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'readOnly',
-						value: 'readOnly'
+						value: 'readOnly',
+						description: 'Members can view glossary terms but cannot make any changes'
 					},
 					{
 						name: 'fullAccess',
-						value: 'fullAccess'
+						value: 'fullAccess',
+						description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 					},
 					{
 						name: 'manageDrafts',
-						value: 'manageDrafts'
+						value: 'manageDrafts',
+						description: 'Members can view, edit, add, and delete draft glossary terms'
 					}
 				]
 			},
@@ -6874,15 +6916,18 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 					},
 					{
 						name: '0',
-						value: 0
+						value: 0,
+						description: 'Auto'
 					},
 					{
 						name: '1',
-						value: 1
+						value: 1,
+						description: 'Count tags'
 					},
 					{
 						name: '2',
-						value: 2
+						value: 2,
+						description: 'Skip tags'
 					}
 				]
 			},
@@ -7462,15 +7507,18 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'segmentContext',
-						value: 'segmentContext'
+						value: 'segmentContext',
+						description: 'Searching by context'
 					},
 					{
 						name: 'auto',
-						value: 'auto'
+						value: 'auto',
+						description: 'Context search for key-value formats and segment search for others'
 					},
 					{
 						name: 'prevAndNextSegment',
-						value: 'prevAndNextSegment'
+						value: 'prevAndNextSegment',
+						description: 'Search by previous and next segment'
 					}
 				]
 			},
@@ -7751,19 +7799,23 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 													},
 													{
 														name: 'perfectMatchOnly',
-														value: 'perfectMatchOnly'
+														value: 'perfectMatchOnly',
+														description: 'With perfect TM match'
 													},
 													{
 														name: 'exceptAutoSubstituted',
-														value: 'exceptAutoSubstituted'
+														value: 'exceptAutoSubstituted',
+														description: 'All (skip auto-substituted suggestions)'
 													},
 													{
 														name: 'perfectMatchApprovedOnly',
-														value: 'perfectMatchApprovedOnly'
+														value: 'perfectMatchApprovedOnly',
+														description: 'With perfect TM match (approved previously)'
 													},
 													{
 														name: 'none',
-														value: 'none'
+														value: 'none',
+														description: 'No auto-approve'
 													}
 												],
 												placeholder: 'all'
@@ -7962,19 +8014,23 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 									},
 									{
 										name: '0',
-										value: 0
+										value: 0,
+										description: 'Do not escape single quote'
 									},
 									{
 										name: '1',
-										value: 1
+										value: 1,
+										description: 'Escape single quote by another single quote'
 									},
 									{
 										name: '2',
-										value: 2
+										value: 2,
+										description: 'Escape single quote by a backslash'
 									},
 									{
 										name: '3',
-										value: 3
+										value: 3,
+										description: 'Escape single quote by another single quote only in strings containing variables (`{0}`)'
 									}
 								]
 							},
@@ -7991,11 +8047,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 									},
 									{
 										name: '0',
-										value: 0
+										value: 0,
+										description: 'Do not escape special characters'
 									},
 									{
 										name: '1',
-										value: 1
+										value: 1,
+										description: 'Escape special characters by a backslash'
 									}
 								]
 							}
@@ -8512,11 +8570,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'mdx_v1',
-										value: 'mdx_v1'
+										value: 'mdx_v1',
+										description: 'MDX (v1)'
 									},
 									{
 										name: 'mdx_v2',
-										value: 'mdx_v2'
+										value: 'mdx_v2',
+										description: 'MDX (v2)'
 									}
 								]
 							},
@@ -9578,11 +9638,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'i18next_json',
-										value: 'i18next_json'
+										value: 'i18next_json',
+										description: 'i18next (*.json)'
 									},
 									{
 										name: 'nestjs_i18n',
-										value: 'nestjs_i18n'
+										value: 'nestjs_i18n',
+										description: 'NestJS i18n'
 									}
 								],
 								placeholder: 'nestjs_i18n'
@@ -9876,11 +9938,13 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'single',
-										value: 'single'
+										value: 'single',
+										description: 'Output will be enclosed in single quotes'
 									},
 									{
 										name: 'double',
-										value: 'double'
+										value: 'double',
+										description: 'Output will be enclosed in double quotes'
 									}
 								]
 							}
