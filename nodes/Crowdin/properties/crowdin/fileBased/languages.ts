@@ -320,7 +320,7 @@ export const languagesProperties: INodeProperties[] = [
 		name: 'textDirection',
 		type: 'options',
 		default: 'ltr',
-		description: 'Text direction in custom language. Available values:\n * \'ltr\' — left-to-right\n * \'rtl\' — right-to-left',
+		description: 'Text direction in custom language.',
 		options: [
 			{
 				name: 'ltr',
@@ -592,7 +592,7 @@ export const languagesProperties: INodeProperties[] = [
 				name: 'textDirection',
 				type: 'options',
 				default: '',
-				description: 'Text direction in custom language. Available values:\n * \'ltr\' — left-to-right\n * \'rtl\' — right-to-left',
+				description: 'Text direction in custom language.',
 				options: [
 					{
 						name: '-',

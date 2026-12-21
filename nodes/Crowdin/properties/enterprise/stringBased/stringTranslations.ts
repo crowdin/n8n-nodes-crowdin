@@ -167,7 +167,7 @@ export const stringTranslationsProperties: INodeProperties[] = [
 				name: 'Add Translation',
 				value: 'api.projects.translations.post',
 				action: 'Add Translation',
-				description: '**Required scopes:** `project.translation` (Read and Write).',
+				description: '**Required scopes:** `project.translation` (Read and Write).\n\nSetting `fields` requires the Manager role or higher, or the Developer role.',
 				routing: {
 					request: {
 						method: 'POST',
@@ -2655,7 +2655,7 @@ export const stringTranslationsProperties: INodeProperties[] = [
 		name: 'mark',
 		type: 'options',
 		default: 'up',
-		description: 'Vote type:\n * \'up\' — upvote translation\n * \'down\' — downvote translation',
+		description: 'Vote type',
 		options: [
 			{
 				name: 'up',

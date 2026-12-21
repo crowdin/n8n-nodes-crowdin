@@ -167,7 +167,7 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 				name: 'Add Translation',
 				value: 'api.projects.translations.post',
 				action: 'Add Translation',
-				description: '**Required scopes:** `project.translation` (Read and Write).',
+				description: '**Required scopes:** `project.translation` (Read and Write).\n\nSetting `fields` requires the Manager role or higher, or the Developer role.',
 				routing: {
 					request: {
 						method: 'POST',
@@ -1838,8 +1838,8 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Translation Create Form',
-				name: '_translationCreateForm',
+				displayName: 'Enterprise Translation Create Form',
+				name: '_enterpriseTranslationCreateForm',
 				values: [
 					{
 						displayName: 'String Id',
@@ -1990,7 +1990,7 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 						name: 'languageId',
 						type: 'options',
 						default: '',
-						description: 'Language Identifier. Get via [List Languages](#operation/api.projects.languages.getMany)',
+						description: 'Language Identifier. Get via [Project Target Languages](#operation/api.projects.get)',
 						required: true,
 						typeOptions: {
 							loadOptionsMethod: 'getLanguages'
@@ -2807,7 +2807,7 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 		name: 'mark',
 		type: 'options',
 		default: 'up',
-		description: 'Vote type:\n * \'up\' — upvote translation\n * \'down\' — downvote translation',
+		description: 'Vote type',
 		options: [
 			{
 				name: 'up',

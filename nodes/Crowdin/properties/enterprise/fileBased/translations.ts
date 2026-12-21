@@ -494,7 +494,7 @@ export const translationsProperties: INodeProperties[] = [
 				name: 'Revert Translation Replacement',
 				value: 'api.projects.translations.replacements.reverts.post',
 				action: 'Revert Translation Replacement',
-				description: '**Required scopes:** `project.translation` (Read and Write).\n\nRestores the translations a finished replacement changed to their text before the replacement, as an [asynchronous operation](#section/Introduction/Asynchronous-Operations). Exactly the translations the replacement changed are restored. Translations changed or deleted after the replacement, for example by an undo, are left as they are and counted as skipped in [Get Translation Replacement Revert Summary](#operation/api.projects.translations.replacements.reverts.summary.get). The request body can be omitted or empty.\n\n__Note:__ A replacement can be reverted within 7 days after it finished. A revert that failed or was canceled can be started again',
+				description: '**Required scopes:** `project.translation` (Read and Write).\n\nRestores the translations a finished replacement changed to their text before the replacement, as an [asynchronous operation](#section/Introduction/Asynchronous-Operations). Exactly the translations the replacement changed are restored. Translations changed or deleted after the replacement, for example by an undo, are left as they are, and so are approved translations you don\'t have permission to approve. Both are counted as skipped in [Get Translation Replacement Revert Summary](#operation/api.projects.translations.replacements.reverts.summary.get). The request body can be omitted or empty.\n\n__Note:__ A replacement can be reverted within 7 days after it finished. A revert that failed or was canceled can be started again',
 				routing: {
 					request: {
 						method: 'POST',
@@ -1592,7 +1592,7 @@ export const translationsProperties: INodeProperties[] = [
 		name: 'labelMatchRule',
 		type: 'options',
 		default: '',
-		description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n __Note:__ Can only be used when `labelIds` parameter is provided',
+		description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 		options: [
 			{
 				name: '-',
@@ -1631,7 +1631,7 @@ export const translationsProperties: INodeProperties[] = [
 		name: 'excludeLabelMatchRule',
 		type: 'options',
 		default: '',
-		description: 'Match rule for excluded labels:\n - "all" - all labels must be present in string\n - "any" - any of the labels must be present in string\n\n __Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+		description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 		options: [
 			{
 				name: '-',
@@ -2447,7 +2447,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'method',
 						type: 'options',
 						default: '',
-						description: 'Defines auto-translation method. Available values:\n- \'tm\' – auto-translation via Translation Memory\n- \'mt\' – auto-translation via Machine Translation. \'mt\' should be used with `engineId` parameter\n- \'ai\' – auto-translation via AI. \'ai\' should be used with `aiPromptId` parameter',
+						description: 'Defines auto-translation method.',
 						options: [
 							{
 								name: '-',
@@ -2518,7 +2518,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'autoApproveOption',
 						type: 'options',
 						default: '',
-						description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
+						description: 'Defines which translations added by TM auto-translation should be auto-approved.',
 						options: [
 							{
 								name: '-',
@@ -2565,7 +2565,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'scope',
 						type: 'options',
 						default: '',
-						description: 'Which strings to apply auto-translation to. Default is `untranslated`. Available values:\n- \'untranslated\' – strings without an existing translation (default)\n- \'translated\' – strings that already have a translation (re-translation)\n- \'all\' – both untranslated and translated strings\n\n__Note:__ Cannot be used together with the deprecated `translateUntranslatedOnly`.',
+						description: 'Which strings to apply auto-translation to. Default is `untranslated`.\n\n__Note:__ Cannot be used together with the deprecated `translateUntranslatedOnly`.',
 						options: [
 							{
 								name: '-',
@@ -2606,7 +2606,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'replaceTranslationsOption',
 						type: 'options',
 						default: '',
-						description: 'Defines whether to replace existing translations with new auto-translations. Default is `none`. Available values:\n- \'none\' – add the new translation alongside existing ones (default)\n- \'autoTranslated\' – replace auto-generated translations (TM, MT, AI). Human translations are kept\n- \'all\' – replace all existing translations\n\n__Note:__ Values other than `none` require `scope` to be `translated` or `all` (cannot be combined with `scope: "untranslated"` or `translateUntranslatedOnly: true`).',
+						description: 'Defines whether to replace existing translations with new auto-translations. Default is `none`.\n\n__Note:__ Values other than `none` require `scope` to be `translated` or `all` (cannot be combined with `scope: "untranslated"` or `translateUntranslatedOnly: true`).',
 						options: [
 							{
 								name: '-',
@@ -2714,7 +2714,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'method',
 						type: 'options',
 						default: '',
-						description: 'Defines auto-translation method. Available values:\n- \'tm\' – auto-translation via Translation Memory\n- \'mt\' – auto-translation via Machine Translation. \'mt\' should be used with `engineId` parameter\n- \'ai\' – auto-translation via AI. \'ai\' should be used with `aiPromptId` parameter',
+						description: 'Defines auto-translation method.',
 						options: [
 							{
 								name: '-',
@@ -2785,7 +2785,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'autoApproveOption',
 						type: 'options',
 						default: '',
-						description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
+						description: 'Defines which translations added by TM auto-translation should be auto-approved.',
 						options: [
 							{
 								name: '-',
@@ -2832,7 +2832,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'scope',
 						type: 'options',
 						default: '',
-						description: 'Which strings to apply auto-translation to. Default is `untranslated`. Available values:\n- \'untranslated\' – strings without an existing translation (default)\n- \'translated\' – strings that already have a translation (re-translation)\n- \'all\' – both untranslated and translated strings\n\n__Note:__ Cannot be used together with the deprecated `translateUntranslatedOnly`.',
+						description: 'Which strings to apply auto-translation to. Default is `untranslated`.\n\n__Note:__ Cannot be used together with the deprecated `translateUntranslatedOnly`.',
 						options: [
 							{
 								name: '-',
@@ -2873,7 +2873,7 @@ export const translationsProperties: INodeProperties[] = [
 						name: 'replaceTranslationsOption',
 						type: 'options',
 						default: '',
-						description: 'Defines whether to replace existing translations with new auto-translations. Default is `none`. Available values:\n- \'none\' – add the new translation alongside existing ones (default)\n- \'autoTranslated\' – replace auto-generated translations (TM, MT, AI). Human translations are kept\n- \'all\' – replace all existing translations\n\n__Note:__ Values other than `none` require `scope` to be `translated` or `all` (cannot be combined with `scope: "untranslated"` or `translateUntranslatedOnly: true`).',
+						description: 'Defines whether to replace existing translations with new auto-translations. Default is `none`.\n\n__Note:__ Values other than `none` require `scope` to be `translated` or `all` (cannot be combined with `scope: "untranslated"` or `translateUntranslatedOnly: true`).',
 						options: [
 							{
 								name: '-',
@@ -5595,7 +5595,7 @@ export const translationsProperties: INodeProperties[] = [
 				name: 'labelMatchRule',
 				type: 'options',
 				default: '',
-				description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n __Note:__ Can only be used when `labelIds` parameter is provided',
+				description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 				options: [
 					{
 						name: '-',
@@ -5616,7 +5616,7 @@ export const translationsProperties: INodeProperties[] = [
 				name: 'excludeLabelMatchRule',
 				type: 'options',
 				default: '',
-				description: 'Match rule for excluded labels:\n - "all" - all labels must be present in string\n - "any" - any of the labels must be present in string\n\n __Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+				description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 				options: [
 					{
 						name: '-',

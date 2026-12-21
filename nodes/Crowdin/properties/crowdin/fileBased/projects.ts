@@ -1082,7 +1082,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'visibility',
 		type: 'options',
 		default: '',
-		description: 'Defines how users can join the project. Available values:\n * open – anyone can join the project\n * private – only invited users can join the project',
+		description: 'Defines how users can join the project.',
 		options: [
 			{
 				name: '-',
@@ -1121,7 +1121,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'languageAccessPolicy',
 		type: 'options',
 		default: '',
-		description: 'Defines access to project languages. Available values:\n * open – each project user can access all project languages\n * moderate – users should join each project language separately',
+		description: 'Defines access to project languages.',
 		options: [
 			{
 				name: '-',
@@ -1212,7 +1212,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'tagsDetection',
 		type: 'options',
 		default: '',
-		description: 'Values available:\n * 0 - Auto\n * 1 - Count tags\n * 2 - Skip tags',
+		description: 'Tags detection mode',
 		options: [
 			{
 				name: '-',
@@ -2059,7 +2059,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'glossaryAccessOption',
 		type: 'options',
 		default: '',
-		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
+		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
 		options: [
 			{
 				name: '-',
@@ -2222,7 +2222,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'autoApproveOption',
 						type: 'options',
 						default: '',
-						description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
+						description: 'Defines which translations added by TM auto-translation should be auto-approved.',
 						options: [
 							{
 								name: '-',
@@ -2256,7 +2256,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'minimumMatchRatio',
 						type: 'options',
 						default: '',
-						description: 'Minimum TM match ratio. Available values:\n * perfect – perfect match\n * 100 – 100% match',
+						description: 'Minimum TM match ratio.',
 						options: [
 							{
 								name: '-',
@@ -2847,7 +2847,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'tmContextType',
 		type: 'options',
 		default: '',
-		description: 'TM perfect match searching mode. Available values:\n * segmentContext - searching by context\n * auto - context search for key-value formats and segment search for others\n * prevAndNextSegment - search by previous and next segment',
+		description: 'TM perfect match searching mode.',
 		options: [
 			{
 				name: '-',
@@ -3141,7 +3141,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'escapeQuotes',
 						type: 'options',
 						default: '',
-						description: 'Values available:\n * 0 - Do not escape single quote\n * 1 - Escape single quote by another single quote\n * 2 - Escape single quote by a backslash\n * 3 - Escape single quote by another single quote only in strings containing variables (`{0}`)',
+						description: 'Defines how single quotes are escaped in exported translations',
 						options: [
 							{
 								name: '-',
@@ -3170,7 +3170,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'escapeSpecialCharacters',
 						type: 'options',
 						default: '',
-						description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.\n\nAcceptable values are: 0, 1. Default is 0.\n * 0 - Do not escape special characters\n * 1 - Escape special characters by a backslash',
+						description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.',
 						options: [
 							{
 								name: '-',
@@ -3691,7 +3691,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'type',
 						type: 'options',
 						default: '',
-						description: 'Values available:\n * \'mdx_v1\' — MDX (v1)\n * \'mdx_v2\' - MDX (v2)',
+						description: 'File format',
 						options: [
 							{
 								name: '-',
@@ -4757,7 +4757,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'type',
 						type: 'options',
 						default: '',
-						description: 'Values available:\n * \'i18next_json\' — i18next (*.json)\n * \'nestjs_i18n\' - NestJS i18n',
+						description: 'File format',
 						options: [
 							{
 								name: '-',
@@ -5055,7 +5055,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'exportQuotes',
 						type: 'options',
 						default: '',
-						description: 'Acceptable values are: \'single\', \'double\'. Default is \'single\'.\n * \'single\' - Output will be enclosed in single quotes\n * \'double\' - Output will be enclosed in double quotes',
+						description: 'Quotes the exported strings are enclosed in. Default is `single`',
 						options: [
 							{
 								name: '-',
@@ -5091,6 +5091,13 @@ export const projectsProperties: INodeProperties[] = [
 						type: 'boolean',
 						default: false,
 						description: 'Defines whether to import translations from the file'
+					},
+					{
+						displayName: 'Escape Control Characters',
+						name: 'escapeControlCharacters',
+						type: 'boolean',
+						default: false,
+						description: 'Defines whether to show line breaks, tabs and backslashes as `\\n`, `\\r`, `\\t` and `\\\\`, the way Android XML and iOS Strings files store them. Changing it for an existing file keeps translations as they are, without conversion: after turning it off, `\\n` typed in translations is exported literally. Applies to file-based projects only'
 					},
 					{
 						displayName: 'Export Pattern',
@@ -5710,7 +5717,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'visibility',
 				type: 'options',
 				default: '',
-				description: 'Defines how users can join the project. Available values:\n * open – anyone can join the project\n * private – only invited users can join the project',
+				description: 'Defines how users can join the project.',
 				options: [
 					{
 						name: '-',
@@ -5731,7 +5738,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'languageAccessPolicy',
 				type: 'options',
 				default: '',
-				description: 'Defines access to project languages. Available values:\n * open – each project user can access all project languages\n * moderate – users should join each project language separately',
+				description: 'Defines access to project languages.',
 				options: [
 					{
 						name: '-',
@@ -5752,7 +5759,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'glossaryAccessOption',
 				type: 'options',
 				default: '',
-				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
+				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
 				options: [
 					{
 						name: '-',
@@ -5884,7 +5891,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'tagsDetection',
 				type: 'options',
 				default: '',
-				description: 'Values available:\n * 0 - Auto\n * 1 - Count tags\n * 2 - Skip tags',
+				description: 'Tags detection mode',
 				options: [
 					{
 						name: '-',
@@ -6446,7 +6453,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'tmContextType',
 				type: 'options',
 				default: '',
-				description: 'TM perfect match searching mode. Available values:\n * segmentContext - searching by context\n * auto - context search for key-value formats and segment search for others\n * prevAndNextSegment - search by previous and next segment',
+				description: 'TM perfect match searching mode.',
 				options: [
 					{
 						name: '-',
@@ -6491,7 +6498,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'autoApproveOption',
 								type: 'options',
 								default: '',
-								description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
+								description: 'Defines which translations added by TM auto-translation should be auto-approved.',
 								options: [
 									{
 										name: '-',
@@ -6525,7 +6532,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'minimumMatchRatio',
 								type: 'options',
 								default: '',
-								description: 'Minimum TM match ratio. Available values:\n * perfect – perfect match\n * 100 – 100% match',
+								description: 'Minimum TM match ratio.',
 								options: [
 									{
 										name: '-',
@@ -6802,7 +6809,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'escapeQuotes',
 								type: 'options',
 								default: '',
-								description: 'Values available:\n * 0 - Do not escape single quote\n * 1 - Escape single quote by another single quote\n * 2 - Escape single quote by a backslash\n * 3 - Escape single quote by another single quote only in strings containing variables (`{0}`)',
+								description: 'Defines how single quotes are escaped in exported translations',
 								options: [
 									{
 										name: '-',
@@ -6831,7 +6838,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'escapeSpecialCharacters',
 								type: 'options',
 								default: '',
-								description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.\n\nAcceptable values are: 0, 1. Default is 0.\n * 0 - Do not escape special characters\n * 1 - Escape special characters by a backslash',
+								description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.',
 								options: [
 									{
 										name: '-',
@@ -7352,7 +7359,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'type',
 								type: 'options',
 								default: '',
-								description: 'Values available:\n * \'mdx_v1\' — MDX (v1)\n * \'mdx_v2\' - MDX (v2)',
+								description: 'File format',
 								options: [
 									{
 										name: '-',
@@ -8418,7 +8425,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'type',
 								type: 'options',
 								default: '',
-								description: 'Values available:\n * \'i18next_json\' — i18next (*.json)\n * \'nestjs_i18n\' - NestJS i18n',
+								description: 'File format',
 								options: [
 									{
 										name: '-',
@@ -8716,7 +8723,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'exportQuotes',
 								type: 'options',
 								default: '',
-								description: 'Acceptable values are: \'single\', \'double\'. Default is \'single\'.\n * \'single\' - Output will be enclosed in single quotes\n * \'double\' - Output will be enclosed in double quotes',
+								description: 'Quotes the exported strings are enclosed in. Default is `single`',
 								options: [
 									{
 										name: '-',
@@ -8752,6 +8759,13 @@ export const projectsProperties: INodeProperties[] = [
 								type: 'boolean',
 								default: false,
 								description: 'Defines whether to import translations from the file'
+							},
+							{
+								displayName: 'Escape Control Characters',
+								name: 'escapeControlCharacters',
+								type: 'boolean',
+								default: false,
+								description: 'Defines whether to show line breaks, tabs and backslashes as `\\n`, `\\r`, `\\t` and `\\\\`, the way Android XML and iOS Strings files store them. Changing it for an existing file keeps translations as they are, without conversion: after turning it off, `\\n` typed in translations is exported literally. Applies to file-based projects only'
 							},
 							{
 								displayName: 'Export Pattern',

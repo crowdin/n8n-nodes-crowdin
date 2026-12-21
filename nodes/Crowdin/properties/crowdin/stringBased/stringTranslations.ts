@@ -2623,7 +2623,7 @@ export const stringTranslationsProperties: INodeProperties[] = [
 		name: 'mark',
 		type: 'options',
 		default: 'up',
-		description: 'Vote type:\n * \'up\' — upvote translation\n * \'down\' — downvote translation',
+		description: 'Vote type',
 		options: [
 			{
 				name: 'up',

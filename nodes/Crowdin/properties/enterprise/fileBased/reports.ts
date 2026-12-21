@@ -2646,7 +2646,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -2804,7 +2804,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -2954,7 +2954,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -3112,7 +3112,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -3286,7 +3286,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -3894,7 +3894,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -6877,7 +6877,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -7035,7 +7035,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -7185,7 +7185,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -7343,7 +7343,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -7517,7 +7517,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -8125,7 +8125,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -12097,7 +12097,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -12241,7 +12241,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -12377,7 +12377,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -12521,7 +12521,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -12681,7 +12681,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -13652,7 +13652,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',

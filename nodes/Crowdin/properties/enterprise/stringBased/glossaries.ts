@@ -1537,7 +1537,7 @@ export const glossariesProperties: INodeProperties[] = [
 		name: 'format',
 		type: 'options',
 		default: '',
-		description: 'Supported formats:\n * \'tbx\'\n * \'tbx_v3\'\n * \'csv\'\n * \'xlsx\'',
+		description: 'Format of the exported glossary file',
 		options: [
 			{
 				name: '-',
@@ -1584,7 +1584,7 @@ export const glossariesProperties: INodeProperties[] = [
 		name: 'exportType',
 		type: 'options',
 		default: '',
-		description: 'Determines whether the export keeps every term of a matching concept (`concepts`, default)\n * or only the terms that match the active filters (`terms`).',
+		description: 'Which terms of a matching concept the export keeps',
 		options: [
 			{
 				name: '-',

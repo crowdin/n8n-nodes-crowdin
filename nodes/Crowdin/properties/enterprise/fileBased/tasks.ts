@@ -1753,7 +1753,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'type',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n\n__Note:__ One of fields `type` or `workflowStepId` is required. Both cannot be provided simultaneously',
+										description: 'Task type\n\n__Note:__ One of fields `type` or `workflowStepId` is required. Both cannot be provided simultaneously',
 										options: [
 											{
 												name: '-',
@@ -1820,7 +1820,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'labelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
+										description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -1854,7 +1854,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'excludeLabelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for excluded labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+										description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -1920,7 +1920,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'skipAssignedStringsScope',
 										type: 'options',
 										default: '',
-										description: 'Defines which other tasks the `skipAssignedStrings` filter considers:\n- "all" - tasks on any workflow step, and tasks not assigned to a workflow step\n- "sameWorkflowStep" - only tasks on the same workflow step as this task\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
+										description: 'Defines which other tasks the `skipAssignedStrings` filter considers\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
 										options: [
 											{
 												name: '-',
@@ -2123,7 +2123,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'type',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread\n\n__Note:__ One of fields `type` or `workflowStepId` is required. Both cannot be provided simultaneously',
+										description: 'Task type\n\n__Note:__ One of fields `type` or `workflowStepId` is required. Both cannot be provided simultaneously',
 										options: [
 											{
 												name: '-',
@@ -2222,7 +2222,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'skipAssignedStringsScope',
 										type: 'options',
 										default: '',
-										description: 'Defines which other tasks the `skipAssignedStrings` filter considers:\n- "all" - tasks on any workflow step, and tasks not assigned to a workflow step\n- "sameWorkflowStep" - only tasks on the same workflow step as this task\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
+										description: 'Defines which other tasks the `skipAssignedStrings` filter considers\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
 										options: [
 											{
 												name: '-',
@@ -2512,7 +2512,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'labelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
+										description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2546,7 +2546,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'excludeLabelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for excluded labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+										description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2583,7 +2583,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'skipAssignedStringsScope',
 										type: 'options',
 										default: '',
-										description: 'Defines which other tasks the `skipAssignedStrings` filter considers:\n- "all" - tasks on any workflow step, and tasks not assigned to a workflow step\n- "sameWorkflowStep" - only tasks on the same workflow step as this task\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
+										description: 'Defines which other tasks the `skipAssignedStrings` filter considers\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
 										options: [
 											{
 												name: '-',
@@ -2745,7 +2745,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'labelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
+										description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2782,7 +2782,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'skipAssignedStringsScope',
 										type: 'options',
 										default: '',
-										description: 'Defines which other tasks the `skipAssignedStrings` filter considers:\n- "all" - tasks on any workflow step, and tasks not assigned to a workflow step\n- "sameWorkflowStep" - only tasks on the same workflow step as this task\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
+										description: 'Defines which other tasks the `skipAssignedStrings` filter considers\n\n__Note:__ Can only be used when `skipAssignedStrings` is `true`. `sameWorkflowStep` requires a project with an assigned workflow and a task on a workflow step. Both values match only tasks in the same target language and the same task type group (translation or proofreading)',
 										options: [
 											{
 												name: '-',
@@ -2901,7 +2901,7 @@ export const tasksProperties: INodeProperties[] = [
 						name: 'type',
 						type: 'options',
 						default: '',
-						description: 'Task type:\n * 1 - proofread\n * 3 - proofread by vendor (requires `vendor` field)\n\n__Note:__ One of fields `type` or `workflowStepId` is required. Both cannot be provided simultaneously',
+						description: 'Task type\n\n__Note:__ One of fields `type` or `workflowStepId` is required. Both cannot be provided simultaneously',
 						options: [
 							{
 								name: '-',
@@ -2950,7 +2950,7 @@ export const tasksProperties: INodeProperties[] = [
 						name: 'vendor',
 						type: 'string',
 						default: '',
-						description: 'Vendor identifier. Required when `type` is `3`. Get via [List Vendors](#operation/api.projects.vendors.getMany)'
+						description: 'Vendor identifier. Required when `type` is `3`. Get via [List Vendors](#operation/api.vendors.getMany)'
 					},
 					{
 						displayName: 'Assignees',

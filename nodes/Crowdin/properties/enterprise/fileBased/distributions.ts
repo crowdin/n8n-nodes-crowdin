@@ -422,7 +422,7 @@ export const distributionsProperties: INodeProperties[] = [
 		displayName: 'Hash',
 		name: 'hash',
 		required: true,
-		description: 'Hash. Get via [List Distributions](#operation/api.distributions.getMany)',
+		description: 'Hash. Get via [List Distributions](#operation/api.projects.distributions.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -467,7 +467,7 @@ export const distributionsProperties: INodeProperties[] = [
 		displayName: 'Hash',
 		name: 'hash',
 		required: true,
-		description: 'Hash. Get via [List Distributions](#operation/api.distributions.getMany)',
+		description: 'Hash. Get via [List Distributions](#operation/api.projects.distributions.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -512,7 +512,7 @@ export const distributionsProperties: INodeProperties[] = [
 		displayName: 'Hash',
 		name: 'hash',
 		required: true,
-		description: 'Hash. Get via [List Distributions](#operation/api.distributions.getMany)',
+		description: 'Hash. Get via [List Distributions](#operation/api.projects.distributions.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -557,7 +557,7 @@ export const distributionsProperties: INodeProperties[] = [
 		displayName: 'Hash',
 		name: 'hash',
 		required: true,
-		description: 'Hash. Get via [List Distributions](#operation/api.distributions.getMany)',
+		description: 'Hash. Get via [List Distributions](#operation/api.projects.distributions.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -602,7 +602,7 @@ export const distributionsProperties: INodeProperties[] = [
 		displayName: 'Hash',
 		name: 'hash',
 		required: true,
-		description: 'Hash. Get via [List Distributions](#operation/api.distributions.getMany)',
+		description: 'Hash. Get via [List Distributions](#operation/api.projects.distributions.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {

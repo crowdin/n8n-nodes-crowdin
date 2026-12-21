@@ -752,8 +752,12 @@ export const fieldsProperties: INodeProperties[] = [
 												value: 'stringDetails'
 											},
 											{
-												name: 'translationUnderContent',
-												value: 'translationUnderContent'
+												name: 'translationDetails',
+												value: 'translationDetails'
+											},
+											{
+												name: 'translationListItem',
+												value: 'translationListItem'
 											},
 											{
 												name: 'termDetails',
@@ -891,8 +895,12 @@ export const fieldsProperties: INodeProperties[] = [
 												value: 'stringDetails'
 											},
 											{
-												name: 'translationUnderContent',
-												value: 'translationUnderContent'
+												name: 'translationDetails',
+												value: 'translationDetails'
+											},
+											{
+												name: 'translationListItem',
+												value: 'translationListItem'
 											},
 											{
 												name: 'termDetails',
@@ -1009,8 +1017,12 @@ export const fieldsProperties: INodeProperties[] = [
 												value: 'stringDetails'
 											},
 											{
-												name: 'translationUnderContent',
-												value: 'translationUnderContent'
+												name: 'translationDetails',
+												value: 'translationDetails'
+											},
+											{
+												name: 'translationListItem',
+												value: 'translationListItem'
 											},
 											{
 												name: 'termDetails',
@@ -1276,8 +1288,12 @@ export const fieldsProperties: INodeProperties[] = [
 														value: 'stringDetails'
 													},
 													{
-														name: 'translationUnderContent',
-														value: 'translationUnderContent'
+														name: 'translationDetails',
+														value: 'translationDetails'
+													},
+													{
+														name: 'translationListItem',
+														value: 'translationListItem'
 													},
 													{
 														name: 'termDetails',
@@ -1415,8 +1431,12 @@ export const fieldsProperties: INodeProperties[] = [
 														value: 'stringDetails'
 													},
 													{
-														name: 'translationUnderContent',
-														value: 'translationUnderContent'
+														name: 'translationDetails',
+														value: 'translationDetails'
+													},
+													{
+														name: 'translationListItem',
+														value: 'translationListItem'
 													},
 													{
 														name: 'termDetails',
@@ -1533,8 +1553,12 @@ export const fieldsProperties: INodeProperties[] = [
 														value: 'stringDetails'
 													},
 													{
-														name: 'translationUnderContent',
-														value: 'translationUnderContent'
+														name: 'translationDetails',
+														value: 'translationDetails'
+													},
+													{
+														name: 'translationListItem',
+														value: 'translationListItem'
 													},
 													{
 														name: 'termDetails',

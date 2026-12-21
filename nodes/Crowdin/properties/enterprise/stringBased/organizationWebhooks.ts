@@ -513,6 +513,18 @@ export const organizationWebhooksProperties: INodeProperties[] = [
 			{
 				name: 'project.deleted',
 				value: 'project.deleted'
+			},
+			{
+				name: 'workflowTemplate.created',
+				value: 'workflowTemplate.created'
+			},
+			{
+				name: 'workflowTemplate.updated',
+				value: 'workflowTemplate.updated'
+			},
+			{
+				name: 'workflowTemplate.deleted',
+				value: 'workflowTemplate.deleted'
 			}
 		]
 	},
@@ -1331,6 +1343,18 @@ export const organizationWebhooksProperties: INodeProperties[] = [
 					{
 						name: 'project.deleted',
 						value: 'project.deleted'
+					},
+					{
+						name: 'workflowTemplate.created',
+						value: 'workflowTemplate.created'
+					},
+					{
+						name: 'workflowTemplate.updated',
+						value: 'workflowTemplate.updated'
+					},
+					{
+						name: 'workflowTemplate.deleted',
+						value: 'workflowTemplate.deleted'
 					}
 				]
 			},

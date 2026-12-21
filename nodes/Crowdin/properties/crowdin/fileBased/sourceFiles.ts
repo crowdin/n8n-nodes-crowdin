@@ -18,6 +18,78 @@ export const sourceFilesProperties: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'List Asset References',
+				value: 'api.projects.files.references.getMany',
+				action: 'List Asset References',
+				description: '**Required scopes:** `project.source.file` (Read only).\n\nList all reference files for an asset',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references'
+					},
+					send: {
+						paginate: '={{$parameter["returnAll"]}}'
+					},
+					output: {
+						postReceive: [
+							{
+								type: 'rootProperty',
+								enabled: '={{!$parameter["returnAll"]}}',
+								properties: {
+									property: 'data'
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				name: 'Add Asset Reference',
+				value: 'api.projects.files.references.post',
+				action: 'Add Asset Reference',
+				description: '**Required scopes:** `project.source.file` (Read and Write).\n\nUpload a reference file for an asset',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references'
+					}
+				}
+			},
+			{
+				name: 'Get Asset Reference',
+				value: 'api.projects.files.references.get',
+				action: 'Get Asset Reference',
+				description: '**Required scopes:** `project.source.file` (Read only).\n\nGet information about a specific asset reference',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references/{{$parameter["referenceId"]}}'
+					}
+				}
+			},
+			{
+				name: 'Delete Asset Reference',
+				value: 'api.projects.files.references.delete',
+				action: 'Delete Asset Reference',
+				description: '**Required scopes:** `project.source.file` (Read and Write).\n\nDelete a reference file for an asset',
+				routing: {
+					request: {
+						method: 'DELETE',
+						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references/{{$parameter["referenceId"]}}'
+					},
+					output: {
+						postReceive: [
+							{
+								type: 'set',
+								properties: {
+									value: '={{ { "success": true } }}'
+								}
+							}
+						]
+					}
+				}
+			},
+			{
 				name: 'List Branches',
 				value: 'api.projects.branches.getMany',
 				action: 'List Branches',
@@ -435,78 +507,6 @@ export const sourceFilesProperties: INodeProperties[] = [
 				}
 			},
 			{
-				name: 'List Asset References',
-				value: 'api.projects.files.references.getMany',
-				action: 'List Asset References',
-				description: '**Required scopes:** `project.source.file` (Read only).\n\nList all reference files for an asset',
-				routing: {
-					request: {
-						method: 'GET',
-						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references'
-					},
-					send: {
-						paginate: '={{$parameter["returnAll"]}}'
-					},
-					output: {
-						postReceive: [
-							{
-								type: 'rootProperty',
-								enabled: '={{!$parameter["returnAll"]}}',
-								properties: {
-									property: 'data'
-								}
-							}
-						]
-					}
-				}
-			},
-			{
-				name: 'Add Asset Reference',
-				value: 'api.projects.files.references.post',
-				action: 'Add Asset Reference',
-				description: '**Required scopes:** `project.source.file` (Read and Write).\n\nUpload a reference file for an asset',
-				routing: {
-					request: {
-						method: 'POST',
-						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references'
-					}
-				}
-			},
-			{
-				name: 'Get Asset Reference',
-				value: 'api.projects.files.references.get',
-				action: 'Get Asset Reference',
-				description: '**Required scopes:** `project.source.file` (Read only).\n\nGet information about a specific asset reference',
-				routing: {
-					request: {
-						method: 'GET',
-						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references/{{$parameter["referenceId"]}}'
-					}
-				}
-			},
-			{
-				name: 'Delete Asset Reference',
-				value: 'api.projects.files.references.delete',
-				action: 'Delete Asset Reference',
-				description: '**Required scopes:** `project.source.file` (Read and Write).\n\nDelete a reference file for an asset',
-				routing: {
-					request: {
-						method: 'DELETE',
-						url: '=/projects/{{$parameter["projectId"]}}/files/{{$parameter["fileId"]}}/references/{{$parameter["referenceId"]}}'
-					},
-					output: {
-						postReceive: [
-							{
-								type: 'set',
-								properties: {
-									value: '={{ { "success": true } }}'
-								}
-							}
-						]
-					}
-				}
-			},
-			{
 				name: 'List File Revisions',
 				value: 'api.projects.files.revisions.getMany',
 				action: 'List File Revisions',
@@ -545,7 +545,83 @@ export const sourceFilesProperties: INodeProperties[] = [
 				}
 			}
 		],
-		default: 'api.projects.branches.getMany'
+		default: 'api.projects.files.references.getMany'
+	},
+	{
+		displayName: 'GET /projects/{projectId}/files/{fileId}/references',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.getMany'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'POST /projects/{projectId}/files/{fileId}/references',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.post'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'GET /projects/{projectId}/files/{fileId}/references/{referenceId}',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.get'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'DELETE /projects/{projectId}/files/{fileId}/references/{referenceId}',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.delete'
+				]
+			}
+		}
 	},
 	{
 		displayName: 'GET /projects/{projectId}/branches',
@@ -1004,82 +1080,6 @@ export const sourceFilesProperties: INodeProperties[] = [
 		}
 	},
 	{
-		displayName: 'GET /projects/{projectId}/files/{fileId}/references',
-		name: 'operation',
-		type: 'notice',
-		typeOptions: {
-			theme: 'info'
-		},
-		default: '',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.getMany'
-				]
-			}
-		}
-	},
-	{
-		displayName: 'POST /projects/{projectId}/files/{fileId}/references',
-		name: 'operation',
-		type: 'notice',
-		typeOptions: {
-			theme: 'info'
-		},
-		default: '',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.post'
-				]
-			}
-		}
-	},
-	{
-		displayName: 'GET /projects/{projectId}/files/{fileId}/references/{referenceId}',
-		name: 'operation',
-		type: 'notice',
-		typeOptions: {
-			theme: 'info'
-		},
-		default: '',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.get'
-				]
-			}
-		}
-	},
-	{
-		displayName: 'DELETE /projects/{projectId}/files/{fileId}/references/{referenceId}',
-		name: 'operation',
-		type: 'notice',
-		typeOptions: {
-			theme: 'info'
-		},
-		default: '',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.delete'
-				]
-			}
-		}
-	},
-	{
 		displayName: 'GET /projects/{projectId}/files/{fileId}/revisions',
 		name: 'operation',
 		type: 'notice',
@@ -1115,6 +1115,323 @@ export const sourceFilesProperties: INodeProperties[] = [
 					'api.projects.files.revisions.get'
 				]
 			}
+		}
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.getMany'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'File Id',
+		name: 'fileId',
+		required: true,
+		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.getMany'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjectFiles',
+			loadOptionsDependsOn: [
+				'projectId'
+			]
+		}
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		description: 'Max number of results to return',
+		default: 50,
+		type: 'number',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'limit',
+				value: '={{ typeof $value === \'number\' ? $value : undefined }}',
+				propertyInDotNotation: false
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.getMany'
+				],
+				returnAll: [
+					false
+				]
+			}
+		},
+		typeOptions: {
+			minValue: 1
+		}
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.post'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'File Id',
+		name: 'fileId',
+		required: true,
+		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.post'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjectFiles',
+			loadOptionsDependsOn: [
+				'projectId'
+			]
+		}
+	},
+	{
+		displayName: 'Storage Id',
+		required: true,
+		name: 'storageId',
+		type: 'options',
+		default: '',
+		description: 'Storage Identifier. Get via [List Storages](#operation/api.storages.getMany)',
+		routing: {
+			send: {
+				property: 'storageId',
+				propertyInDotNotation: false,
+				type: 'body',
+				value: '={{ $value }}'
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.post'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getStorages'
+		}
+	},
+	{
+		displayName: 'Name',
+		required: true,
+		name: 'name',
+		type: 'string',
+		default: '',
+		description: 'Reference file name',
+		routing: {
+			send: {
+				property: 'name',
+				propertyInDotNotation: false,
+				type: 'body',
+				value: '={{ $value || undefined }}'
+			}
+		},
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.post'
+				]
+			}
+		},
+		placeholder: 'design_reference.png'
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.get'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'File Id',
+		name: 'fileId',
+		required: true,
+		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.get'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjectFiles',
+			loadOptionsDependsOn: [
+				'projectId'
+			]
+		}
+	},
+	{
+		displayName: 'Reference Id',
+		name: 'referenceId',
+		required: true,
+		description: 'Reference Identifier',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.get'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getFileReferences',
+			loadOptionsDependsOn: [
+				'projectId',
+				'fileId'
+			]
+		}
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.delete'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
+		}
+	},
+	{
+		displayName: 'File Id',
+		name: 'fileId',
+		required: true,
+		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.delete'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjectFiles',
+			loadOptionsDependsOn: [
+				'projectId'
+			]
+		}
+	},
+	{
+		displayName: 'Reference Id',
+		name: 'referenceId',
+		required: true,
+		description: 'Reference Identifier',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
+					'api.projects.files.references.delete'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getFileReferences',
+			loadOptionsDependsOn: [
+				'projectId',
+				'fileId'
+			]
 		}
 	},
 	{
@@ -2816,7 +3133,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 		name: 'type',
 		type: 'options',
 		default: '',
-		description: 'Values available:\n- empty value or \'auto\' — Try to detect file type by extension or MIME type\n- \'android\' — Android (*.xml)\n- \'macosx\' — Mac OS X / iOS (*.strings)\n- \'resx\' — .NET, Windows Phone (*.resx)\n- \'properties\' — Java (*.properties)\n- \'gettext\' — GNU GetText (*.po, *.pot)\n- \'yaml\' — Ruby On Rails (*.yaml, *.yml)\n- \'php\' — Hypertext Preprocessor (*.php)\n- \'json\' — Generic JSON (*.json)\n- \'xml\' — Generic XML (*.xml)\n- \'ini\' — Generic INI (*.ini)\n- \'rc\' — Windows Resources (*.rc)\n- \'resw\' — Windows 8 Metro (*.resw)\n- \'resjson\' — Windows 8 Metro (*.resjson)\n- \'qtts\' — Nokia Qt (*.ts)\n- \'joomla\' — Joomla localizable resources (*.ini)\n- \'chrome\' — Google Chrome Extension (*.json)\n- \'dtd\' — Mozilla DTD (*.dtd)\n- \'dklang\' — Delphi DKLang (*.dklang)\n- \'flex\' — Flex (*.properties)\n- \'nsh\' — NSIS Installer Resources (*.nsh)\n- \'wxl\' — WiX Installer (*.wxl)\n- \'xliff\' — XLIFF (*.xliff, *.xlf)\n- \'xliff_two\' — XLIFF 2.0 (*.xliff, *.xlf)\n- \'html\' — HTML (*.html, *.htm, *.xhtml, *.xhtm, *.xht, *.hbs, *.liquid)\n- \'haml\' — Haml (*.haml)\n- \'txt\' — Plain Text (*.txt)\n- \'csv\' — Comma Separated Values (*.csv)\n- \'md\' — Markdown (*.md, *.text, *.markdown...)\n- \'flsnp\' — MadCap Flare (*.flnsp, .flpgpl .fltoc)\n- \'fm_html\' — Jekyll HTML (*.html)\n- \'fm_md\' — Jekyll Markdown (*.md)\n- \'mediawiki\' — MediaWiki (*.wiki, *.wikitext, *.mediawiki)\n- \'docx\' — Microsoft Office, OpenOffice.org Documents, Adobe InDesign, Adobe FrameMaker(*.docx, *.dotx, *.docm, *.dotm, *.xlsx, *.xltx, *.xlsm, *.xltm, *.pptx, *.potx, *.ppsx, *.pptm, *.potm, *.ppsm, *.odt, *.ods, *.odg, *.odp, *.imdl, *.mif)\n- \'vsdx\' — Microsoft Visio (*.vsdx, *.vsdm)\n- \'pdf\' — PDF (*.pdf)\n- \'xlsx\' — Microsoft Excel (*.xlsx)\n- \'sbv\' — Youtube .sbv (*.sbv)\n- \'properties_play\' — Play Framework\n- \'properties_xml\' — Java Application (*.xml)\n- \'maxthon\' — Maxthon Browser (*.ini)\n- \'go_json\' — Go (*.gotext.json)\n- \'dita\' — DITA Document (*.dita, *.ditamap)\n- \'mif\' — Adobe FrameMaker (*.mif)\n- \'idml\' — Adobe InDesign (*.idml)\n- \'stringsdict\' — iOS (*.stringsdict)\n- \'plist\' — Mac OS property list (*.plist)\n- \'vtt\' — Video Subtitling and WebVTT (*.vtt)\n- \'vdf\' — Steamworks Localization Valve Data File (*.vdf)\n- \'srt\' — SubRip .srt (*.srt)\n- \'stf\' — Salesforce (*.stf)\n- \'toml\' — Toml (*.toml)\n- \'contentful_rt\' — Contentful (*.json)\n- \'svg\' — SVG (*.svg)\n- \'js\' — JavaScript (*.js)\n- \'coffee\' — CoffeeScript (*.coffee)\n- \'nestjs_i18n\' - NestJS i18n\n- \'loc\' — LOC (*.loc)\n\n__Note__: Use `docx` type to import each cell as a separate source string for XLSX file',
+		description: 'File type. Default is `auto`\n\n__Note:__ Use `docx` type to import each cell as a separate source string for XLSX file',
 		options: [
 			{
 				name: '-',
@@ -4392,6 +4709,13 @@ export const sourceFilesProperties: INodeProperties[] = [
 						type: 'boolean',
 						default: false,
 						description: 'If `true`, the translations stored in the file are imported along with the source strings. If not set, the value from the String Catalog [file format settings](#operation/api.projects.file-format-settings.getMany) of the project is used (Parser configuration in the UI)'
+					},
+					{
+						displayName: 'Escape Control Characters',
+						name: 'escapeControlCharacters',
+						type: 'boolean',
+						default: false,
+						description: 'If `true`, line breaks, tabs and backslashes in the strings are shown as `\\n`, `\\r`, `\\t` and `\\\\`, the way Android XML and iOS Strings files store them, and the exported file gets them back as characters. Changing it for an existing file keeps translations as they are, without conversion: after turning it off, `\\n` typed in translations is exported literally. If not set, the value from the String Catalog [file format settings](#operation/api.projects.file-format-settings.getMany) of the project is used (Parser configuration in the UI)'
 					}
 				]
 			},
@@ -4510,7 +4834,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 						name: 'escapeQuotes',
 						type: 'options',
 						default: '',
-						description: 'Values available:\n- 0 - Do not escape single quote\n- 1 - Escape single quote by another single quote\n- 2 - Escape single quote by a backslash\n- 3 - Escape single quote by another single quote only in strings containing variables (`{0}`)',
+						description: 'Defines how single quotes are escaped in exported translations',
 						options: [
 							{
 								name: '-',
@@ -4539,7 +4863,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 						name: 'escapeSpecialCharacters',
 						type: 'options',
 						default: '',
-						description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.\n\nAcceptable values are: 0, 1. Default is 0.\n- 0 - Do not escape special characters\n- 1 - Escape special characters by a backslash',
+						description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.',
 						options: [
 							{
 								name: '-',
@@ -4573,7 +4897,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 						name: 'exportQuotes',
 						type: 'options',
 						default: '',
-						description: 'Acceptable values are: \'single\', \'double\'. Default is \'single\'.\n- \'single\' - Output will be enclosed in single quotes\n- \'double\' - Output will be enclosed in double quotes',
+						description: 'Quotes the exported strings are enclosed in. Default is `single`',
 						options: [
 							{
 								name: '-',
@@ -6443,7 +6767,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 										name: 'escapeQuotes',
 										type: 'options',
 										default: '',
-										description: 'Values available:\n- 0 - Do not escape single quote\n- 1 - Escape single quote by another single quote\n- 2 - Escape single quote by a backslash\n- 3 - Escape single quote by another single quote only in strings containing variables (`{0}`)',
+										description: 'Defines how single quotes are escaped in exported translations',
 										options: [
 											{
 												name: '-',
@@ -6472,7 +6796,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 										name: 'escapeSpecialCharacters',
 										type: 'options',
 										default: '',
-										description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.\n\nAcceptable values are: 0, 1. Default is 0.\n- 0 - Do not escape special characters\n- 1 - Escape special characters by a backslash',
+										description: 'Defines whether any special characters (=, :, ! and #) should be escaped by backslash in exported translations. You can add escape_special_characters per-file option.',
 										options: [
 											{
 												name: '-',
@@ -6506,7 +6830,7 @@ export const sourceFilesProperties: INodeProperties[] = [
 										name: 'exportQuotes',
 										type: 'options',
 										default: '',
-										description: 'Acceptable values are: \'single\', \'double\'. Default is \'single\'.\n- \'single\' - Output will be enclosed in single quotes\n- \'double\' - Output will be enclosed in double quotes',
+										description: 'Quotes the exported strings are enclosed in. Default is `single`',
 										options: [
 											{
 												name: '-',
@@ -7345,323 +7669,6 @@ export const sourceFilesProperties: INodeProperties[] = [
 					'sourceFiles'
 				],
 				operation: [
-					'api.projects.files.references.getMany'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjects'
-		}
-	},
-	{
-		displayName: 'File Id',
-		name: 'fileId',
-		required: true,
-		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.getMany'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjectFiles',
-			loadOptionsDependsOn: [
-				'projectId'
-			]
-		}
-	},
-	{
-		displayName: 'Limit',
-		name: 'limit',
-		description: 'Max number of results to return',
-		default: 50,
-		type: 'number',
-		routing: {
-			send: {
-				type: 'query',
-				property: 'limit',
-				value: '={{ typeof $value === \'number\' ? $value : undefined }}',
-				propertyInDotNotation: false
-			}
-		},
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.getMany'
-				],
-				returnAll: [
-					false
-				]
-			}
-		},
-		typeOptions: {
-			minValue: 1
-		}
-	},
-	{
-		displayName: 'Project Id',
-		name: 'projectId',
-		required: true,
-		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.post'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjects'
-		}
-	},
-	{
-		displayName: 'File Id',
-		name: 'fileId',
-		required: true,
-		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.post'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjectFiles',
-			loadOptionsDependsOn: [
-				'projectId'
-			]
-		}
-	},
-	{
-		displayName: 'Storage Id',
-		required: true,
-		name: 'storageId',
-		type: 'options',
-		default: '',
-		description: 'Storage Identifier. Get via [List Storages](#operation/api.storages.getMany)',
-		routing: {
-			send: {
-				property: 'storageId',
-				propertyInDotNotation: false,
-				type: 'body',
-				value: '={{ $value }}'
-			}
-		},
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.post'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getStorages'
-		}
-	},
-	{
-		displayName: 'Name',
-		required: true,
-		name: 'name',
-		type: 'string',
-		default: '',
-		description: 'Reference file name',
-		routing: {
-			send: {
-				property: 'name',
-				propertyInDotNotation: false,
-				type: 'body',
-				value: '={{ $value || undefined }}'
-			}
-		},
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.post'
-				]
-			}
-		},
-		placeholder: 'design_reference.png'
-	},
-	{
-		displayName: 'Project Id',
-		name: 'projectId',
-		required: true,
-		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.get'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjects'
-		}
-	},
-	{
-		displayName: 'File Id',
-		name: 'fileId',
-		required: true,
-		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.get'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjectFiles',
-			loadOptionsDependsOn: [
-				'projectId'
-			]
-		}
-	},
-	{
-		displayName: 'Reference Id',
-		name: 'referenceId',
-		required: true,
-		description: 'Reference Identifier',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.get'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getFileReferences',
-			loadOptionsDependsOn: [
-				'projectId',
-				'fileId'
-			]
-		}
-	},
-	{
-		displayName: 'Project Id',
-		name: 'projectId',
-		required: true,
-		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.delete'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjects'
-		}
-	},
-	{
-		displayName: 'File Id',
-		name: 'fileId',
-		required: true,
-		description: 'File Identifier. Get via [List Files](#operation/api.projects.files.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.delete'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getProjectFiles',
-			loadOptionsDependsOn: [
-				'projectId'
-			]
-		}
-	},
-	{
-		displayName: 'Reference Id',
-		name: 'referenceId',
-		required: true,
-		description: 'Reference Identifier',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.delete'
-				]
-			}
-		},
-		typeOptions: {
-			loadOptionsMethod: 'getFileReferences',
-			loadOptionsDependsOn: [
-				'projectId',
-				'fileId'
-			]
-		}
-	},
-	{
-		displayName: 'Project Id',
-		name: 'projectId',
-		required: true,
-		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
-		default: '',
-		type: 'options',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
 					'api.projects.files.revisions.getMany'
 				]
 			}
@@ -8115,6 +8122,23 @@ export const sourceFilesProperties: INodeProperties[] = [
 					'sourceFiles'
 				],
 				operation: [
+					'api.projects.files.references.getMany'
+				]
+			}
+		}
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: true,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: {
+			show: {
+				resource: [
+					'sourceFiles'
+				],
+				operation: [
 					'api.projects.branches.getMany'
 				]
 			}
@@ -8201,23 +8225,6 @@ export const sourceFilesProperties: INodeProperties[] = [
 				],
 				operation: [
 					'api.files.getMany'
-				]
-			}
-		}
-	},
-	{
-		displayName: 'Return All',
-		name: 'returnAll',
-		type: 'boolean',
-		default: true,
-		description: 'Whether to return all results or only up to a given limit',
-		displayOptions: {
-			show: {
-				resource: [
-					'sourceFiles'
-				],
-				operation: [
-					'api.projects.files.references.getMany'
 				]
 			}
 		}

@@ -2222,7 +2222,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'translateDuplicates',
 		type: 'options',
 		default: '',
-		description: 'Values available:\n * 0 - Show – translators will translate each instance separately,\n * 1 - Hide (regular detection) – all duplicates will share the same translation\n * 2 - Show, but auto-translate them,\n * 3 - Show within a version branch (regular detection) - duplicates will be hidden only between versions branches\n * 4 - Hide (strict detection) – all duplicates will share the same translation\n * 5 - Show within a version branch (strict detection) - duplicates will be hidden only between versions branches',
+		description: 'How duplicate strings are shown to translators',
 		options: [
 			{
 				name: '-',
@@ -2277,7 +2277,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'tagsDetection',
 		type: 'options',
 		default: '',
-		description: 'Values available:\n * 0 - Auto\n * 1 - Count tags\n * 2 - Skip tags',
+		description: 'Tags detection mode',
 		options: [
 			{
 				name: '-',
@@ -3311,7 +3311,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 		name: 'glossaryAccessOption',
 		type: 'options',
 		default: '',
-		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
+		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
 		options: [
 			{
 				name: '-',
@@ -4041,7 +4041,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 						name: 'type',
 						type: 'options',
 						default: '',
-						description: 'Values available:\n * \'i18next_json\' — i18next (*.json)\n * \'nestjs_i18n\' - NestJS i18n',
+						description: 'File format',
 						options: [
 							{
 								name: '-',
@@ -4866,7 +4866,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'glossaryAccessOption',
 				type: 'options',
 				default: '',
-				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
+				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
 				options: [
 					{
 						name: '-',
@@ -4912,7 +4912,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 				name: 'tagsDetection',
 				type: 'options',
 				default: '',
-				description: 'Values available:\n * 0 - Auto\n * 1 - Count tags\n * 2 - Skip tags',
+				description: 'Tags detection mode',
 				options: [
 					{
 						name: '-',
@@ -6047,7 +6047,7 @@ export const projectsAndGroupsProperties: INodeProperties[] = [
 								name: 'type',
 								type: 'options',
 								default: '',
-								description: 'Values available:\n * \'i18next_json\' — i18next (*.json)\n * \'nestjs_i18n\' - NestJS i18n',
+								description: 'File format',
 								options: [
 									{
 										name: '-',

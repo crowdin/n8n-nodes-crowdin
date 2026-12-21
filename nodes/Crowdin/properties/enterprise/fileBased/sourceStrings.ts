@@ -811,7 +811,7 @@ export const sourceStringsProperties: INodeProperties[] = [
 						name: 'json:text',
 						type: 'json',
 						default: '{}',
-						description: 'Text for translation',
+						description: 'Text for translation, keyed by plural form: `zero`, `one`, `two`, `few`, `many`, `other`',
 						required: true,
 						placeholder: '{"one":"string","other":"strings"}'
 					},

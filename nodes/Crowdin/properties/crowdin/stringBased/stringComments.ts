@@ -234,7 +234,7 @@ export const stringCommentsProperties: INodeProperties[] = [
 		displayName: 'Comment Id',
 		name: 'commentId',
 		required: true,
-		description: 'String Comment Identifier. Get via [List String Comments](#operation/api.projects.strings.comments.getMany)',
+		description: 'String Comment Identifier. Get via [List String/Asset Comments](#operation/api.projects.comments.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -777,7 +777,7 @@ export const stringCommentsProperties: INodeProperties[] = [
 		displayName: 'Comment Id',
 		name: 'commentId',
 		required: true,
-		description: 'String Comment Identifier. Get via [List String Comments](#operation/api.projects.strings.comments.getMany)',
+		description: 'String Comment Identifier. Get via [List String/Asset Comments](#operation/api.projects.comments.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -822,7 +822,7 @@ export const stringCommentsProperties: INodeProperties[] = [
 		displayName: 'Comment Id',
 		name: 'commentId',
 		required: true,
-		description: 'String Comment Identifier. Get via [List String Comments](#operation/api.projects.strings.comments.getMany)',
+		description: 'String Comment Identifier. Get via [List String/Asset Comments](#operation/api.projects.comments.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {

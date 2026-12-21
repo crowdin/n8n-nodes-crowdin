@@ -838,7 +838,7 @@ export const sourceStringsProperties: INodeProperties[] = [
 						name: 'json:text',
 						type: 'json',
 						default: '{}',
-						description: 'Text for translation',
+						description: 'Text for translation, keyed by plural form: `zero`, `one`, `two`, `few`, `many`, `other`',
 						required: true,
 						placeholder: '{"one":"string","other":"strings"}'
 					},
@@ -1172,7 +1172,7 @@ export const sourceStringsProperties: INodeProperties[] = [
 		name: 'type',
 		type: 'options',
 		default: '',
-		description: 'Values available:\n * empty value or \'auto\' — Try to detect file type by extension or MIME type\n * \'android\' — Android (*.xml)\n * \'macosx\' — Mac OS X / iOS (*.strings)\n * \'arb\' — Application Resource Bundle (*.arb)\n * \'csv\' — Comma Separated Values (*.csv)\n * \'json\' — Generic JSON (*.json)\n * \'xliff\' — XLIFF (*.xliff, *.xlf)\n * \'xliff_two\' — XLIFF 2.0 (*.xliff, *.xlf)\n * \'xlsx\' — Microsoft Excel (*.xlsx)\n * \'resx\' — .NET, Windows Phone (*.resx)\n * \'gettext\' — GNU GetText (*.po, *.pot)\n * \'i18next_json\' — i18next (*.json)\n * \'properties\' — Java (*.properties)\n * \'properties_xml\' — Java Application (*.xml)\n * \'properties_play\' — Play Framework\n * \'yaml\' — Ruby On Rails (*.yaml, *.yml)\n * \'string_catalog\' — String Catalog (*.xcstrings)\n * \'nestjs_i18n\' — NestJS i18n (*.json)\n * \'stringsdict\' — iOS (*.stringsdict)',
+		description: 'File type. Default is `auto`',
 		options: [
 			{
 				name: '-',
