@@ -117,7 +117,7 @@ export const applicationsProperties: INodeProperties[] = [
 				name: 'Get Application Installation Update',
 				value: 'api.applications.installations.update.get',
 				action: 'Get Application Installation Update',
-				description: '**Required scopes:** `application.installation` (Read only).\n\nReturns the diff between the currently installed application and the latest cached manifest, tagged with `manifestHash` for optimistic-locking on apply.',
+				description: '**Required scopes:** `application.installation` (Read only).\n\nReturns the diff between the installed application and the manifest served at the application\'s manifest URL. The manifest is fetched at request time. Pass the returned `manifestHash` to [Apply Application Installation Update](#operation/api.applications.installations.update.post) to apply exactly this manifest.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -129,7 +129,7 @@ export const applicationsProperties: INodeProperties[] = [
 				name: 'Apply Application Installation Update',
 				value: 'api.applications.installations.update.post',
 				action: 'Apply Application Installation Update',
-				description: '**Required scopes:** `application.installation` (Read and Write).\n\nApply the latest cached manifest to an installed application. Requires `manifestHash` from a recent GET /update call as an optimistic-locking token. If the cached manifest has changed since, returns 409 with the fresh diff in the response body.',
+				description: '**Required scopes:** `application.installation` (Read and Write).\n\nFetches the manifest from the application\'s manifest URL and applies it to the installed application. `manifestHash` must equal the hash of the fetched manifest, as returned by [Get Application Installation Update](#operation/api.applications.installations.update.get). If the manifest has changed since, nothing is applied and the response is `409` with the diff against the fetched manifest.',
 				routing: {
 					request: {
 						method: 'POST',
@@ -976,23 +976,28 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'owner',
-																value: 'owner'
+																value: 'owner',
+																description: 'Only organization admins (Enterprise) / All project members'
 															},
 															{
 																name: 'managers',
-																value: 'managers'
+																value: 'managers',
+																description: 'Organization admins, project managers and developers'
 															},
 															{
 																name: 'all',
-																value: 'all'
+																value: 'all',
+																description: 'All users in the organization projects'
 															},
 															{
 																name: 'guests',
-																value: 'guests'
+																value: 'guests',
+																description: 'All users, including guests (unauthenticated users)'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected users'
 															}
 														],
 														placeholder: 'restricted'
@@ -1053,11 +1058,13 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'own',
-																value: 'own'
+																value: 'own',
+																description: 'All projects (Enterprise) / Projects you own'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected projects'
 															}
 														],
 														placeholder: 'restricted'
@@ -1157,23 +1164,28 @@ export const applicationsProperties: INodeProperties[] = [
 																			},
 																			{
 																				name: 'owner',
-																				value: 'owner'
+																				value: 'owner',
+																				description: 'Only organization admins (Enterprise) / All project members'
 																			},
 																			{
 																				name: 'managers',
-																				value: 'managers'
+																				value: 'managers',
+																				description: 'Organization admins, project managers and developers'
 																			},
 																			{
 																				name: 'all',
-																				value: 'all'
+																				value: 'all',
+																				description: 'All users in the organization projects'
 																			},
 																			{
 																				name: 'guests',
-																				value: 'guests'
+																				value: 'guests',
+																				description: 'All users, including guests (unauthenticated users)'
 																			},
 																			{
 																				name: 'restricted',
-																				value: 'restricted'
+																				value: 'restricted',
+																				description: 'Selected users'
 																			}
 																		],
 																		placeholder: 'restricted'
@@ -1489,23 +1501,28 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'owner',
-																value: 'owner'
+																value: 'owner',
+																description: 'Only organization admins (Enterprise) / All project members'
 															},
 															{
 																name: 'managers',
-																value: 'managers'
+																value: 'managers',
+																description: 'Organization admins, project managers and developers'
 															},
 															{
 																name: 'all',
-																value: 'all'
+																value: 'all',
+																description: 'All users in the organization projects'
 															},
 															{
 																name: 'guests',
-																value: 'guests'
+																value: 'guests',
+																description: 'All users, including guests (unauthenticated users)'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected users'
 															}
 														],
 														placeholder: 'restricted'
@@ -1566,11 +1583,13 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'own',
-																value: 'own'
+																value: 'own',
+																description: 'All projects (Enterprise) / Projects you own'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected projects'
 															}
 														],
 														placeholder: 'restricted'
@@ -1670,23 +1689,28 @@ export const applicationsProperties: INodeProperties[] = [
 																			},
 																			{
 																				name: 'owner',
-																				value: 'owner'
+																				value: 'owner',
+																				description: 'Only organization admins (Enterprise) / All project members'
 																			},
 																			{
 																				name: 'managers',
-																				value: 'managers'
+																				value: 'managers',
+																				description: 'Organization admins, project managers and developers'
 																			},
 																			{
 																				name: 'all',
-																				value: 'all'
+																				value: 'all',
+																				description: 'All users in the organization projects'
 																			},
 																			{
 																				name: 'guests',
-																				value: 'guests'
+																				value: 'guests',
+																				description: 'All users, including guests (unauthenticated users)'
 																			},
 																			{
 																				name: 'restricted',
-																				value: 'restricted'
+																				value: 'restricted',
+																				description: 'Selected users'
 																			}
 																		],
 																		placeholder: 'restricted'
@@ -1851,23 +1875,28 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'owner',
-																value: 'owner'
+																value: 'owner',
+																description: 'Only organization admins (Enterprise) / All project members'
 															},
 															{
 																name: 'managers',
-																value: 'managers'
+																value: 'managers',
+																description: 'Organization admins, project managers and developers'
 															},
 															{
 																name: 'all',
-																value: 'all'
+																value: 'all',
+																description: 'All users in the organization projects'
 															},
 															{
 																name: 'guests',
-																value: 'guests'
+																value: 'guests',
+																description: 'All users, including guests (unauthenticated users)'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected users'
 															}
 														],
 														placeholder: 'restricted'
@@ -1928,11 +1957,13 @@ export const applicationsProperties: INodeProperties[] = [
 															},
 															{
 																name: 'own',
-																value: 'own'
+																value: 'own',
+																description: 'All projects (Enterprise) / Projects you own'
 															},
 															{
 																name: 'restricted',
-																value: 'restricted'
+																value: 'restricted',
+																description: 'Selected projects'
 															}
 														],
 														placeholder: 'restricted'
@@ -2032,23 +2063,28 @@ export const applicationsProperties: INodeProperties[] = [
 																			},
 																			{
 																				name: 'owner',
-																				value: 'owner'
+																				value: 'owner',
+																				description: 'Only organization admins (Enterprise) / All project members'
 																			},
 																			{
 																				name: 'managers',
-																				value: 'managers'
+																				value: 'managers',
+																				description: 'Organization admins, project managers and developers'
 																			},
 																			{
 																				name: 'all',
-																				value: 'all'
+																				value: 'all',
+																				description: 'All users in the organization projects'
 																			},
 																			{
 																				name: 'guests',
-																				value: 'guests'
+																				value: 'guests',
+																				description: 'All users, including guests (unauthenticated users)'
 																			},
 																			{
 																				name: 'restricted',
-																				value: 'restricted'
+																				value: 'restricted',
+																				description: 'Selected users'
 																			}
 																		],
 																		placeholder: 'restricted'
@@ -2111,7 +2147,7 @@ export const applicationsProperties: INodeProperties[] = [
 		displayName: 'Identifier',
 		name: 'identifier',
 		required: true,
-		description: 'Application Identifier. Get via [List Applications](#operation/api.applications.getMany)',
+		description: 'Application Identifier. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -2132,7 +2168,7 @@ export const applicationsProperties: INodeProperties[] = [
 		displayName: 'Identifier',
 		name: 'identifier',
 		required: true,
-		description: 'Application Identifier. Get via [List Applications](#operation/api.applications.getMany)',
+		description: 'Application Identifier. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -2178,7 +2214,7 @@ export const applicationsProperties: INodeProperties[] = [
 		displayName: 'Identifier',
 		name: 'identifier',
 		required: true,
-		description: 'Application Identifier. Get via [List Applications](#operation/api.applications.getMany)',
+		description: 'Application Identifier. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -2221,7 +2257,7 @@ export const applicationsProperties: INodeProperties[] = [
 		displayName: 'Identifier',
 		name: 'identifier',
 		required: true,
-		description: 'Application Identifier. Get via [List Applications](#operation/api.applications.getMany)',
+		description: 'Application Identifier. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -2242,7 +2278,7 @@ export const applicationsProperties: INodeProperties[] = [
 		displayName: 'Identifier',
 		name: 'identifier',
 		required: true,
-		description: 'Application Identifier. Get via [List Applications](#operation/api.applications.getMany)',
+		description: 'Application Identifier. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -2263,7 +2299,7 @@ export const applicationsProperties: INodeProperties[] = [
 		displayName: 'Identifier',
 		name: 'identifier',
 		required: true,
-		description: 'Application Identifier. Get via [List Applications](#operation/api.applications.getMany)',
+		description: 'Application Identifier. Get via [List Application Installations](#operation/api.applications.installations.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -2286,7 +2322,7 @@ export const applicationsProperties: INodeProperties[] = [
 		name: 'manifestHash',
 		type: 'string',
 		default: '',
-		description: 'Hash of the manifest version the admin reviewed (from GET /update response). Must match the currently cached version, otherwise the apply request fails with 409.',
+		description: 'Hash of the manifest to apply. Get via [Get Application Installation Update](#operation/api.applications.installations.update.get). Must match the manifest currently at the manifest URL, otherwise the request fails with `409`',
 		routing: {
 			send: {
 				property: 'manifestHash',

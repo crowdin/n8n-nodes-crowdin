@@ -320,15 +320,17 @@ export const languagesProperties: INodeProperties[] = [
 		name: 'textDirection',
 		type: 'options',
 		default: 'ltr',
-		description: 'Text direction in custom language. Available values:\n * \'ltr\' — left-to-right\n * \'rtl\' — right-to-left',
+		description: 'Text direction in custom language.',
 		options: [
 			{
 				name: 'ltr',
-				value: 'ltr'
+				value: 'ltr',
+				description: 'Left-to-right'
 			},
 			{
 				name: 'rtl',
-				value: 'rtl'
+				value: 'rtl',
+				description: 'Right-to-left'
 			}
 		],
 		routing: {
@@ -592,7 +594,7 @@ export const languagesProperties: INodeProperties[] = [
 				name: 'textDirection',
 				type: 'options',
 				default: '',
-				description: 'Text direction in custom language. Available values:\n * \'ltr\' — left-to-right\n * \'rtl\' — right-to-left',
+				description: 'Text direction in custom language.',
 				options: [
 					{
 						name: '-',
@@ -600,11 +602,13 @@ export const languagesProperties: INodeProperties[] = [
 					},
 					{
 						name: 'ltr',
-						value: 'ltr'
+						value: 'ltr',
+						description: 'Left-to-right'
 					},
 					{
 						name: 'rtl',
-						value: 'rtl'
+						value: 'rtl',
+						description: 'Right-to-left'
 					}
 				]
 			},

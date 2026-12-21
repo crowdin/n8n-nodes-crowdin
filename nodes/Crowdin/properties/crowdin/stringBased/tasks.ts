@@ -1739,16 +1739,18 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'type',
 										type: 'options',
 										default: 0,
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread',
+										description: 'Task type',
 										required: true,
 										options: [
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											}
 										]
 									},
@@ -1770,7 +1772,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'labelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
+										description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -1778,11 +1780,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -1804,7 +1808,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'excludeLabelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for excluded labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+										description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -1812,11 +1816,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2032,16 +2038,18 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'type',
 										type: 'options',
 										default: 0,
-										description: 'Task type:\n * 0 - translate\n * 1 - proofread',
+										description: 'Task type',
 										required: true,
 										options: [
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread'
 											}
 										]
 									},
@@ -2242,16 +2250,18 @@ export const tasksProperties: INodeProperties[] = [
 						name: 'type',
 						type: 'options',
 						default: 1,
-						description: 'Task type:\n * 1 - proofread\n * 3 - proofread by vendor (requires `vendor` field)',
+						description: 'Task type',
 						required: true,
 						options: [
 							{
 								name: '1',
-								value: 1
+								value: 1,
+								description: 'Proofread'
 							},
 							{
 								name: '3',
-								value: 3
+								value: 3,
+								description: 'Proofread by vendor (requires `vendor` field)'
 							}
 						]
 					},
@@ -2374,16 +2384,18 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'type',
 										type: 'options',
 										default: 2,
-										description: 'Task type:\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										required: true,
 										options: [
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -2414,7 +2426,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'labelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
+										description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2422,11 +2434,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2448,7 +2462,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'excludeLabelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for excluded labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+										description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2456,11 +2470,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2618,16 +2634,18 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'type',
 										type: 'options',
 										default: 2,
-										description: 'Task type:\n * 2 - translate by vendor\n * 3 - proofread by vendor',
+										description: 'Task type',
 										required: true,
 										options: [
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},
@@ -2658,7 +2676,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'labelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
+										description: 'Match rule for labels\n\n__Note:__ Can only be used when `labelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2666,11 +2684,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},
@@ -2692,7 +2712,7 @@ export const tasksProperties: INodeProperties[] = [
 										name: 'excludeLabelMatchRule',
 										type: 'options',
 										default: '',
-										description: 'Match rule for excluded labels:\n- "all" - all labels must be present in string\n- "any" - any of the labels must be present in string\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
+										description: 'Match rule for excluded labels\n\n__Note:__ Can only be used when `excludeLabelIds` parameter is provided',
 										options: [
 											{
 												name: '-',
@@ -2700,11 +2720,13 @@ export const tasksProperties: INodeProperties[] = [
 											},
 											{
 												name: 'all',
-												value: 'all'
+												value: 'all',
+												description: 'All labels must be present in string'
 											},
 											{
 												name: 'any',
-												value: 'any'
+												value: 'any',
+												description: 'Any of the labels must be present in string'
 											}
 										]
 									},

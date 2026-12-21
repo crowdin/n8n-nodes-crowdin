@@ -19,6 +19,7 @@ import { glossariesProperties } from './glossaries';
 import { styleGuidesProperties } from './styleGuides';
 import { machineTranslationEnginesProperties } from './machineTranslationEngines';
 import { screenshotsProperties } from './screenshots';
+import { referencesProperties } from './references';
 import { labelsProperties } from './labels';
 import { fieldsProperties } from './fields';
 import { dictionariesProperties } from './dictionaries';
@@ -41,6 +42,7 @@ import { integrationsProperties } from './integrations';
 import { advisorProperties } from './advisor';
 import { externalQaChecksProperties } from './externalQaChecks';
 import { securityLogsProperties } from './securityLogs';
+import { auditLogsProperties } from './auditLogs';
 
 const resourceProperty: INodeProperties = {
 	displayName: 'Resource',
@@ -137,6 +139,11 @@ const resourceProperty: INodeProperties = {
 			name: 'Screenshots',
 			value: 'screenshots',
 			description: '\nScreenshots provide translators with additional context for the source strings. Screenshot tags allow specifying which source strings are displayed on each screenshot.\n\nUse API to manage screenshots and their tags.\n'
+		},
+		{
+			name: 'References',
+			value: 'references',
+			description: '\nReferences are files and web links that give translators context for the strings of the files, directories, and branches they are attached to.\n\nUse API to manage references, attach them to files, directories, and branches, and get their files.\n'
 		},
 		{
 			name: 'Labels',
@@ -247,6 +254,11 @@ const resourceProperty: INodeProperties = {
 			name: 'Security Logs',
 			value: 'securityLogs',
 			description: '\nSecurity logs keep track of security-related activities within your organization (e.g. login, password change).\n\nUse API to get the list of organization or user security logs and to check the details of a specific security log record.\n'
+		},
+		{
+			name: 'Audit Logs',
+			value: 'auditLogs',
+			description: '\nThe audit log keeps track of the changes made in your organization through the API and the web interface: who made a change, when, and with which request.\n\nUse API to get the list of audit log records and to export them to a CSV or JSON file.\n'
 		}
 	],
 	default: 'projectsAndGroups'
@@ -272,6 +284,7 @@ export const properties: INodeProperties[] = [
 	...styleGuidesProperties,
 	...machineTranslationEnginesProperties,
 	...screenshotsProperties,
+	...referencesProperties,
 	...labelsProperties,
 	...fieldsProperties,
 	...dictionariesProperties,
@@ -294,4 +307,5 @@ export const properties: INodeProperties[] = [
 	...advisorProperties,
 	...externalQaChecksProperties,
 	...securityLogsProperties,
+	...auditLogsProperties,
 ];

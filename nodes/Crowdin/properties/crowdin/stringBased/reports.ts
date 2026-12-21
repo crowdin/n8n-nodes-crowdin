@@ -5090,7 +5090,7 @@ export const reportsProperties: INodeProperties[] = [
 										name: 'typeTasks',
 										type: 'options',
 										default: '',
-										description: 'Task type:\n * 0 - Translate by own translators\n * 1 - Proofread by own proofreaders\n * 2 - Translate by vendor\n * 3 - Proofread by vendor',
+										description: 'Task type',
 										options: [
 											{
 												name: '-',
@@ -5098,19 +5098,23 @@ export const reportsProperties: INodeProperties[] = [
 											},
 											{
 												name: '0',
-												value: 0
+												value: 0,
+												description: 'Translate by own translators'
 											},
 											{
 												name: '1',
-												value: 1
+												value: 1,
+												description: 'Proofread by own proofreaders'
 											},
 											{
 												name: '2',
-												value: 2
+												value: 2,
+												description: 'Translate by vendor'
 											},
 											{
 												name: '3',
-												value: 3
+												value: 3,
+												description: 'Proofread by vendor'
 											}
 										]
 									},

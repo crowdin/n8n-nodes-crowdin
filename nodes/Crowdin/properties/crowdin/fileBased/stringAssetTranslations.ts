@@ -1931,7 +1931,7 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 						name: 'languageId',
 						type: 'options',
 						default: '',
-						description: 'Language Identifier. Get via [List Languages](#operation/api.projects.languages.getMany)',
+						description: 'Language Identifier. Get via [Project Target Languages](#operation/api.projects.get)',
 						required: true,
 						typeOptions: {
 							loadOptionsMethod: 'getLanguages'
@@ -2776,15 +2776,17 @@ export const stringAssetTranslationsProperties: INodeProperties[] = [
 		name: 'mark',
 		type: 'options',
 		default: 'up',
-		description: 'Vote type:\n * \'up\' — upvote translation\n * \'down\' — downvote translation',
+		description: 'Vote type',
 		options: [
 			{
 				name: 'up',
-				value: 'up'
+				value: 'up',
+				description: 'Upvote translation'
 			},
 			{
 				name: 'down',
-				value: 'down'
+				value: 'down',
+				description: 'Downvote translation'
 			}
 		],
 		routing: {

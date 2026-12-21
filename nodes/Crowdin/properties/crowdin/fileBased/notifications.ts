@@ -159,7 +159,7 @@ export const notificationsProperties: INodeProperties[] = [
 							loadOptionsMethod: 'getUsersMulti'
 						},
 						default: [],
-						description: 'User Identifier. Get via [List Users](#operation/api.users.getMany)',
+						description: 'User Identifier. Get via [List Project Members](#operation/api.projects.members.getMany)',
 						required: true
 					},
 					{

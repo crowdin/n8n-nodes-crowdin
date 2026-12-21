@@ -130,7 +130,7 @@ export const customSpellcheckersProperties: INodeProperties[] = [
 		displayName: 'Custom Spellchecker Id',
 		name: 'customSpellcheckerId',
 		required: true,
-		description: 'Custom Spellchecker Identifier. Get via [List Custom Spellcheckers](#operation/api.front.custom-spellcheckers.getMany)',
+		description: 'Custom Spellchecker Identifier. Get via [List Custom Spellcheckers](#operation/api.custom-spellcheckers.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {

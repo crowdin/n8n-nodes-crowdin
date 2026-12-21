@@ -7,7 +7,7 @@ export interface WebhookEvent {
 }
 
 /** Organization-level events (no project required) */
-export const ORGANIZATION_LEVEL_EVENTS: string[] = ['group.created', 'group.deleted', 'project.created', 'project.deleted'];
+export const ORGANIZATION_LEVEL_EVENTS: string[] = ['group.created', 'group.deleted', 'project.created', 'project.deleted', 'workflowTemplate.created', 'workflowTemplate.updated', 'workflowTemplate.deleted'];
 
 /** Organization-level events with display names */
 export const ORGANIZATION_EVENTS: WebhookEvent[] = [
@@ -26,6 +26,18 @@ export const ORGANIZATION_EVENTS: WebhookEvent[] = [
 	{
 		name: '[Organization] Project Deleted',
 		value: 'project.deleted',
+	},
+	{
+		name: '[Organization] Workflow Template Created',
+		value: 'workflowTemplate.created',
+	},
+	{
+		name: '[Organization] Workflow Template Updated',
+		value: 'workflowTemplate.updated',
+	},
+	{
+		name: '[Organization] Workflow Template Deleted',
+		value: 'workflowTemplate.deleted',
 	}
 ];
 

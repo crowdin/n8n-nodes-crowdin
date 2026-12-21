@@ -20,7 +20,7 @@ export const securityLogsProperties: INodeProperties[] = [
 				name: 'List Organization Security Logs',
 				value: 'api.security-logs.getMany',
 				action: 'List Organization Security Logs',
-				description: '**Required scopes:** `security-log` (Read only).',
+				description: '**Required scopes:** `security-log` (Read only).\n\nReturns the security logs of the organization, oldest first.\n\n__Note:__ Requests to this endpoint may be limited per minute for each user, in addition to the [rate limits](#section/Introduction/Rate-Limits) of the API. A request over the limit returns `429`; wait at least the number of seconds in the `Retry-After` header before retrying.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -46,7 +46,7 @@ export const securityLogsProperties: INodeProperties[] = [
 				name: 'Get Organization Security Log',
 				value: 'api.security-logs.get',
 				action: 'Get Organization Security Log',
-				description: '**Required scopes:** `security-log` (Read only).',
+				description: '**Required scopes:** `security-log` (Read only).\n\n__Note:__ Requests to this endpoint may be limited per minute for each user, in addition to the [rate limits](#section/Introduction/Rate-Limits) of the API. A request over the limit returns `429`; wait at least the number of seconds in the `Retry-After` header before retrying.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -58,7 +58,7 @@ export const securityLogsProperties: INodeProperties[] = [
 				name: 'List User Security Logs',
 				value: 'api.users.security-logs.getMany',
 				action: 'List User Security Logs',
-				description: '**Required scopes:** `security-log` (Read only).',
+				description: '**Required scopes:** `security-log` (Read only).\n\nReturns the security logs of the user, oldest first.\n\n__Note:__ Requests to this endpoint may be limited per minute for each user, in addition to the [rate limits](#section/Introduction/Rate-Limits) of the API. A request over the limit returns `429`; wait at least the number of seconds in the `Retry-After` header before retrying.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -84,7 +84,7 @@ export const securityLogsProperties: INodeProperties[] = [
 				name: 'Get User Security Log',
 				value: 'api.users.security-logs.get',
 				action: 'Get User Security Log',
-				description: '**Required scopes:** `security-log` (Read only).',
+				description: '**Required scopes:** `security-log` (Read only).\n\n__Note:__ Requests to this endpoint may be limited per minute for each user, in addition to the [rate limits](#section/Introduction/Rate-Limits) of the API. A request over the limit returns `429`; wait at least the number of seconds in the `Retry-After` header before retrying.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -464,7 +464,7 @@ export const securityLogsProperties: INodeProperties[] = [
 	{
 		displayName: 'Ip Address',
 		name: 'ipAddress',
-		description: 'Filter security logs by IP address',
+		description: 'Filter results to security logs recorded from this IP address',
 		default: '',
 		type: 'string',
 		routing: {
@@ -490,7 +490,7 @@ export const securityLogsProperties: INodeProperties[] = [
 	{
 		displayName: 'User Id',
 		name: 'userId',
-		description: 'Filter security logs by user identifier. Get via [List Users](#operation/api.users.getMany)',
+		description: 'Filter results to security logs of this user. Get via [List Users](#operation/api.users.getMany)',
 		default: '',
 		type: 'options',
 		routing: {
@@ -519,7 +519,7 @@ export const securityLogsProperties: INodeProperties[] = [
 		displayName: 'Security Log Id',
 		name: 'securityLogId',
 		required: true,
-		description: 'Organization Security Log. Get via [List Organization Security Logs](#operation/api.security-logs.getMany)',
+		description: 'ID of the security log. Get via [List Organization Security Logs](#operation/api.security-logs.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {
@@ -850,7 +850,7 @@ export const securityLogsProperties: INodeProperties[] = [
 	{
 		displayName: 'Ip Address',
 		name: 'ipAddress',
-		description: 'Filter security logs by IP address',
+		description: 'Filter results to security logs recorded from this IP address',
 		default: '',
 		type: 'string',
 		routing: {
@@ -898,7 +898,7 @@ export const securityLogsProperties: INodeProperties[] = [
 		displayName: 'Security Log Id',
 		name: 'securityLogId',
 		required: true,
-		description: 'User Security Log Id. Get via [List User Security Logs](#operation/api.users.security-logs.getMany)',
+		description: 'ID of the security log. Get via [List User Security Logs](#operation/api.users.security-logs.getMany)',
 		default: '',
 		type: 'options',
 		displayOptions: {

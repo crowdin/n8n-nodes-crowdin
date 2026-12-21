@@ -910,11 +910,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			}
 		],
 		routing: {
@@ -1033,11 +1035,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Translate'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Proofread'
 			}
 		],
 		routing: {
@@ -1121,7 +1125,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'visibility',
 		type: 'options',
 		default: '',
-		description: 'Defines how users can join the project. Available values:\n * open – anyone can join the project\n * private – only invited users can join the project',
+		description: 'Defines how users can join the project.',
 		options: [
 			{
 				name: '-',
@@ -1129,11 +1133,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'open',
-				value: 'open'
+				value: 'open',
+				description: 'Anyone can join the project'
 			},
 			{
 				name: 'private',
-				value: 'private'
+				value: 'private',
+				description: 'Only invited users can join the project'
 			}
 		],
 		routing: {
@@ -1160,7 +1166,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'languageAccessPolicy',
 		type: 'options',
 		default: '',
-		description: 'Defines access to project languages. Available values:\n * open – each project user can access all project languages\n * moderate – users should join each project language separately',
+		description: 'Defines access to project languages.',
 		options: [
 			{
 				name: '-',
@@ -1168,11 +1174,13 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'open',
-				value: 'open'
+				value: 'open',
+				description: 'Each project user can access all project languages'
 			},
 			{
 				name: 'moderate',
-				value: 'moderate'
+				value: 'moderate',
+				description: 'Users should join each project language separately'
 			}
 		],
 		routing: {
@@ -1251,7 +1259,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'tagsDetection',
 		type: 'options',
 		default: '',
-		description: 'Values available:\n * 0 - Auto\n * 1 - Count tags\n * 2 - Skip tags',
+		description: 'Tags detection mode',
 		options: [
 			{
 				name: '-',
@@ -1259,15 +1267,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: '0',
-				value: 0
+				value: 0,
+				description: 'Auto'
 			},
 			{
 				name: '1',
-				value: 1
+				value: 1,
+				description: 'Count tags'
 			},
 			{
 				name: '2',
-				value: 2
+				value: 2,
+				description: 'Skip tags'
 			}
 		],
 		routing: {
@@ -2098,7 +2109,7 @@ export const projectsProperties: INodeProperties[] = [
 		name: 'glossaryAccessOption',
 		type: 'options',
 		default: '',
-		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
+		description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
 		options: [
 			{
 				name: '-',
@@ -2106,15 +2117,18 @@ export const projectsProperties: INodeProperties[] = [
 			},
 			{
 				name: 'readOnly',
-				value: 'readOnly'
+				value: 'readOnly',
+				description: 'Members can view glossary terms but cannot make any changes'
 			},
 			{
 				name: 'fullAccess',
-				value: 'fullAccess'
+				value: 'fullAccess',
+				description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 			},
 			{
 				name: 'manageDrafts',
-				value: 'manageDrafts'
+				value: 'manageDrafts',
+				description: 'Members can view, edit, add, and delete draft glossary terms'
 			}
 		],
 		routing: {
@@ -2261,7 +2275,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'autoApproveOption',
 						type: 'options',
 						default: '',
-						description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
+						description: 'Defines which translations added by TM auto-translation should be auto-approved.',
 						options: [
 							{
 								name: '-',
@@ -2273,19 +2287,23 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'perfectMatchOnly',
-								value: 'perfectMatchOnly'
+								value: 'perfectMatchOnly',
+								description: 'With perfect TM match'
 							},
 							{
 								name: 'exceptAutoSubstituted',
-								value: 'exceptAutoSubstituted'
+								value: 'exceptAutoSubstituted',
+								description: 'All (skip auto-substituted suggestions)'
 							},
 							{
 								name: 'perfectMatchApprovedOnly',
-								value: 'perfectMatchApprovedOnly'
+								value: 'perfectMatchApprovedOnly',
+								description: 'With perfect TM match (approved previously)'
 							},
 							{
 								name: 'none',
-								value: 'none'
+								value: 'none',
+								description: 'No auto-approve'
 							}
 						],
 						placeholder: 'all'
@@ -2295,7 +2313,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'minimumMatchRatio',
 						type: 'options',
 						default: '',
-						description: 'Minimum TM match ratio. Available values:\n * perfect – perfect match\n * 100 – 100% match',
+						description: 'Minimum TM match ratio.',
 						options: [
 							{
 								name: '-',
@@ -2303,11 +2321,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'perfect',
-								value: 'perfect'
+								value: 'perfect',
+								description: 'Perfect match'
 							},
 							{
 								name: '100',
-								value: '100'
+								value: '100',
+								description: '100% match'
 							}
 						],
 						placeholder: 'perfect'
@@ -3127,7 +3147,7 @@ export const projectsProperties: INodeProperties[] = [
 						name: 'type',
 						type: 'options',
 						default: '',
-						description: 'Values available:\n * \'i18next_json\' — i18next (*.json)\n * \'nestjs_i18n\' - NestJS i18n',
+						description: 'File format',
 						options: [
 							{
 								name: '-',
@@ -3135,11 +3155,13 @@ export const projectsProperties: INodeProperties[] = [
 							},
 							{
 								name: 'i18next_json',
-								value: 'i18next_json'
+								value: 'i18next_json',
+								description: 'i18next (*.json)'
 							},
 							{
 								name: 'nestjs_i18n',
-								value: 'nestjs_i18n'
+								value: 'nestjs_i18n',
+								description: 'NestJS i18n'
 							}
 						],
 						placeholder: 'nestjs_i18n'
@@ -3807,7 +3829,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'visibility',
 				type: 'options',
 				default: '',
-				description: 'Defines how users can join the project. Available values:\n * open – anyone can join the project\n * private – only invited users can join the project',
+				description: 'Defines how users can join the project.',
 				options: [
 					{
 						name: '-',
@@ -3815,11 +3837,13 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'open',
-						value: 'open'
+						value: 'open',
+						description: 'Anyone can join the project'
 					},
 					{
 						name: 'private',
-						value: 'private'
+						value: 'private',
+						description: 'Only invited users can join the project'
 					}
 				]
 			},
@@ -3828,7 +3852,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'languageAccessPolicy',
 				type: 'options',
 				default: '',
-				description: 'Defines access to project languages. Available values:\n * open – each project user can access all project languages\n * moderate – users should join each project language separately',
+				description: 'Defines access to project languages.',
 				options: [
 					{
 						name: '-',
@@ -3836,11 +3860,13 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'open',
-						value: 'open'
+						value: 'open',
+						description: 'Each project user can access all project languages'
 					},
 					{
 						name: 'moderate',
-						value: 'moderate'
+						value: 'moderate',
+						description: 'Users should join each project language separately'
 					}
 				]
 			},
@@ -3849,7 +3875,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'glossaryAccessOption',
 				type: 'options',
 				default: '',
-				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms. Available values:\n * readOnly – members can view glossary terms but cannot make any changes\n * fullAccess – members can view, edit, add, and delete glossary terms and edit concept details\n * manageDrafts – members can view, edit, add, and delete draft glossary terms',
+				description: 'Defines how project members will manage glossary terms. The project owner and managers always can add and edit terms.',
 				options: [
 					{
 						name: '-',
@@ -3857,15 +3883,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: 'readOnly',
-						value: 'readOnly'
+						value: 'readOnly',
+						description: 'Members can view glossary terms but cannot make any changes'
 					},
 					{
 						name: 'fullAccess',
-						value: 'fullAccess'
+						value: 'fullAccess',
+						description: 'Members can view, edit, add, and delete glossary terms and edit concept details'
 					},
 					{
 						name: 'manageDrafts',
-						value: 'manageDrafts'
+						value: 'manageDrafts',
+						description: 'Members can view, edit, add, and delete draft glossary terms'
 					}
 				]
 			},
@@ -4357,7 +4386,7 @@ export const projectsProperties: INodeProperties[] = [
 				name: 'tagsDetection',
 				type: 'options',
 				default: '',
-				description: 'Values available:\n * 0 - Auto\n * 1 - Count tags\n * 2 - Skip tags',
+				description: 'Tags detection mode',
 				options: [
 					{
 						name: '-',
@@ -4365,15 +4394,18 @@ export const projectsProperties: INodeProperties[] = [
 					},
 					{
 						name: '0',
-						value: 0
+						value: 0,
+						description: 'Auto'
 					},
 					{
 						name: '1',
-						value: 1
+						value: 1,
+						description: 'Count tags'
 					},
 					{
 						name: '2',
-						value: 2
+						value: 2,
+						description: 'Skip tags'
 					}
 				]
 			},
@@ -4549,7 +4581,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'autoApproveOption',
 								type: 'options',
 								default: '',
-								description: 'Defines which translations added by TM auto-translation should be auto-approved. Available values:\n- \'all\' – all\n- \'perfectMatchOnly\' – with perfect TM match\n- \'exceptAutoSubstituted\' – all (skip auto-substituted suggestions)\n- \'perfectMatchApprovedOnly\' - with perfect TM match (approved previously)\n- \'none\' – no auto-approve',
+								description: 'Defines which translations added by TM auto-translation should be auto-approved.',
 								options: [
 									{
 										name: '-',
@@ -4561,19 +4593,23 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'perfectMatchOnly',
-										value: 'perfectMatchOnly'
+										value: 'perfectMatchOnly',
+										description: 'With perfect TM match'
 									},
 									{
 										name: 'exceptAutoSubstituted',
-										value: 'exceptAutoSubstituted'
+										value: 'exceptAutoSubstituted',
+										description: 'All (skip auto-substituted suggestions)'
 									},
 									{
 										name: 'perfectMatchApprovedOnly',
-										value: 'perfectMatchApprovedOnly'
+										value: 'perfectMatchApprovedOnly',
+										description: 'With perfect TM match (approved previously)'
 									},
 									{
 										name: 'none',
-										value: 'none'
+										value: 'none',
+										description: 'No auto-approve'
 									}
 								],
 								placeholder: 'all'
@@ -4583,7 +4619,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'minimumMatchRatio',
 								type: 'options',
 								default: '',
-								description: 'Minimum TM match ratio. Available values:\n * perfect – perfect match\n * 100 – 100% match',
+								description: 'Minimum TM match ratio.',
 								options: [
 									{
 										name: '-',
@@ -4591,11 +4627,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'perfect',
-										value: 'perfect'
+										value: 'perfect',
+										description: 'Perfect match'
 									},
 									{
 										name: '100',
-										value: '100'
+										value: '100',
+										description: '100% match'
 									}
 								],
 								placeholder: 'perfect'
@@ -4939,7 +4977,7 @@ export const projectsProperties: INodeProperties[] = [
 								name: 'type',
 								type: 'options',
 								default: '',
-								description: 'Values available:\n * \'i18next_json\' — i18next (*.json)\n * \'nestjs_i18n\' - NestJS i18n',
+								description: 'File format',
 								options: [
 									{
 										name: '-',
@@ -4947,11 +4985,13 @@ export const projectsProperties: INodeProperties[] = [
 									},
 									{
 										name: 'i18next_json',
-										value: 'i18next_json'
+										value: 'i18next_json',
+										description: 'i18next (*.json)'
 									},
 									{
 										name: 'nestjs_i18n',
-										value: 'nestjs_i18n'
+										value: 'nestjs_i18n',
+										description: 'NestJS i18n'
 									}
 								],
 								placeholder: 'nestjs_i18n'
