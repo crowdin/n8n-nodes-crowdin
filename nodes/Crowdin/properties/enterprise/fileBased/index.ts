@@ -98,7 +98,7 @@ const resourceProperty: INodeProperties = {
 		{
 			name: 'Workflows',
 			value: 'workflows',
-			description: '\nWorkflows are the sequences of steps that content in your project should go through (e.g. auto-translation, translation, proofreading). You can use a default template or create the one that works best for you and assign it to the needed projects.\n\nUse API to get the list of workflow templates available in your organization and to check the details of a specific template.\n'
+			description: '\nWorkflows are the sequences of steps that content in your project should go through (e.g. auto-translation, translation, proofreading). You can use a default template or create the one that works best for you and assign it to the needed projects.\n\nUse API to get the workflow of a project with all its steps and the connections between them, to list the steps of a project workflow and the strings on them, and to get the workflow templates available in your organization.\n'
 		},
 		{
 			name: 'Reports',
