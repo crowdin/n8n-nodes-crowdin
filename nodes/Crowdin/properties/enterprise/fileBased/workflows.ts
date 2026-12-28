@@ -17,10 +17,22 @@ export const workflowsProperties: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Get Project Workflow',
+				value: 'api.projects.workflow.get',
+				action: 'Get Project Workflow',
+				description: '**Required scopes:** `project` (Read only).\n\nReturns the whole workflow of the project: every step with its configuration, the connections between the steps and the issues found in the workflow.\n\nSteps are ordered so that each step comes after the steps that lead to it from `Start`. Among steps that are ready at the same time, the one with the lower ID comes first. Steps in a cycle or after one and steps that cannot be reached from `Start` are placed by ID just before `End`, and `End` is always last. The order is given for convenience: `connections` is the source of truth for the sequence.\n\nTo follow a language through the workflow, start at `Start` and follow `connections` (`from` to `to`). A step handles the language when its code is in the step `languages`. Steps without target languages (`Start`, `SourceTextReview` and `SwitchLanguage`) have empty `languages` and pass on every language that reaches them. `SwitchLanguage` changes the source language for the steps after it from its `sourceLanguageId` to its `config.toLanguageId`. The `languages` of `End` are the languages of the steps connected directly to it: a step without target languages connected to `End`, such as `SwitchLanguage`, adds none. For example, a language `uk` goes from `Start` through a `Translate` step with `languages` of `uk` and `it`, and a `Proofread` step with `languages` of `it` is skipped for it.\n\nOnly `Translate`, `Proofread` and `Crowdsource` have a `config.conditionOfDone`: on the other steps the condition is fixed by the step type. The `sourceLanguageId`, `inputs` and `outputs` fields are read-only.\n\n__Note:__ Available to organization admins, project owners, group owners, group managers with access to workflows, and project managers, except managers with limited access to the project.',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/projects/{{$parameter["projectId"]}}/workflow'
+					}
+				}
+			},
+			{
 				name: 'List Workflow Steps',
 				value: 'api.projects.workflow-steps.getMany',
 				action: 'List Workflow Steps',
-				description: '**Required scopes:** `project` (Read only).',
+				description: '**Required scopes:** `project` (Read only).\n\nReturns the steps of the project workflow, without the `Start`, `End` and `SwitchLanguage` steps. The connections between the steps are not part of this list: get every step together with the connections via [Get Project Workflow](#operation/api.projects.workflow.get), or the connections of one step via [Get Workflow Step](#operation/api.projects.workflow-steps.get).',
 				routing: {
 					request: {
 						method: 'GET',
@@ -46,7 +58,7 @@ export const workflowsProperties: INodeProperties[] = [
 				name: 'Get Workflow Step',
 				value: 'api.projects.workflow-steps.get',
 				action: 'Get Workflow Step',
-				description: '**Required scopes:** `project` (Read only).',
+				description: '**Required scopes:** `project` (Read only).\n\nReturns a step of the project workflow. `Start`, `End` and `SwitchLanguage` steps are not returned here: get them via [Get Project Workflow](#operation/api.projects.workflow.get).',
 				routing: {
 					request: {
 						method: 'GET',
@@ -119,7 +131,26 @@ export const workflowsProperties: INodeProperties[] = [
 				}
 			}
 		],
-		default: 'api.projects.workflow-steps.getMany'
+		default: 'api.projects.workflow.get'
+	},
+	{
+		displayName: 'GET /projects/{projectId}/workflow',
+		name: 'operation',
+		type: 'notice',
+		typeOptions: {
+			theme: 'info'
+		},
+		default: '',
+		displayOptions: {
+			show: {
+				resource: [
+					'workflows'
+				],
+				operation: [
+					'api.projects.workflow.get'
+				]
+			}
+		}
 	},
 	{
 		displayName: 'GET /projects/{projectId}/workflow-steps',
@@ -214,6 +245,27 @@ export const workflowsProperties: INodeProperties[] = [
 					'api.workflow-templates.get'
 				]
 			}
+		}
+	},
+	{
+		displayName: 'Project Id',
+		name: 'projectId',
+		required: true,
+		description: 'Project Identifier. Get via [List Projects](#operation/api.projects.getMany)',
+		default: '',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: [
+					'workflows'
+				],
+				operation: [
+					'api.projects.workflow.get'
+				]
+			}
+		},
+		typeOptions: {
+			loadOptionsMethod: 'getProjects'
 		}
 	},
 	{
